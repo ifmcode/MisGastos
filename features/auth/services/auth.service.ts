@@ -9,13 +9,24 @@ import {
 /**
  * Local session side effects of the sign-out. `revoke` must run before the
  * Firebase session disappears, `restore` lifts the block when the sign-out
- * failed and `purge` only runs after it did.
+ * failed and `purge` only runs after it did. `revokePush` is a best-effort
+ * extra that revokes the device push token while `request.auth` still exists;
+ * its failure never blocks the logout.
  */
 export type AuthLocalSession = {
   revoke: (ownerId: string) => void;
   restore: (ownerId: string) => void;
   purge: (ownerId: string) => Promise<void>;
+  revokePush?: (ownerId: string) => Promise<void>;
 };
+
+/**
+ * A Firestore write that never reaches the backend (offline) can keep its
+ * promise pending. The push revoke is best-effort, so the sign-out waits only
+ * this long before continuing; the write may still land if the connection
+ * returns while the session is alive.
+ */
+const PUSH_REVOKE_TIMEOUT_MS = 3000;
 
 export class AuthService {
   constructor(
@@ -70,7 +81,10 @@ export class AuthService {
     resetPendingVerificationEmail();
 
     const ownerId = this.authRepository.getCurrentUserId();
-    if (ownerId) this.localSession.revoke(ownerId);
+    if (ownerId) {
+      this.localSession.revoke(ownerId);
+      await this.revokePushBestEffort(ownerId);
+    }
 
     try {
       await this.authRepository.signOut();
@@ -80,5 +94,29 @@ export class AuthService {
     }
 
     if (ownerId) await this.localSession.purge(ownerId);
+  }
+
+  /**
+   * Revokes the device push token while the session still exists (the rules
+   * require `request.auth`), but never lets that call decide the sign-out: an
+   * offline device or a denied write must neither block the logout nor trigger
+   * `restore`, which would lift the local-write block of an ending session.
+   */
+  private async revokePushBestEffort(ownerId: string): Promise<void> {
+    const revokePush = this.localSession.revokePush;
+    if (!revokePush) return;
+
+    await new Promise<void>((resolve) => {
+      const finish = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(finish, PUSH_REVOKE_TIMEOUT_MS);
+
+      void Promise.resolve()
+        .then(() => revokePush(ownerId))
+        .catch(() => undefined)
+        .finally(finish);
+    });
   }
 }

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, jest } from "@jest/globals";
+import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 
 const mockSession = { signOutFails: false };
 
@@ -12,10 +12,25 @@ jest.mock("../../repositories/firebase-auth.repository", () => ({
   })),
 }));
 
+// The push revoke is loaded on demand from the auth factory, so it is mocked
+// here to keep this suite from pulling the Firestore/AsyncStorage chain.
+jest.mock("@/features/notifications/services/device-tokens.factory", () => ({
+  revokeDeviceTokenOnLogout: jest.fn(async () => undefined),
+}));
+
+import { revokeDeviceTokenOnLogout } from "@/features/notifications/services/device-tokens.factory";
 import {
   getAuthService,
   getEmailVerificationService,
 } from "../auth.factory";
+
+const revokePush = revokeDeviceTokenOnLogout as jest.MockedFunction<
+  typeof revokeDeviceTokenOnLogout
+>;
+
+beforeEach(() => {
+  revokePush.mockClear();
+});
 
 afterEach(() => {
   mockSession.signOutFails = false;
@@ -39,6 +54,8 @@ describe("auth factories", () => {
     const service = getAuthService();
 
     await expect(service.logout()).resolves.toBeUndefined();
+
+    expect(revokePush).toHaveBeenCalledWith("owner-1");
   });
 
   it("wires the restore side effect when the sign-out fails", async () => {
@@ -46,5 +63,7 @@ describe("auth factories", () => {
     mockSession.signOutFails = true;
 
     await expect(service.logout()).rejects.toThrow("offline");
+
+    expect(revokePush).toHaveBeenCalledWith("owner-1");
   });
 });

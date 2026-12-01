@@ -26,6 +26,15 @@ const localSession: AuthLocalSession = {
 
     await purgeLocalAccountOnLogout(ownerId);
   },
+  // Loaded on demand for the same reason as the purge: the sign-in flow must
+  // not pull Firestore (the push token repository) into the bundle up front.
+  revokePush: async (ownerId) => {
+    const { revokeDeviceTokenOnLogout } = await import(
+      "@/features/notifications/services/device-tokens.factory"
+    );
+
+    await revokeDeviceTokenOnLogout(ownerId);
+  },
 };
 
 export function getAuthService(): AuthService {

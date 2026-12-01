@@ -2541,5 +2541,92 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    // ---- TICKET-052 push delivery ----------------------------------------
+    // Device tokens are write-only for the client: the owner registers the
+    // Expo token obtained from `getExpoPushTokenAsync`, refreshes it and revokes
+    // it, but NEVER reads the collection. Reads are reserved for the sending
+    // Cloud Function, which uses the Admin SDK and bypasses these rules.
+    //
+    // The document id is `${uid}__${token}` (owner-scoped). Checking the id
+    // against the stored fields proves ownership without reading the document,
+    // and the same device signing into another account writes a different id,
+    // so it can never overwrite the previous account's revoked row.
+    //
+    // No composite index: the function queries only `where('uid', '==', uid)`
+    // with the Admin SDK and filters `revokedAt` in memory.
+    function isDeviceTokenToken(value) {
+      return value is string && value.size() > 0 && value.size() <= 500;
+    }
+
+    // Bounded by the uid and token limits above; the concatenation keeps the
+    // id under Firestore's 1,500-byte document-id limit in practice.
+    function isDeviceTokenId(tokenId, uid, token) {
+      return tokenId == uid + '__' + token;
+    }
+
+    function hasDeviceTokenFields(data) {
+      return data.keys().hasOnly(
+        [
+          'uid',
+          'token',
+          'platform',
+          'locale',
+          'createdAt',
+          'lastSeenAt',
+          'revokedAt'
+        ]
+      );
+    }
+
+    // Re-registration only refreshes the heartbeat, the locale and the revoke
+    // stamp (a null `revokedAt` re-activates the token of its current owner).
+    // `uid`, `token`, `platform` and `createdAt` are frozen.
+    function isDeviceTokenUpdate(previous, next) {
+      return previous.uid == next.uid
+        && previous.token == next.token
+        && previous.platform == next.platform
+        && previous.createdAt == next.createdAt
+        && next.diff(previous).affectedKeys().hasOnly(
+             ['lastSeenAt', 'revokedAt', 'locale']
+           )
+        && next.lastSeenAt is string
+        && (next.revokedAt == null || next.revokedAt is string)
+        && next.locale in ['es', 'en'];
+    }
+
+    match /deviceTokens/{tokenId} {
+      allow get, list: if false;
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && isDeviceTokenId(
+             tokenId,
+             request.resource.data.uid,
+             request.resource.data.token
+           )
+        && hasDeviceTokenFields(request.resource.data)
+        && isDeviceTokenToken(request.resource.data.token)
+        && request.resource.data.platform in ['ios', 'android']
+        && request.resource.data.locale in ['es', 'en']
+        && request.resource.data.createdAt is string
+        && request.resource.data.lastSeenAt is string
+        && request.resource.data.revokedAt == null;
+
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && isDeviceTokenUpdate(resource.data, request.resource.data);
+
+      // A rotated or revoked token is kept as history for the sender: never
+      // deleted by a client.
+      allow delete: if false;
+    }
+
+    // Push fan-out marker of the sending function: one document per processed
+    // `notificationId`, so a retried event is not delivered twice. Written and
+    // read only by the Admin SDK; no client may touch it.
+    match /pushDeliveries/{notificationId} {
+      allow read, write: if false;
+    }
   }
 }

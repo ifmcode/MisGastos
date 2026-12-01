@@ -29,6 +29,9 @@ export function createLocalSession(calls: string[] = []) {
     restore: jest.fn((ownerId: string) => {
       calls.push(`restore:${ownerId}`);
     }),
+    revokePush: jest.fn(async (ownerId: string) => {
+      calls.push(`revokePush:${ownerId}`);
+    }),
     purge: jest.fn(async (ownerId: string) => {
       calls.push(`purge:${ownerId}`);
     }),

@@ -31,7 +31,83 @@ describe("AuthService.logout", () => {
 
     await service.logout();
 
-    expect(calls).toEqual(["revoke:user-1", "signOut", "purge:user-1"]);
+    expect(calls).toEqual([
+      "revoke:user-1",
+      "revokePush:user-1",
+      "signOut",
+      "purge:user-1",
+    ]);
+  });
+
+  it("revokes the push token before the session disappears", async () => {
+    const repository = createRepository();
+    repository.getCurrentUserId = jest.fn(() => "user-1");
+    const calls: string[] = [];
+    const localSession = createLocalSession(calls);
+    repository.signOut = jest.fn(async () => {
+      calls.push("signOut");
+    });
+    const service = new AuthService(repository, localSession);
+
+    await service.logout();
+
+    expect(localSession.revokePush).toHaveBeenCalledWith("user-1");
+    expect(calls.indexOf("revokePush:user-1")).toBeLessThan(
+      calls.indexOf("signOut"),
+    );
+  });
+
+  it("never blocks the logout when the push revoke fails", async () => {
+    const repository = createRepository();
+    repository.getCurrentUserId = jest.fn(() => "user-1");
+    const calls: string[] = [];
+    const localSession = createLocalSession(calls);
+    localSession.revokePush = jest.fn(async () => {
+      throw new Error("offline");
+    });
+    const service = new AuthService(repository, localSession);
+
+    await expect(service.logout()).resolves.toBeUndefined();
+
+    expect(localSession.restore).not.toHaveBeenCalled();
+    expect(repository.signOut).toHaveBeenCalledTimes(1);
+    expect(calls).toEqual(["revoke:user-1", "purge:user-1"]);
+  });
+
+  it("times out a hanging push revoke without blocking the sign-out", async () => {
+    jest.useFakeTimers();
+
+    try {
+      const repository = createRepository();
+      repository.getCurrentUserId = jest.fn(() => "user-1");
+      const calls: string[] = [];
+      const localSession = createLocalSession(calls);
+      localSession.revokePush = jest.fn(
+        () => new Promise<void>(() => undefined),
+      );
+      const service = new AuthService(repository, localSession);
+
+      const pending = service.logout();
+      await jest.advanceTimersByTimeAsync(3000);
+      await expect(pending).resolves.toBeUndefined();
+
+      expect(calls).toEqual(["revoke:user-1", "purge:user-1"]);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("skips the push revoke when the session has no hook", async () => {
+    const repository = createRepository();
+    repository.getCurrentUserId = jest.fn(() => "user-1");
+    const calls: string[] = [];
+    const localSession = createLocalSession(calls);
+    delete (localSession as { revokePush?: unknown }).revokePush;
+    const service = new AuthService(repository, localSession);
+
+    await service.logout();
+
+    expect(calls).toEqual(["revoke:user-1", "purge:user-1"]);
   });
 
   it("does not touch the local session without a uid", async () => {
@@ -41,6 +117,7 @@ describe("AuthService.logout", () => {
     await service.logout();
 
     expect(localSession.revoke).not.toHaveBeenCalled();
+    expect(localSession.revokePush).not.toHaveBeenCalled();
     expect(localSession.restore).not.toHaveBeenCalled();
     expect(localSession.purge).not.toHaveBeenCalled();
   });
@@ -58,7 +135,12 @@ describe("AuthService.logout", () => {
 
     await expect(service.logout()).rejects.toThrow("offline");
 
-    expect(calls).toEqual(["revoke:user-1", "signOut", "restore:user-1"]);
+    expect(calls).toEqual([
+      "revoke:user-1",
+      "revokePush:user-1",
+      "signOut",
+      "restore:user-1",
+    ]);
     expect(localSession.purge).not.toHaveBeenCalled();
   });
 
