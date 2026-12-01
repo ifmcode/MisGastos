@@ -42,6 +42,7 @@ app-example
 # Local Environment Variables
 .env
 .env.*
+firebase-service-account.json
 
 # Firebase
 .firebase/

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "133060663980",
+    "project_id": "misgastos-61e15",
+    "storage_bucket": "misgastos-61e15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:133060663980:android:181f38e97b2ab59841dd09",
+        "android_client_info": {
+          "package_name": "com.misgastos.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "133060663980-nikeuub51njtjolsej30t5jnk82f5009.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.misgastos.app",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "133060663980-8io01h03hmutibm0nicd6se823esnbra.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeChR8fNKWgahIQ-s3Pakr5IqLY9f5uHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "133060663980-0d17u5ggo6me595aupsgk7reieth96n0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
