@@ -186,3 +186,41 @@ project **replaces its notifications with a themed in-app overlay**:
   hidden. Fatal errors still reach the console/Metro.
 - To silence new known noise, add its substring to `IGNORED_PATTERNS`. Every
   other message is shown and readable; do not remove the custom entry.
+
+## 13. Push notifications (TICKET-052)
+
+This checklist runs on **physical iOS and Android devices** with a development
+build; simulators and web intentionally report `unavailable`. Prerequisites:
+Firebase on **Blaze**, `firestore.rules` and `functions/` deployed, a valid
+`EXPO_PUBLIC_EAS_PROJECT_ID` in the client `.env`, APNs/FCM credentials in EAS
+and a native rebuild with the `expo-notifications` plugin.
+
+1. **App closed**: sign in with two accounts, close the receiver's app and
+   create, edit and delete a settlement from the other account. Exactly one push
+   arrives per event, with the amount and currency and no names or notes.
+2. **Tap and back**: tapping the push opens the settlement detail and back lands
+   on the friend detail, never on the inbox.
+3. **Foreground**: with the receiver's app open, the in-app banner appears once
+   and the system notification is not shown; navigating to `/notifications` and
+   back does not duplicate it.
+4. **Retry**: repeat the same write (or retry the `runTransaction`); no second
+   push is sent for the same `dedupeKey`.
+5. **Actor**: trigger an event the receiver caused; the receiving device gets no
+   self-push.
+6. **Logout**: sign out on the device and confirm no further pushes arrive; sign
+   in again and confirm a new registration is active. Repeat the sign-out in
+   airplane mode; the next online session of that account retries the revoke.
+7. **Denied permission**: install fresh, deny the permission and confirm the
+   in-app inbox still works and no error dialog appears. **Ajustes →
+   Notificaciones** reports **Sin permiso**; on Android, while the OS still
+   allows asking, pressing the row reopens the native modal; after a permanent
+   denial (or on iOS) it opens the system settings. The one-time explained
+   prompt must not reappear after the user interacts with the Settings row.
+8. **Android channel**: the `default` channel uses maximum importance, sound and
+   vibration. **iOS**: the permission asks for alert and sound (no badge) and the
+   foreground presentation is silent.
+9. **Account switch**: on a shared device, sign in with a second account and
+   confirm a stale push of the first account is not deep-linked; it falls back
+   to the current account's inbox.
+
+Reference: `docs/project/development-notes/session-notes/2026-11-28-push-notifications.md`.

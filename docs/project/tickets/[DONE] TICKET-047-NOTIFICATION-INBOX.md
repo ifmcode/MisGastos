@@ -67,7 +67,7 @@ The dashboard header keeps `NotificationsBell` (badge from `countUnreadNotificat
 - **Back from a target** replaces the target with the friend detail, so the stack is tabs → `/notifications` → `/social/friends/[uid]` — superseded by TICKET-058 (back returns to the originating screen and `friendUid` is only the no-history fallback).
 
 ### Deliberately deferred
-No pagination and no composite index: the per-user volume does not justify either, so the repository filters by `userId` only and the client splits and sorts. Push, email, notification preferences, quiet hours, blocking, an offline outbox, marketing notifications and cross-platform deep links stay out of scope (push is TICKET-052, post-V1).
+No pagination and no composite index: the per-user volume does not justify either, so the repository filters by `userId` only and the client splits and sorts. Push, email, notification preferences, quiet hours, blocking, an offline outbox, marketing notifications and cross-platform deep links stay out of scope (push is TICKET-052, later moved into V1 Phase 8 and delivered on 28/11/2026).
 
 ### Verification
 - `npx tsc --noEmit`: OK
@@ -108,4 +108,4 @@ Pending manual items: deploy the rules, validate create/edit/delete between two 
 ## Dependencies
 - TICKET-046 settlement flow (event producer, payload contract and minimal inbox)
 - TICKET-007 friends and `publicProfiles` (actor name resolution)
-- TICKET-052 push notifications (post-V1 delivery of the same events; it reuses the payload and targets defined here)
+- TICKET-052 push notifications (later V1 Phase 8 delivery of the same events; it reuses the payload and targets defined here and shipped on 28/11/2026)

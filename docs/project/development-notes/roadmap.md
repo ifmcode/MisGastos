@@ -1,7 +1,7 @@
 # Roadmap - MisGastos
 
 > Development guide: V1 scope, phase order, ticket order and the current ticket.
-> **Last reviewed:** 28/11/2026
+> **Last reviewed:** 30/11/2026
 
 ## Scope of this file
 - This file answers **what to build next and in which order**, plus the rules for doing it.
@@ -16,11 +16,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-052 - Push Notifications for Background and Closed App
+- **Current ticket:** TICKET-074 - Integral Visual Redesign and UX Alignment
 - **Status:** ⏳ Queued
-- **Last completed:** TICKET-080 - Wallet Ordering and Home Slider Order (28/11/2026)
-- **Queued:** TICKET-074, TICKET-040
-- **Next:** TICKET-052
+- **Last completed:** TICKET-052 - Push Notifications for Background and Closed App (28/11/2026)
+- **Queued:** TICKET-081, TICKET-040
+- **Next:** TICKET-074
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -31,7 +31,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 | **M3 - Social and platform** | Architecture spike, friends, shared expenses, balances, groups and group history | 4-6 | ✅ Done |
 | **M4 - Offline and V1 closeout** | Offline-first implementation and V1 closeout: pull-to-refresh removal, wallet ordering, push notifications, integral visual redesign and Storybook | 7-8 | 🚧 In progress |
 
-**V1.0 ships when M1-M4 are complete.** The release order is Phase 7 (offline-first) → TICKET-075 (pull-to-refresh removal) → TICKET-080 (wallet ordering) → TICKET-052 (push notifications) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
+**V1.0 ships when M1-M4 are complete.** The release order is Phase 7 (offline-first) → TICKET-075 (pull-to-refresh removal) → TICKET-080 (wallet ordering) → TICKET-052 (push notifications) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-081 (legal, privacy and account deletion) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
 
 ## Phase Overview
 | Phase | Theme | Status |
@@ -194,8 +194,9 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Phase 8: V1 closeout (IN PROGRESS)
 - [x] TICKET-075 disable pull-to-refresh across all lists (pre-V1, before push notifications) ✅ 27/11/2026
 - [x] TICKET-080 wallet ordering in the wallets screen, reused by the home slider (after TICKET-075, before push notifications) ✅ 28/11/2026
-- [ ] TICKET-052 push notifications for background and closed app (after TICKET-080)
+- [x] TICKET-052 push notifications for background and closed app (after TICKET-080) ✅ 28/11/2026
 - [ ] TICKET-074 integral visual redesign and UX alignment (after push notifications)
+- [ ] TICKET-081 legal, privacy and account deletion for the Android V1 release (before TICKET-040; can run in parallel with TICKET-074)
 - [ ] TICKET-040 Storybook component catalog (after the redesign; V1 ships when this closes)
 - These three are the only V1 items left, and their order is the release order.
 
@@ -212,10 +213,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [ ] TICKET-053 account data import
 - [ ] TICKET-054 Google Drive backup and restore
 - [ ] TICKET-076 web offline mode
+- [ ] TICKET-082 web privacy, cookies and consent (after TICKET-076)
 - [ ] TICKET-077 editable group-expense conflicts from the sync center
 - [ ] TICKET-078 FullStory session replay and product analytics (after the visual redesign and Storybook)
 - [ ] TICKET-079 Chromatic visual regression on every commit (after Storybook; needs Storybook v9+)
-- The Phase 9 tickets above are also post-V1, as are TICKET-076, TICKET-077, TICKET-078 and TICKET-079. These are intentionally outside V1.0 scope, listed so their order and dependencies stay visible, and they start only after V1 ships.
+- The Phase 9 tickets above are also post-V1, as are TICKET-076, TICKET-082, TICKET-077, TICKET-078 and TICKET-079. These are intentionally outside V1.0 scope, listed so their order and dependencies stay visible, and they start only after V1 ships.
 
 ## Ordering Rules
 - **Recommended:** 0-3 → 4 → 5 → 6 → 7 → 8 (V1) → 9

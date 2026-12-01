@@ -55,6 +55,7 @@ simplicidad de uso.
 - 🤝 **Liquidación de deudas 1:1 directa**: cualquiera de los dos amigos puede liquidar total o parcialmente la deuda sin confirmación del otro; el importe se limita a la deuda de la moneda elegida y la dirección se deriva del saldo (**Yo pago** / **Me paga**). El importe abre con la deuda completa de la moneda elegida y sigue editable: bajo el campo, una línea viva indica lo que falta (**Te faltan …**) o que con ese importe la deuda queda saldada, y el antiguo interruptor **Toda la deuda / Parte de la deuda** ya no existe. Si el acreedor ya enlazó un movimiento, el importe sigue bloqueado como hasta ahora. La fecha de la transferencia es opcional: por defecto hoy, admite días pasados y rechaza fechas futuras. Solo el acreedor puede enlazar opcionalmente una cartera de ingreso, en el momento o después desde la notificación; el otro amigo recibe una notificación in-app, la campana del dashboard muestra las no leídas y `/notifications` abre el detalle. El detalle del amigo integra cada liquidación como una fila más del historial unificado, junto a los gastos compartidos, y cuando la deuda queda saldada oculta todo el historial tras **Ver gastos anteriores**. El detalle de la liquidación permite editar y eliminar arriba a la derecha, y el ingreso enlazado aparece en **Movimientos** con la etiqueta **Liquidación**.
 - 🤝 **Elección de la deuda por moneda antes de liquidar**: si la pareja debe dinero en dos o más monedas, **Liquidar deudas** abre primero una lista con una fila por moneda (código y símbolo, importe pendiente, **Yo pago** / **Me paga** y chevron). Elegir una abre el formulario fijado a esa moneda, con la deuda completa precargada, la divisa visible y sin selector de moneda dentro. Con una sola moneda el paso no aparece; si la moneda elegida deja de tener deuda mientras el formulario está abierto, se vuelve a preguntar y nunca se cambia de moneda en silencio. Volver desde el formulario regresa a la lista y volver desde la lista, al detalle del amigo; si la deuda desaparece con el paso abierto, se muestra **No hay deuda que liquidar.** (TICKET-064).
 - 🔔 **Bandeja de notificaciones in-app**: `/notifications` es la única bandeja y abre en **Pendientes** con dos segmentos, **Pendientes** y **Vistas**, cada uno con su contador y su estado vacío. **Pendientes** empieza por las acciones que esperan respuesta —solicitudes de amistad entrantes y enviadas, invitaciones a grupo y peticiones para unirse a tus grupos— con sus botones de aceptar, rechazar o cancelar, y debajo van los avisos. La campana de Inicio es el único acceso y su insignia suma los avisos sin leer y las acciones pendientes; las invitaciones y peticiones ya no generan notificación aparte, así que un mismo hecho nunca suma dos veces. Las filas muestran el icono del evento, el nombre del amigo, el importe y la moneda de las liquidaciones, la fecha relativa y el marcador de no leída en ambos segmentos. **Marcar todo como leído** solo aparece en **Pendientes** y solo cuando hay algo sin leer, y respeta los sellos de lectura ya existentes. Un aviso flotante de 4 segundos aparece en primer plano, uno cada vez y en orden de llegada, sin contador; se puede tocar o cerrar, nunca se muestra con la bandeja abierta y cerrarlo mueve la fila a **Vistas** sin marcarla leída. Al abrir una notificación se escriben los dos sellos y, al volver, regresas a la pantalla donde estabas: la bandeja si abriste una fila y la pantalla que interrumpió el aviso si lo tocaste. El acreedor ve **Recibir el dinero** al principio del detalle de la liquidación para elegir la cartera de ingreso opcional (también puede enlazarla o quitarla después), mientras que el deudor no ve ninguna fila de cartera de ingreso.
+- 🔔 **Notificaciones push con la app cerrada**: con `EXPO_PUBLIC_EAS_PROJECT_ID` configurado y el permiso del sistema concedido, el dispositivo registra un token de Expo y una Cloud Function envía un push localizado por cada aviso de la bandeja (liquidaciones, gastos de grupo y resultados de solicitudes). El aviso del sistema muestra solo el tipo y el importe, nunca nombres, concepto ni notas, y al tocarlo abre el mismo destino que la fila de la bandeja (con el detalle del amigo como padre si no hay historial). En primer plano el push del sistema se silencia para que el banner in-app sea la única presentación y no se duplique; si se deniega el permiso, la bandeja sigue funcionando igual y **Ajustes → Notificaciones** explica el estado y abre los ajustes del sistema. En **Ajustes**, si el sistema todavía permite volver a preguntar, el botón vuelve a abrir el modal nativo; si el bloqueo es permanente o es iOS, abre los ajustes del sistema. Sin proyecto EAS, en simulador o en web el estado es **No disponibles** y no se registra token. Las reglas de `deviceTokens`/`pushDeliveries` y la función están **pendientes de despliegue** y la validación en dispositivos físicos está pendiente (TICKET-052).
 - 🌍 **Internacionalización** español/inglés con selector en Ajustes y preferencia persistida.
 - 🌗 **Soporte de tema claro/oscuro** según la preferencia del sistema o un ajuste manual.
 - 🧩 **Componentes compartidos** reutilizados por carteras, movimientos, transferencias, categorías, dashboard y Social: estados de carga/error/vacío, cabeceras y acciones de formulario, campos de importe/notas/fecha, modales page-sheet, tarjetas de fila, botón flotante centrado, el menú de acciones del FAB (`FabActionMenu`), que hoy usan los FAB de Social y de Movimientos, y el botón de icono con insignia de contador (`IconBadgeButton`), que comparten la campana del dashboard y la cabecera de Social con una sola insignia destacada y el tope `99+`.
@@ -69,6 +70,7 @@ simplicidad de uso.
 | Lenguaje | TypeScript 6.0 en modo estricto |
 | UI | NativeWind 4 (Tailwind CSS) · React Navigation · Reanimated · Gesture Handler |
 | Backend | Firebase Authentication + Cloud Firestore |
+| Notificaciones push | `expo-notifications` + Expo Push Service · Cloud Functions para Node 22 (Firebase Blaze) con un trigger sobre `notifications` |
 | Persistencia local | AsyncStorage (preferencias) · `expo-sqlite` (caché de lectura personal, cola de escritura local y motor de sincronización con markers exactly-once, reintentos y conflictos, detrás de `EXPO_PUBLIC_OFFLINE_FIRST`, apagado por defecto) · ids de cliente, `revision` y borrado lógico de movimientos en Firestore |
 | Testing | Jest 30 + ts-jest |
 | Calidad | ESLint 9 + eslint-config-expo |
@@ -98,6 +100,7 @@ MisGastos/
 ├── components/             # Componentes base de la app
 ├── hooks/                  # Hooks compartidos
 ├── lib/                    # Configuración de Firebase y autenticación
+├── functions/              # Cloud Functions (Node 22): fan-out de push desde notifications
 ├── .opencode/              # Configuración de OpenCode: agentes y skills del proyecto
 ├── docs/project/           # Documentación, guías, roadmap y notas de desarrollo
 ├── firestore.rules         # Reglas de seguridad de Firestore
@@ -145,10 +148,14 @@ EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=tu_proyecto.firebasestorage.app
 EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=tu_sender_id
 EXPO_PUBLIC_FIREBASE_APP_ID=tu_app_id
 EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID=tu_measurement_id
+EXPO_PUBLIC_EAS_PROJECT_ID=tu_eas_project_id
 ```
 
 > Las variables con prefijo `EXPO_PUBLIC_` quedan expuestas en el bundle del cliente.
 > La protección real de los datos vive en las reglas de Firestore.
+> `EXPO_PUBLIC_EAS_PROJECT_ID` es obligatorio para registrar un token push; sin él
+> la app muestra **No disponibles** en Ajustes y la bandeja in-app sigue igual.
+> Se inlinea en el bundle: reinicia Metro después de cambiarlo.
 
 ### Ejecutar la app
 
@@ -206,13 +213,40 @@ npm run firestore-update-rules     # inicia sesión en Firebase y luego desplieg
 > propietario actual y la propagación de `groupCodes` al nuevo propietario;
 > TICKET-011 añade la subcolección `groups/{groupId}/activity`), los tipos de notificación `group-invite`,
 > `group-join-request`, `group-join-accepted`, `group-join-rejected` y `group-settlement`, y las de
-> `settlements` y `notifications` (TICKET-046 y TICKET-047, con los dos sellos)
-> todavía están **pendientes de despliegue**.
+> `settlements` y `notifications` (TICKET-046 y TICKET-047, con los dos sellos),
+> y `deviceTokens`/`pushDeliveries` (TICKET-052) todavía están **pendientes de despliegue**.
 
 > Las funciones de `firestore.rules` usan el lenguaje de reglas de Firebase (derivado de
 > CEL), no TypeScript: el cuerpo es un único `return` con una sola expresión, sin
 > `if`/`else` ni un segundo `return`, y se ramifica con `? :`. Antes de desplegar,
 > `npx firebase deploy --only firestore:rules --dry-run` valida la compilación sin publicar nada.
+
+### Desplegar Cloud Functions y activar los push
+
+Requisitos: proyecto Firebase en plan **Blaze**, un proyecto EAS con
+`EXPO_PUBLIC_EAS_PROJECT_ID` en el `.env` del cliente, credenciales APNs/FCM
+configuradas en EAS y una rebuild nativa (el plugin `expo-notifications` añade
+código nativo).
+
+```bash
+cd functions && npm ci          # dependencias de la función (una vez)
+cd ..
+npm run firebase-deploy:rules   # despliega firestore.rules (incluye deviceTokens/pushDeliveries)
+npm run firebase-deploy:functions
+```
+
+- `firebase.json` compila `functions/` antes de desplegar (`predeploy`).
+- `FUNCTIONS_REGION` debe coincidir con la ubicación de Firestore; el valor por
+  defecto del proyecto es `europe-west1` para la base de datos `eur3`.
+- Secretos opcionales del runtime de la función: `EXPO_ACCESS_TOKEN` (se envía
+  como `Bearer` a Expo; sin él Expo acepta envíos sin autenticar) y
+  `EXPO_PUSH_ENDPOINT` (solo para pruebas de integración).
+- Rollback: elimina la función `onNotificationCreated` (o despliega sin ella),
+  revierte el plugin y la rebuild; las reglas y las colecciones
+  `deviceTokens`/`pushDeliveries` son aditivas y pueden quedarse sin consumidor.
+- El body del push vive en la función (`functions/src/push-copy.ts`), así que un
+  cambio de redacción requiere desplegarla; el copy in-app sigue en la app.
+- Checklist de validación en dispositivo: `test-guide.md` §13.
 
 ## 📜 Scripts disponibles
 
@@ -235,6 +269,7 @@ npm run firestore-update-rules     # inicia sesión en Firebase y luego desplieg
 | `npm run test:ci` | Ejecuta la cobertura una sola vez y en serie (CI). |
 | `npm run check:copy` | Comprueba que todo el texto visible sale de las traducciones. |
 | `npm run firebase-deploy:rules` | Despliega las reglas de Firestore. |
+| `npm run firebase-deploy:functions` | Compila y despliega las Cloud Functions (`functions/`). |
 | `npm run firestore-update-rules` | Inicia sesión en Firebase y despliega las reglas. |
 
 El flujo de agentes usa
@@ -305,13 +340,15 @@ líneas**, y `npm run check:copy` audita **362 archivos TSX**.
 - [x] Especialización del flujo de desarrollo con agentes y skills de OpenCode
 - [x] Quitar el pull-to-refresh de todas las listas (TICKET-075) ✅ 27/11/2026
 - [x] Orden manual de carteras con **Reordenar**, reutilizado por el slider de Inicio, selectores y filtros (TICKET-080) ✅ 28/11/2026
-- [ ] Notificaciones push con la app cerrada (V1, después de TICKET-075 y del offline)
+- [x] Notificaciones push con la app cerrada, con permiso explicado y Ajustes (TICKET-052) ✅ 28/11/2026
+- [ ] Legal, privacidad y baja de cuenta para el lanzamiento Android V1 (TICKET-081, antes de TICKET-040)
 - [ ] Cambio de estética integral y alineación de UX con referencias visuales (TICKET-074) (V1, después de las notificaciones push)
 - [ ] Librería de componentes con Storybook (V1, después del cambio de estética integral; cierra la V1)
 - [ ] Exportar los datos de la cuenta en JSON versionado, por cartera o completa y sin datos compartidos ni de grupo (**post-V1**)
 - [ ] Importar los datos de la cuenta (**post-V1**)
 - [ ] Copia de seguridad manual y restauración en Google Drive (**post-V1**)
 - [ ] Soporte offline en la web, evaluando IndexedDB/OPFS frente a `expo-sqlite` detrás de `DatabasePort` (**post-V1**, TICKET-076)
+- [ ] Privacidad, cookies y consentimiento en la web, con inventario de almacenamiento y consentimiento previo para analítica (**post-V1**, TICKET-082, después de TICKET-076)
 - [ ] Conflictos de gasto de grupo editables desde el centro de sync: motivo concreto, miembro que ya no está y edición que resuelve el conflicto y reencola la subida (**post-V1**, TICKET-077)
 - [ ] Sesiones reales con FullStory para depurar y ver mapas de interacción, con textos y importes enmascarados (**post-V1**, TICKET-078)
 - [ ] Regresión visual automática en cada commit con Chromatic sobre el Storybook nativo: snapshots en simulador iOS y emulador Android, con el check en la pull request (**post-V1**, TICKET-079)
@@ -367,6 +404,8 @@ Consulta el roadmap completo en
 - [Movimientos sociales offline (TICKET-023, sexta entrega, 26/11/2026)](docs/project/development-notes/session-notes/2026-11-26-offline-social-movements.md): esquema v3 con nueve tablas sociales por `(ownerId, id)`, caché de lectura social y pull con `allSettled` por grupo, `revision` e idempotencia en las cuatro operaciones sociales y sus enlaces, escritura local con saldo pendiente, ejecutor que siempre usa la operación enlazada, conflicto de moneda/importe/receptor, reglas pendientes de despliegue y sin creación de grupos offline.
 - [Purga local al cerrar sesión y decisión web (TICKET-023, séptima entrega, 27/11/2026)](docs/project/development-notes/session-notes/2026-11-27-offline-account-purge-and-web-decision.md): purga en una transacción de las 18 tablas con `ownerId`, revocación de escrituras antes de `signOut` y restauración si falla, motor que no arranca para cuentas revocadas, aviso con lectura fresca de pendientes/conflictos y web online-only con TICKET-076 para la paridad futura.
 - [Quitar el pull-to-refresh de todas las listas (TICKET-075, 27/11/2026)](docs/project/development-notes/session-notes/2026-11-27-pull-to-refresh-removal.md): gesto eliminado de las once superficies de lista y del `ScrollView` del dashboard sin alternativa manual, `refreshing` fuera de `use-async-collection` y de los hooks que solo lo exponían para el spinner, refresco por foco/reconexión/mutación/reintento intacto, arreglo de la carrera de `loading` en los refrescos de fondo y validación en dispositivo pendiente.
+- [Notificaciones push con la app cerrada (TICKET-052, 28/11/2026)](docs/project/development-notes/session-notes/2026-11-28-push-notifications.md): decisión Expo Push Service + Cloud Function sobre `notifications`, `deviceTokens` owner-scoped sin lecturas de cliente, marcador `pushDeliveries` con reintento acotado, payload con whitelist sin nombres/concepto/notas, body localizado en la función, prompt de permiso y fila de Ajustes, supresión del foreground, tap con los mismos destinos y validación en dispositivo pendiente.
+- [Legal, privacidad y baja de cuenta para Android V1 (TICKET-081, 30/11/2026)](docs/project/development-notes/session-notes/2026-11-30-legal-privacy-and-account-deletion.md): política de privacidad, términos y aviso legal con URLs públicas y Play Data safety; baja desde Ajustes con pantalla de confirmación, check de cuentas saldadas, reautenticación y purga idempotente; política de datos compartidos anonimizados y ticket web TICKET-082 para cookies y consentimiento.
 - [Orden manual de carteras (TICKET-080, 28/11/2026)](docs/project/development-notes/session-notes/2026-11-28-wallet-ordering.md): `Wallet.sortOrder` opcional con `compareWallets` como único comparador (orden explícito y respaldo `createdAt`/`name`), `writeBatch` que solo escribe `sortOrder`/`updatedAt`/`revision`, migración 004 de SQLite con la actualización de la caché que conserva el orden sin conexión, modo **Reordenar** con flechas y rollback optimista, y validación en dispositivo pendiente.
 - [Decisiones de gastos de grupo y membresía (20/11/2026)](docs/project/development-notes/session-notes/2026-11-20-group-expenses-and-membership-decisions.md): saldo neto pagado − cuota, selección de participantes, simplificación de deudas con ajuste por grupo, permisos de edición, salida con deuda saldada y transferencia de propiedad.
 - [Entorno de desarrollo Android (15/11/2026)](docs/project/development-notes/session-notes/2026-11-15-android-dev-environment.md): JDK 21 vía JBR, ninja 1.13.2 para rutas largas en Windows y development build en el emulador.
