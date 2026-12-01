@@ -8,6 +8,7 @@ import { AuthNavigator } from '@/features/auth/components/auth-navigator';
 import { AuthProvider } from '@/features/auth/providers/auth-provider';
 import { FriendsPublicProfileSync } from '@/features/friends/components/friends-public-profile-sync';
 import { NotificationBannerHost } from '@/features/notifications/components/notification-banner-host';
+import { PushNotificationsHost } from '@/features/notifications/components/push-notifications-host';
 import { ProfileProvider } from '@/features/profile/providers/profile-provider';
 import { SyncProvider } from '@/features/sync/providers/sync-provider';
 import { DefaultWalletSeed } from '@/features/wallets/components/default-wallet-seed';
@@ -46,6 +47,7 @@ export default function RootLayout() {
               <View style={styles.root}>
                 <RootNavigator />
                 <NotificationBannerHost />
+                <PushNotificationsHost />
                 <DevLogOverlay />
               </View>
             </ProfileProvider>

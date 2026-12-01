@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { SettingsPushNotifications } from "@/features/notifications/components/settings-push-notifications";
 import { SyncStatusBlock } from "@/features/sync/components/sync-status-block";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 
@@ -65,6 +66,7 @@ export function SettingsScreen() {
 
           <SettingsThemeToggle />
           <SettingsLanguageSelector />
+          <SettingsPushNotifications />
           <SettingsSharedExpenseToggle />
           <SyncStatusBlock />
         </View>

@@ -64,6 +64,33 @@
     "group-expense": "{{name}} added a group expense.",
     "group-settlement": "{{name}} recorded a group settlement."
   },
+  "push": {
+    "channel": {
+      "name": "MisGastos notifications"
+    },
+    "prompt": {
+      "title": "Turn on notifications",
+      "message": "We will let you know when a friend settles a debt or sends you a request, even if the app is closed. If you block them, the in-app inbox keeps working the same way.",
+      "confirm": "Allow notifications",
+      "cancel": "Not now"
+    },
+    "settings": {
+      "label": "Notifications",
+      "state": {
+        "granted": "On: you get alerts even when the app is closed.",
+        "denied": "Not allowed: the in-app inbox keeps working.",
+        "undetermined": "You have not granted the permission yet.",
+        "unavailable": "Not available on this device or on the web version."
+      },
+      "hint": {
+        "granted": "Opens the system settings to turn the notifications off.",
+        "denied": "Opens the system settings to allow the notifications again.",
+        "requestAgain": "Asks the system for permission again to enable notifications.",
+        "undetermined": "We will ask for permission to send you notifications.",
+        "unavailable": "Push notifications are not available on this device."
+      }
+    }
+  },
   "errors": {
     "SIGN_IN_REQUIRED": "You must sign in.",
     "NOTIFICATION_NOT_FOUND": "This notification no longer exists.",

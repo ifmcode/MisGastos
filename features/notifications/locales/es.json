@@ -64,6 +64,33 @@
     "group-expense": "{{name}} ha añadido un gasto de grupo.",
     "group-settlement": "{{name}} ha registrado una liquidación de grupo."
   },
+  "push": {
+    "channel": {
+      "name": "Notificaciones de MisGastos"
+    },
+    "prompt": {
+      "title": "Activa las notificaciones",
+      "message": "Te avisaremos cuando un amigo liquide una deuda o te envíe una solicitud, aunque no tengas la app abierta. Si las bloqueas, la bandeja de la app seguirá funcionando igual.",
+      "confirm": "Permitir notificaciones",
+      "cancel": "Ahora no"
+    },
+    "settings": {
+      "label": "Notificaciones",
+      "state": {
+        "granted": "Activadas: recibes avisos aunque no tengas la app abierta.",
+        "denied": "Sin permiso: la bandeja de la app sigue funcionando.",
+        "undetermined": "Todavía no has dado permiso.",
+        "unavailable": "No disponibles en este dispositivo ni en la versión web."
+      },
+      "hint": {
+        "granted": "Abre los ajustes del sistema para desactivar las notificaciones.",
+        "denied": "Abre los ajustes del sistema para volver a permitir las notificaciones.",
+        "requestAgain": "Vuelve a pedir permiso al sistema para activar las notificaciones.",
+        "undetermined": "Te pediremos permiso para enviarte notificaciones.",
+        "unavailable": "Las notificaciones push no están disponibles en este dispositivo."
+      }
+    }
+  },
   "errors": {
     "SIGN_IN_REQUIRED": "Debes iniciar sesión.",
     "NOTIFICATION_NOT_FOUND": "Esta notificación ya no existe.",
