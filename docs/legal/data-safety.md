@@ -1,7 +1,8 @@
 # Google Play Data safety — MisGastos (Android V1)
 
-**Status:** technical draft for **TICKET-081**. Not submitted to Google Play.
-**Source of truth:** `docs/project/tickets/TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
+**Status:** technical draft for **TICKET-083**. Not submitted to Google Play.
+**Source of truth:** `docs/project/tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
+`docs/project/tickets/TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
 `docs/project/development-notes/session-notes/2026-11-30-legal-privacy-and-account-deletion.md`
 and the privacy policy in this folder.
 **Privacy policy URL:** `https://ifmcode.github.io/MisGastos/legal/privacy-policy.es.html`

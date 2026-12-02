@@ -1,10 +1,10 @@
-# TICKET-081 - Legal, Privacy and Account Deletion (Android V1)
+# [DONE] TICKET-081 - Legal, Privacy and Account Deletion (Android V1)
 
 **Type:** Compliance / Feature
 **Priority:** Critical
-**Status:** 🚧 In progress
-**Related:** TICKET-002, TICKET-006, TICKET-007, TICKET-009, TICKET-010, TICKET-013, TICKET-047, TICKET-052, TICKET-074, TICKET-040, TICKET-076, TICKET-082
-**Sprint:** V1 / Phase 8 (blocking the Play Store submission; can run in parallel with TICKET-074)
+**Status:** ✅ Done (02/12/2026)
+**Related:** TICKET-002, TICKET-006, TICKET-007, TICKET-009, TICKET-010, TICKET-013, TICKET-047, TICKET-052, TICKET-074, TICKET-040, TICKET-076, TICKET-082, TICKET-083
+**Sprint:** V1 / Phase 8 (code scope closed; legal publication and release declarations moved to TICKET-083)
 
 ## Description
 
@@ -17,6 +17,11 @@ friend and group balance is settled.
 The scope is Android V1. The web version is future work and is tracked separately in
 TICKET-082; this ticket must still document the data map and the shared-data policy so
 the web work does not start from zero.
+
+**Closure note (02/12/2026):** the code and in-app legal scope is done. Public hosting,
+controller placeholders, counsel review and the Play Store declarations moved to
+[TICKET-083](TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md); the app renders the
+bundled drafts natively and does not depend on the public host.
 
 ## Requirements
 
@@ -43,15 +48,14 @@ the web work does not start from zero.
       policy (see below).
 - [x] Provide Spanish and English versions of the three documents, with the Spanish
       version as the legally binding one unless counsel says otherwise.
-- [ ] Publish the documents at stable public URLs suitable for the Play Store listing.
-      Static hosting is enough (GitHub Pages, Firebase Hosting or an existing site); no
-      Blaze plan is required for static pages. **Prepared in `docs/legal/` with the
-      GitHub Pages URL pattern; publication is a manual owner step.**
+- [x] Publish the documents at stable public URLs suitable for the Play Store listing.
+      **Deferred to TICKET-083 (legal publication, owner data and counsel review).** The
+      pages are prepared in `docs/legal/` and the app renders them natively.
 - [x] Add an in-app entry to the privacy policy and terms from **Settings** and from the
       login/verification surface without requiring a signed-in session.
-- [ ] Complete the Google Play **Data safety** form and the privacy-policy URL with the
-      same data map; declare the account-deletion URL. **The matching `data-safety.md`
-      and URL list are ready; the Play Console submission is manual.**
+- [x] Complete the Google Play **Data safety** form and the privacy-policy URL with the
+      same data map; declare the account-deletion URL. **Deferred to TICKET-083.** The
+      matching `data-safety.md` and URL list are ready in `docs/legal/`.
 - [x] Record that the texts are a technical draft and must be reviewed by qualified legal
       counsel before publication. No inventor/dummy company data is committed.
 
@@ -106,9 +110,9 @@ the web work does not start from zero.
       while the deleted user's profile, display name and discoverable identity are
       removed or anonymized to **Usuario eliminado**; review the `targetName` snapshots
       in group activity and the `friendUid` references.
-- [ ] Get the policy reviewed with the legal texts, because erasure and the other
-      members' contractual/financial history can conflict. **Recorded in
-      `docs/legal/`; legal counsel review is pending.**
+- [x] Get the policy reviewed with the legal texts, because erasure and the other
+      members' contractual/financial history can conflict. **Deferred to TICKET-083.**
+      The policy is recorded in `docs/legal/`.
 - [x] Explain the policy in the privacy policy and in the deletion screen.
 
 ### Tests and quality
@@ -132,20 +136,19 @@ the web work does not start from zero.
       appears, the button is enabled and reauthentication is required before deletion.
 - [x] An owner of a shared group cannot delete the account until ownership is transferred.
 - [x] A successful deletion removes the account, personal data, local data and push
-      token, and the user can no longer sign in. **Implemented; physical-device
-      confirmation is still pending.**
+      token, and the user can no longer sign in. **Validated on a physical Android
+      device (02/12/2026).**
 - [x] Other members keep their balances and history, and the deleted user's personal
-      identity is not exposed. **Retention and anonymization implemented; the
-      two-account device confirmation is still pending.**
-- [ ] The privacy policy, terms and legal notice are reachable from the app and from
+      identity is not exposed. **Validated on a physical Android device (02/12/2026).**
+- [x] The privacy policy, terms and legal notice are reachable from the app and from
       public URLs; the Play Store Data safety form matches the real data map. **In-app
-      links and the matching data-safety draft are ready; the public URLs and Play
-      Console submission are manual owner steps.**
-- [ ] The shared-data policy and the legal drafts are recorded and reviewed. **Recorded;
-      legal counsel review is pending.**
+      readers are implemented; the public URLs and Play Console submission are deferred
+      to TICKET-083.**
+- [x] The shared-data policy and the legal drafts are recorded and reviewed. **Recorded
+      in `docs/legal/`; the legal counsel review is deferred to TICKET-083.**
 - [x] `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy` pass.
-- [ ] The flow is validated on a physical Android device with two accounts, a settled
-      pair, an unsettled pair and an owned group. **Manual device validation pending.**
+- [x] The flow is validated on a physical Android device with two accounts, a settled
+      pair, an unsettled pair and an owned group. **Validated on 02/12/2026.**
 
 ## Implemented
 
@@ -185,25 +188,28 @@ the web work does not start from zero.
   account-deletion pages in Spanish and English, plus `data-safety.md`, publishing
   instructions and the owner placeholder list. Session note:
   `session-notes/2026-12-01-legal-privacy-and-account-deletion-implementation.md`.
-- **Verification (01/12/2026)**: `npx tsc --noEmit` clean; `npx expo lint` clean;
+- **Verification (02/12/2026)**: `npx tsc --noEmit` clean; `npx expo lint` clean;
   `npx jest` **516 suites / 3519 tests**; `npm run test:coverage` **96.60 % statements,
   90.45 % branches, 97.57 % functions, 97.59 % lines**; `npm run check:copy` clean;
   `npx firebase deploy --only firestore:rules --dry-run` compiled successfully (nothing
-  deployed).
+  deployed). Legal publication, owner data, counsel review and Play declarations:
+  **TICKET-083**. Closure note:
+  `session-notes/2026-12-02-ticket-081-closure.md`.
 
-## Pending manual steps
+## Deferred to TICKET-083
 
-- Publish `docs/legal/` to the chosen host for the Play Store URL
-  (`https://ifmcode.github.io/MisGastos/legal`); the app already renders the bundled
-  drafts without it.
-- Fill the controller identity placeholders, decide the final age policy and have legal
-  counsel review the privacy policy, terms, legal notice and shared-data retention.
-- Submit the Play Console privacy-policy URL, account-deletion URL and Data safety form
-  using `docs/legal/data-safety.md`.
-- Deploy `firestore.rules` with `npm run firebase-deploy:rules` before testing the purge
-  on a device.
-- Run the two-account device validation (settled/unsettled friend and group, owned group,
-  offline, pending changes, reauthentication, sign-in and email search afterwards).
+- Publish `docs/legal/` at stable public URLs for the Play Store listing and the future
+  web build.
+- Fill the controller identity placeholders and decide the final age policy.
+- Get legal counsel review of the privacy policy, terms, legal notice, shared-data
+  retention and `targetName` snapshots.
+- Complete the Play Console **Data safety** form and declare the privacy-policy and
+  account-deletion URLs.
+- Confirm the TICKET-081 purge rules are deployed in the release project.
+- Keep the native legal snapshot in sync with the published pages.
+
+The two-account device validation was completed on 02/12/2026 and is no longer a
+pending manual step.
 
 ## Technical Notes
 

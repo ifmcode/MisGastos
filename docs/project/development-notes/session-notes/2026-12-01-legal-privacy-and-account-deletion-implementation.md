@@ -1,9 +1,9 @@
 # Account deletion and legal pages implementation (TICKET-081)
 
 > Date: 01/12/2026
-> Status: implementation and drafts delivered; publication, legal review and physical-device
-> validation pending, so TICKET-081 stays `🚧 In progress`.
-> Related: `roadmap.md` Phase 8, `tickets/TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
+> Status: TICKET-081 closed on 02/12/2026 after the physical-device validation; legal
+> publication, owner data, counsel review and Play declarations moved to TICKET-083.
+> Related: `roadmap.md` Phase 8, `tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
 > the decision record [`2026-11-30-legal-privacy-and-account-deletion.md`](2026-11-30-legal-privacy-and-account-deletion.md),
 > `testing/test-guide.md` §14 and `docs/legal/`.
 

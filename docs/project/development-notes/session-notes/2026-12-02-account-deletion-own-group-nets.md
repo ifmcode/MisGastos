@@ -1,8 +1,9 @@
 # Account deletion: only the user's own group nets block (TICKET-081)
 
 > Date: 02/12/2026
-> Status: decision applied; TICKET-081 stays `🚧 In progress` for publication, legal review and device validation.
-> Related: `tickets/TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
+> Status: decision applied; TICKET-081 closed on 02/12/2026. Publication, owner data,
+> counsel review and Play declarations moved to TICKET-083.
+> Related: `tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
 > [`2026-12-01-legal-privacy-and-account-deletion-implementation.md`](2026-12-01-legal-privacy-and-account-deletion-implementation.md)
 > and the superseded note [`2026-11-30-legal-privacy-and-account-deletion.md`](2026-11-30-legal-privacy-and-account-deletion.md).
 
@@ -51,5 +52,5 @@ must transfer ownership first.
 
 ## Pending
 
-Same manual steps as TICKET-081: deploy rules, publish the legal pages, legal
-review, Play Data safety and the two-account device validation.
+TICKET-081 closed after the device validation; publication, owner data, legal review,
+Play declarations and the rule-deployment release check are tracked in TICKET-083.

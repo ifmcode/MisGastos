@@ -3,7 +3,7 @@
 **Type:** Compliance / Web
 **Priority:** Medium
 **Status:** ⏳ Pending
-**Related:** TICKET-076, TICKET-078, TICKET-081, TICKET-031
+**Related:** TICKET-076, TICKET-078, TICKET-081, TICKET-083, TICKET-031
 **Sprint:** Post-V1 / Web (after TICKET-076)
 
 ## Description
@@ -15,7 +15,9 @@ third-party scripts) lands in one place instead of being remembered late.
 The native Android app does not use browser cookies; the web build does use browser
 storage and may add analytics. This ticket covers the browser-specific layer that
 TICKET-081 does not: cookie/storage inventory, consent, cookie policy and the web
-version of the legal pages.
+version of the legal pages. Public hosting, owner placeholders and legal review are
+tracked in TICKET-083; this ticket adds the web-specific cookie policy and navigation on
+top of the published pages.
 
 ## Requirements
 
@@ -48,9 +50,8 @@ version of the legal pages.
 
 - [ ] Publish a **cookie policy** that matches the inventory and explains how to withdraw
       consent.
-- [ ] Publish the web versions of the privacy policy, terms and legal notice from
-      TICKET-081, with the same controller data and a web-specific section for browser
-      storage.
+- [ ] Consume the published privacy policy, terms and legal notice from TICKET-083,
+      with the same controller data and a web-specific section for browser storage.
 - [ ] Add the legal pages to the public site navigation and keep them reachable without
       signing in.
 - [ ] Review the data map with the web analytics decisions and update the privacy policy

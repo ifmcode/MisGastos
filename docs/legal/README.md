@@ -1,6 +1,7 @@
 # Legal pages — MisGastos (Android V1)
 
-Static legal site for MisGastos, prepared for **TICKET-081**. It contains the
+Static legal site for MisGastos, prepared for **TICKET-081** and completed for
+publication under **TICKET-083**. It contains the
 privacy policy, terms of use, legal notice and the public account-deletion page in
 Spanish and English, plus the Play **Data safety** mapping.
 
@@ -8,11 +9,11 @@ Spanish and English, plus the Play **Data safety** mapping.
 > These texts are not legal advice. Every page carries a draft banner and
 > `[FECHA PENDIENTE]`. The controller identity is unknown and is represented by
 > placeholders. A qualified lawyer must review the texts before publication, and the
-> owner must replace every placeholder. TICKET-081 is **not** closed by this folder:
-> the deletion flow is implemented and the app bundles these drafts as native readers,
-> but publication, the Play Console submission, the device validation and the legal
-> review remain manual owner steps tracked in the ticket. The app does **not** depend
-> on this static site being published to show the documents.
+> owner must replace every placeholder. TICKET-081 is closed for the code and in-app
+> legal scope; publication, the controller placeholders, the Play Console submission
+> and the legal review are tracked in **TICKET-083**. The app bundles these drafts as
+> native readers and does **not** depend on this static site being published to show
+> the documents.
 
 ## Contents
 
@@ -123,7 +124,7 @@ canonical one to share.
 
 ## Publishing on Firebase Hosting
 
-Static hosting is enough; **Blaze is not required** for these pages. TICKET-081 does not
+Static hosting is enough; **Blaze is not required** for these pages. This ticket does not
 change `firebase.json`, so the owner must confirm the current Hosting `public` directory
 before deploying.
 
@@ -347,6 +348,6 @@ info.
 - It does not modify application source, tests, Firestore rules, `firebase.json` or the
   Play Console.
 - It does not submit the app to Google Play.
-- It does not close TICKET-081 or update the roadmap, `project-memory.md` or the root
-  `README.md`.
+- It does not publish the pages, replace the controller placeholders or replace legal
+  review; those release steps are tracked in TICKET-083.
 - It does not replace legal review. The texts are a technical draft with placeholders.
