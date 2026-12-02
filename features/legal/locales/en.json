@@ -1,0 +1,63 @@
+{
+  "title": "Privacy and legal",
+  "subtitle": "What data we handle, how we protect it and what you can do with it.",
+  "backHint": "Goes back to the previous screen",
+  "documentsTitle": "Legal documents",
+  "documents": {
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What data we handle, why and who we share it with.",
+      "accessibility": "Open the privacy policy",
+      "hint": "Shows the full document inside the app."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "Rules of use, availability and liability limits.",
+      "accessibility": "Open the terms of use",
+      "hint": "Shows the full document inside the app."
+    },
+    "legal-notice": {
+      "title": "Legal notice",
+      "description": "Who runs the service and how to get in touch.",
+      "accessibility": "Open the legal notice",
+      "hint": "Shows the full document inside the app."
+    },
+    "account-deletion": {
+      "title": "Delete your account",
+      "description": "Requirements, data that is removed and what happens to shared expenses.",
+      "accessibility": "Open the account deletion page",
+      "hint": "Shows the full process inside the app."
+    }
+  },
+  "notesTitle": "Before you use the app",
+  "binding": {
+    "title": "Binding version",
+    "body": "The documents are published in Spanish and English. If they ever differ, the Spanish version prevails."
+  },
+  "sharedData": {
+    "title": "Shared data",
+    "body": "Expenses, settlements and movements you share with friends or groups are also part of their history. If you delete your account, your personal data is removed or anonymised, but the amounts and dates of those records stay so the balances of the other members do not change."
+  },
+  "deletion": {
+    "title": "Account deletion",
+    "body": "You can delete your account once every balance with your friends and groups is settled. Deletion is permanent, requires a connection and asks you to confirm your identity before wiping the data."
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "privacyAccessibility": "Open the privacy policy in the browser",
+    "termsAccessibility": "Open the terms of use in the browser",
+    "hint": "Shows the document inside the app."
+  },
+  "draft": {
+    "title": "Technical draft",
+    "body": "This document is not legal advice and is pending review by qualified legal counsel. Text in brackets is a placeholder."
+  },
+  "documentNotFound": {
+    "title": "Document not found",
+    "body": "This legal document is not available in this app version."
+  },
+  "hubLink": "Privacy and terms",
+  "hubLinkAccessibility": "Open the privacy and terms screen",
+  "hubLinkHint": "Shows the legal documents inside the app."
+}

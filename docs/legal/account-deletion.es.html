@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Eliminar tu cuenta — MisGastos</title>
+  <meta name="description" content="Cómo eliminar tu cuenta de MisGastos: ruta en Ajustes, requisito de saldos saldados, reautenticación, datos compartidos y solicitud por correo.">
+  <link rel="stylesheet" href="legal.css">
+  <link rel="alternate" hreflang="es" href="account-deletion.es.html">
+  <link rel="alternate" hreflang="en" href="account-deletion.en.html">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="draft-banner" role="note" aria-label="Aviso de borrador">
+    <p><strong>Borrador técnico.</strong> Este documento no es asesoramiento jurídico y está pendiente de revisión por asesoría legal cualificada. Fecha de publicación: <span class="placeholder">[FECHA PENDIENTE]</span>.</p>
+  </div>
+
+  <header class="site-header">
+    <p class="brand"><a href="index.html">MisGastos · Documentos legales</a></p>
+    <nav class="language-switcher" aria-label="Idioma">
+      <span aria-current="page">Español</span> · <a href="account-deletion.en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+
+  <nav class="doc-nav" aria-label="Documentos legales">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="privacy-policy.es.html">Privacidad</a></li>
+      <li><a href="terms.es.html">Términos</a></li>
+      <li><a href="legal-notice.es.html">Aviso legal</a></li>
+      <li><a href="account-deletion.es.html" aria-current="page">Eliminar cuenta</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <article>
+      <header class="doc-header">
+        <p class="eyebrow">Android V1 · Borrador</p>
+        <h1>Eliminar tu cuenta</h1>
+        <p class="lede">Esta página explica cómo eliminar permanentemente tu cuenta de MisGastos, qué condiciones deben cumplirse, qué se borra y qué se conserva por afectar a otras personas.</p>
+        <p class="meta">Versión: borrador técnico · Última actualización: <span class="placeholder">[FECHA PENDIENTE]</span> · Idioma: español (versión vinculante)</p>
+      </header>
+
+      <div class="callout callout--warning">
+        <p><strong>Idioma.</strong> La versión española es la vinculante. La <a href="account-deletion.en.html" hreflang="en" lang="en">versión inglesa</a> es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa.</p>
+        <p><strong>Borrador.</strong> Este texto describe el flujo previsto para la V1 de Android y debe confirmarse contra la app publicada y la revisión legal antes de su publicación. Los textos entre corchetes son marcadores de posición.</p>
+      </div>
+
+      <div class="callout callout--danger">
+        <p><strong>La eliminación es permanente.</strong> Una vez completada, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores.</p>
+      </div>
+
+      <section aria-labelledby="resumen">
+        <h2 id="resumen">En resumen</h2>
+        <ul>
+          <li>Ruta en la app: <strong>Ajustes → Eliminar cuenta</strong>. La acción está al final de Ajustes, separada de <strong>Cerrar sesión</strong>, y abre una pantalla de confirmación.</li>
+          <li>Solo se habilita cuando <strong>todas tus deudas con amigos y grupos están saldadas en todas las monedas</strong>.</li>
+          <li>Si eres propietario de un grupo con otras personas, primero debes transferir la propiedad.</li>
+          <li>Debes volver a autenticarte con contraseña o Google y tener conexión; el flujo no funciona sin conexión ni con cambios pendientes.</li>
+          <li>Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes y fechas del libro compartido se conservan para los demás participantes y tu identidad se anonimiza como «Usuario eliminado».</li>
+          <li>Si no puedes usar la app, puedes solicitar la eliminación por correo a <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ruta">
+        <h2 id="ruta">1. Ruta exacta en la app</h2>
+        <ol>
+          <li>Abre MisGastos e inicia sesión con la cuenta que quieres eliminar.</li>
+          <li>Entra en la pestaña <strong>Ajustes</strong>.</li>
+          <li>Desplázate hasta la zona de acciones peligrosas, al final de la pantalla.</li>
+          <li>Pulsa <strong>Eliminar cuenta</strong>. Esta acción es distinta de <strong>Cerrar sesión</strong>.</li>
+          <li>Se abre la pantalla de confirmación <code>/account-deletion</code>, que explica que la eliminación es permanente, muestra el estado de tus saldos y te pide una confirmación adicional.</li>
+          <li>Si todo está saldado, aparecerá una marca de confirmación y se habilitará el botón final <strong>Eliminar cuenta</strong>.</li>
+          <li>Vuelve a autenticarte cuando la app lo solicite. Si cancelas la reautenticación, no se borra nada.</li>
+        </ol>
+        <p class="note">La ruta y los textos pueden variar ligeramente con el rediseño visual de Ajustes; la acción debe seguir estando al final de Ajustes y separada de cerrar sesión.</p>
+      </section>
+
+      <section aria-labelledby="saldos">
+        <h2 id="saldos">2. Requisito: todas las cuentas saldadas</h2>
+        <p>Para eliminar la cuenta, se exige que <strong>todas las cuentas estén saldadas</strong>. Esto significa exactamente:</p>
+        <ul>
+          <li>cada saldo 1:1 con cada amigo es <strong>cero en cada moneda</strong>; y</li>
+          <li>tu <strong>saldo neto en cada grupo es cero en cada moneda</strong>, para todos los grupos a los que perteneces. Las deudas entre otros miembros no bloquean tu baja: no participas en ellas y salir no altera sus saldos.</li>
+        </ul>
+        <p>No se convierte entre monedas ni se compensa una moneda con otra. Un saldo pendiente en cualquier moneda, con cualquier amigo o en cualquier grupo, bloquea la eliminación.</p>
+        <p>Cuando hay deudas pendientes, la pantalla no muestra la marca de confirmación, el botón permanece deshabilitado y la app enumera las deudas que bloquean el borrado por amigo o grupo y por moneda, con un acceso para liquidarlas. La comprobación se hace con los datos actuales y se vuelve a hacer justo antes de la operación destructiva.</p>
+      </section>
+
+      <section aria-labelledby="grupos">
+        <h2 id="grupos">3. Propiedad de grupos</h2>
+        <p>Si eres propietario de un grupo con otras personas, no puedes eliminar la cuenta hasta <strong>transferir la propiedad</strong> a otro miembro. Así se evita dejar un grupo sin propietario y sin nadie que pueda gestionarlo.</p>
+        <p>Un grupo del que eres el único miembro se elimina como parte del borrado de la cuenta. Los grupos de los que no eres propietario no se eliminan: tus registros compartidos se conservan y se anonimizan según la política de datos compartidos.</p>
+      </section>
+
+      <section aria-labelledby="reauth">
+        <h2 id="reauth">4. Reautenticación</h2>
+        <p>Antes de borrar la cuenta, la app te pedirá que vuelvas a identificarte con tu contraseña o con Google. Es una medida de seguridad para evitar que alguien elimine tu cuenta desde un dispositivo desbloqueado o con la sesión abierta.</p>
+        <p>La reautenticación debe ser reciente. Si la cancelas, si falla o si la sesión caduca, el flujo se detiene y no se borra nada. Puedes volver a intentarlo cuando quieras.</p>
+      </section>
+
+      <section aria-labelledby="conexion">
+        <h2 id="conexion">5. Conexión y cambios pendientes</h2>
+        <p>La eliminación es <strong>online-only</strong>. Si estás sin conexión o tienes cambios pendientes de sincronizar, el botón permanece bloqueado y la app te pide que te reconectes y sincronices antes de continuar. No se permite eliminar en modo offline.</p>
+        <p>El flujo está diseñado para ser seguro de reintentar si falla parcialmente. Si una operación no se completa, la app muestra un error traducido y no deja la cuenta a medias; puedes volver a intentarlo.</p>
+      </section>
+
+      <section aria-labelledby="orden">
+        <h2 id="orden">6. Qué se borra y en qué orden</h2>
+        <p>El flujo sigue este orden, en lenguaje llano:</p>
+        <ol>
+          <li>Revocar el token push del dispositivo para dejar de recibir avisos.</li>
+          <li>Cancelar o eliminar las solicitudes de amistad, invitaciones de grupo y solicitudes para unirse que estén pendientes.</li>
+          <li>Salir de los grupos, transferir la propiedad cuando corresponda o eliminar los grupos en los que eres el único miembro.</li>
+          <li>Conservar y anonimizar las entradas del libro compartido que también pertenecen a otras personas, según la política de datos compartidos.</li>
+          <li>Borrar tus colecciones personales: carteras, movimientos, transferencias, categorías, perfil, perfil público, notificaciones y tokens de dispositivo.</li>
+          <li>Borrar el usuario de Firebase Authentication.</li>
+          <li>Borrar la base de datos local SQLite, la cola, los conflictos y las preferencias de AsyncStorage, y volver a la pantalla de inicio de sesión.</li>
+        </ol>
+        <p>La caché local y las preferencias se borran al final para que, si el borrado remoto falla, puedas reintentarlo con la sesión todavía disponible. El flujo no borra los registros de otras personas, porque eso cambiaría sus saldos y su historial.</p>
+      </section>
+
+      <section aria-labelledby="compartidos">
+        <h2 id="compartidos">7. Datos compartidos y grupos</h2>
+        <p>Si has participado en gastos compartidos, liquidaciones, grupos, gastos de grupo o liquidaciones de grupo, parte de esos registros también pertenece a otras personas. La política es la siguiente:</p>
+        <ul>
+          <li><strong>Se conservan</strong> los importes, fechas y demás datos del libro compartido que necesitan los otros participantes para mantener sus saldos y su historial.</li>
+          <li><strong>Se eliminan o anonimizan</strong> tu perfil, tu perfil público, tu nombre visible y tu identidad descubrible. Aparecerás como <strong>«Usuario eliminado»</strong>.</li>
+          <li><strong>Se revisan</strong> las instantáneas de nombre en la actividad de grupo y las referencias de amistad para que no expongan tu identidad.</li>
+          <li>Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. No siempre se pueden borrar de forma fiable sin alterar el registro que ven los demás; la asesoría legal debe confirmar este equilibrio.</li>
+        </ul>
+        <p>La asesoría legal debe confirmar la ponderación entre el derecho de supresión y los derechos e intereses de los demás participantes. La política recomendada es conservar el libro y anonimizar tu identidad, no borrar los registros compartidos.</p>
+      </section>
+
+      <section aria-labelledby="despues">
+        <h2 id="despues">8. Después de la eliminación</h2>
+        <ul>
+          <li>No podrás iniciar sesión con esa cuenta ni recuperarla.</li>
+          <li>No podrás ser encontrado por búsqueda de correo en el perfil público.</li>
+          <li>Los demás participantes conservan sus saldos, su historial y sus liquidaciones; no se modifican por tu salida.</li>
+          <li>Si te registras de nuevo con el mismo correo, será una cuenta nueva y no tendrá los datos anteriores.</li>
+          <li>Pueden conservarse copias de seguridad y registros técnicos de Firebase o Expo durante los plazos de sus políticas, y los datos necesarios para cumplir obligaciones legales.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="correo">
+        <h2 id="correo">9. Si no puedes usar la app: solicitud por correo</h2>
+        <p>Si no puedes acceder a la app o prefieres solicitar la eliminación por correo, escribe desde la dirección registrada en tu cuenta a <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span> con el asunto <strong>«Eliminar cuenta de MisGastos»</strong> e indica el correo de la cuenta.</p>
+        <p>Podemos pedirte información adicional para verificar tu identidad. Se aplican las mismas condiciones de saldos saldados y de propiedad de grupos. No prometemos un plazo concreto en este borrador; la asesoría legal debe fijar el plazo de respuesta y el procedimiento interno.</p>
+      </section>
+
+      <section aria-labelledby="derechos">
+        <h2 id="derechos">10. Derechos y contacto</h2>
+        <p>La eliminación de la cuenta es una forma de ejercer tu derecho de supresión, con las limitaciones del libro compartido y de las obligaciones legales. Puedes consultar tus derechos en la <a href="privacy-policy.es.html">política de privacidad</a> y reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es/" rel="noopener noreferrer">www.aepd.es</a>) o ante la autoridad de control de tu país.</p>
+        <p>Para cualquier duda, escribe a <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>. El responsable del tratamiento es <span class="placeholder">[TITULAR PENDIENTE]</span>, con domicilio en <span class="placeholder">[DOMICILIO PENDIENTE]</span>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>MisGastos · <a href="index.html">Todos los documentos</a> · <a href="account-deletion.en.html" lang="en" hreflang="en">English version</a> · <a href="privacy-policy.es.html">Privacidad</a> · <a href="terms.es.html">Términos</a> · <a href="legal-notice.es.html">Aviso legal</a></p>
+    <p class="small">Borrador técnico pendiente de revisión legal. Titular: <span class="placeholder">[TITULAR PENDIENTE]</span> · NIF/CIF: <span class="placeholder">[NIF/CIF PENDIENTE]</span> · Domicilio: <span class="placeholder">[DOMICILIO PENDIENTE]</span> · Jurisdicción: <span class="placeholder">[JURISDICCIÓN PENDIENTE]</span>.</p>
+  </footer>
+</body>
+</html>

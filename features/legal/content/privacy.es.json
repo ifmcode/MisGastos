@@ -1,0 +1,429 @@
+{
+  "title": "Política de privacidad",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "Esta política explica qué datos trata MisGastos, para qué los usa, con qué base jurídica, quién los recibe, cuánto tiempo se conservan y cómo puedes ejercer tus derechos."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Borrador. Los datos del titular y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Resumen"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "MisGastos registra los datos que tú introduces para gestionar carteras, movimientos, transferencias, categorías, amigos, gastos compartidos, grupos y liquidaciones.",
+        "La app no mueve dinero real, no conecta con bancos y no ejecuta pagos. Los saldos son un registro de la información que introduces tú y, en su caso, los demás participantes.",
+        "Las notificaciones push son opcionales, requieren el permiso del sistema y son transaccionales. No enviamos marketing en V1.",
+        "Cuando usas funciones sociales o de grupo, otros usuarios ven tu nombre visible y tu correo normalizado en el perfil público, y los participantes ven los importes, fechas y descripciones de los registros compartidos.",
+        "Puedes eliminar la cuenta desde Ajustes → Eliminar cuenta cuando todas tus deudas con amigos y grupos están saldadas. La eliminación es permanente.",
+        "No vendemos datos, no usamos publicidad ni analítica de producto, no hacemos perfilado publicitario y no usamos crash reporting ni grabación de sesiones en V1."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Responsable del tratamiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El responsable del tratamiento es el titular de MisGastos, cuyos datos identificativos y de contacto se indican a continuación:"
+    },
+    {
+      "kind": "identity",
+      "rows": [
+        {
+          "label": "Titular",
+          "value": "[TITULAR PENDIENTE]"
+        },
+        {
+          "label": "NIF/CIF",
+          "value": "[NIF/CIF PENDIENTE]"
+        },
+        {
+          "label": "Domicilio",
+          "value": "[DOMICILIO PENDIENTE]"
+        },
+        {
+          "label": "Correo de contacto",
+          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+        },
+        {
+          "label": "Jurisdicción",
+          "value": "[JURISDICCIÓN PENDIENTE]"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Este borrador no designa un delegado de protección de datos. La asesoría legal debe confirmar si es necesario."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Ámbito, versiones e idioma"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Esta política se aplica a la aplicación MisGastos para Android en su versión V1 y a las páginas estáticas de estos documentos legales. La versión web de la app es trabajo futuro y no forma parte de esta política; el trabajo de cookies y consentimiento web se tratará en su propio documento cuando exista."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Qué datos tratamos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Tratamos las categorías de datos que se describen a continuación. La columna «Obligatorio» indica si el dato es necesario para crear la cuenta o para usar la función correspondiente; no indica que tengas que usar todas las funciones."
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Categoría",
+        "Datos",
+        "Origen",
+        "Obligatorio"
+      ],
+      "rows": [
+        [
+          "Cuenta e identidad",
+          "Correo electrónico, identificador de usuario, estado de verificación del correo y datos básicos de la cuenta de Google que autorizas (correo y nombre). La contraseña la gestiona Firebase Authentication y se almacena con hash; MisGastos no conserva la contraseña en claro.",
+          "Ti y el proveedor de autenticación",
+          "Sí, para crear la cuenta"
+        ],
+        [
+          "Perfil y preferencias",
+          "Nombre visible, moneda preferida, tema claro/oscuro, idioma de la app, preferencia sobre registrar gastos compartidos en una cartera y estado del aviso de permiso de notificaciones.",
+          "Ti",
+          "Nombre y moneda, sí; el resto son opcionales"
+        ],
+        [
+          "Finanzas personales",
+          "Carteras (nombre, moneda, tipo, color, icono, saldo inicial, inclusión en el total, archivo y orden), movimientos (tipo, importe, moneda, fecha, concepto, notas, categoría y cartera), transferencias (cartera de origen y destino, importe, moneda, fecha y notas), categorías (nombre, tipo, icono, color y orden) y saldos derivados.",
+          "Ti",
+          "Sí, para usar la función"
+        ],
+        [
+          "Finanzas compartidas 1:1",
+          "Amistades y solicitudes de amistad; perfil público (nombre visible y correo normalizado); gastos compartidos (importe, moneda, fecha, descripción, notas, pagador, participantes, modo de reparto, partes y cartera o categoría enlazada); liquidaciones (importe, moneda, fecha, nota y movimiento enlazado).",
+          "Ti y los demás participantes",
+          "Solo si usas la función"
+        ],
+        [
+          "Grupos",
+          "Nombre, descripción, moneda por defecto, propietario, miembros, código para unirse, preferencia de simplificación de deudas, invitaciones, solicitudes para unirse, gastos de grupo, liquidaciones de grupo y actividad del grupo (tipo de evento, actor, miembro afectado, nombre en las instantáneas de salida o expulsión, importes, moneda, descripción, cambios y fechas).",
+          "Ti y los demás miembros",
+          "Solo si usas la función"
+        ],
+        [
+          "Notificaciones",
+          "Avisos in-app (tipo, identificadores, importe, moneda, marcas de leído y visto), tokens push (token de Expo, plataforma, idioma, fechas de creación y última actividad, y revocación) y metadatos de entrega (marcador de entrega, intentos, estado y códigos de error del proveedor). Los avisos push no incluyen nombres, conceptos ni notas.",
+          "Ti, la app y los proveedores",
+          "Los avisos in-app, sí para la función; el push es opcional"
+        ],
+        [
+          "Datos locales del dispositivo",
+          "Caché SQLite con registros personales y sociales, cola de escritura pendiente, conflictos de sincronización, estado de sincronización, preferencias en AsyncStorage y registros técnicos locales.",
+          "La app en tu dispositivo",
+          "Para el modo offline y el funcionamiento local"
+        ],
+        [
+          "Diagnósticos",
+          "Registros técnicos de la app y de los proveedores: errores, marcas de tiempo e identificadores técnicos necesarios para operar, proteger y diagnosticar el servicio. No usamos un SDK de crash reporting ni de analítica de producto.",
+          "La app y los proveedores",
+          "Datos técnicos necesarios para el servicio"
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los registros compartidos pueden contener datos de otras personas (por ejemplo, el nombre visible de un amigo o de un miembro del grupo). Si introduces datos de terceros, debes hacerlo con una base legítima y limitarte a lo necesario para la función."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Para qué usamos los datos y con qué base jurídica"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Finalidad",
+        "Base jurídica",
+        "Alcance"
+      ],
+      "rows": [
+        [
+          "Crear y autenticar la cuenta; verificar el correo; gestionar el perfil",
+          "Ejecución de un contrato (art. 6.1.b RGPD)",
+          "Imprescindible para usar la app"
+        ],
+        [
+          "Registrar carteras, movimientos, transferencias, categorías y saldos personales",
+          "Ejecución de un contrato (art. 6.1.b RGPD)",
+          "Función principal de la app"
+        ],
+        [
+          "Gestionar amigos, gastos compartidos, grupos, liquidaciones y actividad compartida",
+          "Ejecución de un contrato (art. 6.1.b RGPD); interés legítimo en mantener la integridad del libro compartido y los derechos de los demás participantes (art. 6.1.f RGPD), que la asesoría legal debe confirmar",
+          "Solo si usas funciones sociales o de grupo"
+        ],
+        [
+          "Mostrar avisos in-app transaccionales (liquidaciones, solicitudes, eventos de grupo)",
+          "Ejecución de un contrato (art. 6.1.b RGPD)",
+          "Parte del funcionamiento de la app"
+        ],
+        [
+          "Enviar notificaciones push al dispositivo",
+          "Consentimiento (art. 6.1.a RGPD), otorgado mediante el permiso del sistema; puedes retirarlo",
+          "Opcional"
+        ],
+        [
+          "Seguridad, prevención de abuso y fraude, integridad y diagnóstico del servicio",
+          "Interés legítimo (art. 6.1.f RGPD)",
+          "Medidas técnicas y organizativas proporcionadas"
+        ],
+        [
+          "Atención y soporte",
+          "Ejecución de un contrato o interés legítimo",
+          "Solo cuando contactas"
+        ],
+        [
+          "Cumplir obligaciones legales y atender requerimientos de autoridades",
+          "Obligación legal (art. 6.1.c RGPD)",
+          "Cuando exista una obligación aplicable"
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "No usamos tus datos para publicidad, marketing, analítica de producto, elaboración de perfiles publicitarios ni decisiones automatizadas con efectos jurídicos. No vendemos ni alquilamos datos."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Notificaciones push y consentimiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las notificaciones push son opcionales. La app solo registra un token de push si has iniciado sesión, has concedido el permiso de notificaciones del sistema y el proyecto de Expo está configurado. Si deniegas el permiso, la bandeja de avisos dentro de la app sigue funcionando."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los avisos push son transaccionales: liquidaciones, solicitudes de amistad, invitaciones o solicitudes de grupo y eventos de grupo. No enviamos promociones ni marketing en V1. El contenido del push se limita al tipo de evento, el importe y la moneda; no incluye nombres, conceptos ni notas."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Puedes retirar el consentimiento y desactivar las notificaciones desde Ajustes → Notificaciones o desde los ajustes del sistema operativo. La retirada no afecta a los avisos in-app ni al resto del servicio. Al cerrar sesión, la app intenta revocar el token push; si no hay conexión, el token puede tardar en revocarse y el proveedor puede dejar de entregar avisos si el token ya no es válido."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Destinatarios, encargados y terceros"
+    },
+    {
+      "kind": "paragraph",
+      "text": "No vendemos datos. Los datos se comunican únicamente a los destinatarios necesarios para operar el servicio:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Google Firebase (Google): presta Firebase Authentication, Cloud Firestore y Cloud Functions cuando están desplegadas. Aloja la autenticación, la base de datos y la función que prepara y envía los avisos push. Actúa como proveedor de servicios y trata los datos conforme a sus términos y su contrato de tratamiento de datos.",
+        "Expo Push Service (Expo): recibe el token push y el mensaje para entregar la notificación al dispositivo. La entrega final la realizan los servicios de notificación del sistema operativo. Expo actúa como proveedor de servicios conforme a sus términos.",
+        "Otros usuarios: si usas funciones sociales, tu nombre visible y tu correo normalizado se publican en el perfil público, que puede leer cualquier usuario autenticado que busque por correo. Los participantes de un gasto compartido, un grupo o una liquidación ven los importes, fechas, descripciones y notas de esos registros, y los miembros ven la actividad del grupo. No compartas datos que no quieras que vean los demás participantes.",
+        "Autoridades y terceros legitimados: cuando exista una obligación legal o un requerimiento válido, o cuando sea necesario para formular, ejercer o defender reclamaciones."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "No usamos redes publicitarias, proveedores de analítica, crash reporting, grabación de sesiones ni servicios de marketing. FullStory no está habilitado en V1. Si en el futuro se añade alguno, esta política y la declaración de Data safety se actualizarán antes de su uso."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Transferencias internacionales"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Google y Expo son proveedores globales y pueden tratar datos fuera del Espacio Económico Europeo. Sus términos públicos de tratamiento de datos describen las garantías que aplican, incluidos, cuando corresponda, mecanismos contractuales como las cláusulas contractuales tipo. No afirmamos en este borrador un mecanismo concreto distinto del que figure en esos términos públicos ni una decisión de adecuación específica."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La asesoría legal debe confirmar la posición definitiva, el mecanismo aplicable y la información que debe trasladarse a los usuarios antes de publicar. Si necesitas más detalle, puedes solicitarlo en [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Conservación"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Cuenta y datos personales: mientras la cuenta exista. Al eliminarla, se borran o anonimizan según se explica en esta política y en la página de eliminación de cuenta.",
+        "Datos financieros personales: mientras la cuenta exista; se eliminan con la cuenta.",
+        "Libro compartido y de grupo: los importes, fechas y demás datos del libro pueden conservarse para que los otros participantes no pierdan su historial y sus saldos. La identidad del usuario eliminado se elimina o se anonimiza como «Usuario eliminado». La asesoría legal debe confirmar el equilibrio entre el derecho de supresión y los derechos e intereses de los demás participantes.",
+        "Avisos in-app: mientras la cuenta exista o hasta su eliminación. Las marcas de leído y visto se conservan con el aviso.",
+        "Tokens push: hasta que se revocan, se cierra la sesión o se elimina la cuenta. Un token revocado puede conservarse como histórico para evitar reenvíos y no se usa para enviar avisos.",
+        "Metadatos de entrega: durante el tiempo necesario para evitar duplicados, diagnosticar fallos y mantener la seguridad; los plazos concretos dependen de Firebase y Expo.",
+        "Datos locales: hasta que cierras sesión, borras los datos locales, eliminas la cuenta o desinstalas la app.",
+        "Copias de seguridad y registros de los proveedores: conforme a sus políticas y plazos de retención. No fijamos en este borrador un plazo que no podamos verificar."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Seguridad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Aplicamos medidas técnicas y organizativas proporcionadas al riesgo, entre ellas:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "cifrado en tránsito mediante TLS para las comunicaciones con Firebase y Expo;",
+        "autenticación gestionada por Firebase Authentication, con almacenamiento de contraseñas mediante hash y sin conservar la contraseña en claro en la app;",
+        "reglas de seguridad de Firestore que limitan el acceso a los documentos del propietario y a los participantes autorizados;",
+        "minimización del contenido de los avisos push, que no incluye nombres, conceptos ni notas;",
+        "separación de datos por cuenta y borrado de los datos locales al cerrar sesión o eliminar la cuenta;",
+        "revocación de tokens push y bloqueo del flujo de eliminación cuando hay cambios pendientes o falta de conexión."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "El almacenamiento local de la app queda protegido por el aislamiento del sistema operativo Android. Este borrador no afirma un cifrado adicional del SQLite local ni del almacenamiento de preferencias. Ningún sistema es completamente seguro; si detectas un incidente, contacta en [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Tus derechos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Puedes ejercer los siguientes derechos:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Acceso: saber qué datos tratamos y obtener una copia.",
+        "Rectificación: corregir datos inexactos o incompletos.",
+        "Supresión: solicitar el borrado, con las limitaciones del libro compartido y de las obligaciones legales.",
+        "Limitación: solicitar que suspendamos determinados tratamientos mientras se resuelve una reclamación.",
+        "Portabilidad: recibir tus datos en un formato estructurado, de uso común y lectura mecánica, cuando sea aplicable.",
+        "Oposición: oponerte a tratamientos basados en interés legítimo.",
+        "Retirada del consentimiento: retirar el consentimiento de las notificaciones push en cualquier momento, sin que afecte a la licitud del tratamiento previo.",
+        "Reclamación: presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) o ante la autoridad de control de tu país."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Para ejercerlos, escribe a [EMAIL DE CONTACTO PENDIENTE] indicando el derecho que ejerces y la cuenta afectada. Podemos pedirte información adicional para verificar tu identidad. Responderemos en el plazo legal aplicable, con carácter general un mes, ampliable cuando la complejidad lo justifique."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La eliminación de la cuenta se explica en la página de eliminación de cuenta. La exportación dentro de la app llegará más adelante; mientras tanto, puedes solicitar una copia por correo."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "11. Edad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La política de edad propuesta es 18 años o más. La app no está dirigida a menores y no queremos tratar datos de menores. El titular debe confirmar esta política antes de publicar. Si detectamos que se han tratado datos de un menor sin base legal, los eliminaremos."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "12. Cookies y tecnologías de almacenamiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La app nativa no usa cookies de navegador. Firebase Authentication, Firestore, el almacenamiento local de Android y Expo utilizan almacenamiento y SDK del sistema, no cookies web. Las preferencias se guardan en el almacenamiento local de la app."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Estas páginas estáticas no cargan fuentes, imágenes, scripts, analítica ni recursos de terceros, y no instalan cookies propias. El proveedor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP y la fecha de la petición, conforme a sus propias políticas. El trabajo de cookies y consentimiento de la futura versión web es un proyecto separado y no forma parte de V1."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "13. Cambios en esta política"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Podemos actualizar esta política para reflejar cambios en el servicio, en los proveedores o en la normativa. Publicaremos la versión actualizada con una nueva fecha y, cuando el cambio sea relevante, avisaremos dentro de la app o por correo antes de que surta efecto. La versión vigente será la que figure publicada en esta página."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "14. Contacto"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Para cualquier cuestión sobre esta política o sobre tus datos, escribe a [EMAIL DE CONTACTO PENDIENTE]. El responsable del tratamiento es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Anexo A. Correspondencia técnica de los datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Este anexo ayuda a mantener la política alineada con la implementación. No es necesario para entender tus derechos."
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Categoría",
+        "Colecciones o almacenamiento"
+      ],
+      "rows": [
+        [
+          "Cuenta y perfil",
+          "users, Firebase Authentication, publicProfiles"
+        ],
+        [
+          "Finanzas personales",
+          "wallets, transactions, transfers, categories"
+        ],
+        [
+          "Social 1:1",
+          "friendRequests, friendships, sharedExpenses, settlements"
+        ],
+        [
+          "Grupos",
+          "groups, groupInvitations, solicitudes para unirse, groupExpenses, groupSettlements, groups/{groupId}/activity"
+        ],
+        [
+          "Notificaciones",
+          "notifications, deviceTokens, pushDeliveries"
+        ],
+        [
+          "Datos locales",
+          "SQLite (caché, cola, conflictos y estado de sincronización) y AsyncStorage (preferencias)"
+        ],
+        [
+          "Diagnósticos",
+          "Registros locales de la app y registros técnicos de Firebase y Expo"
+        ]
+      ]
+    }
+  ]
+}

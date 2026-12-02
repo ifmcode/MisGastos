@@ -1,3 +1,5 @@
+import accountDeletionEn from "@/features/account-deletion/locales/en.json";
+import accountDeletionEs from "@/features/account-deletion/locales/es.json";
 import authEn from "@/features/auth/locales/en.json";
 import authEs from "@/features/auth/locales/es.json";
 import categoriesEn from "@/features/categories/locales/en.json";
@@ -10,6 +12,8 @@ import groupExpensesEn from "@/features/group-expenses/locales/en.json";
 import groupExpensesEs from "@/features/group-expenses/locales/es.json";
 import groupsEn from "@/features/groups/locales/en.json";
 import groupsEs from "@/features/groups/locales/es.json";
+import legalEn from "@/features/legal/locales/en.json";
+import legalEs from "@/features/legal/locales/es.json";
 import notificationsEn from "@/features/notifications/locales/en.json";
 import notificationsEs from "@/features/notifications/locales/es.json";
 import profileEn from "@/features/profile/locales/en.json";
@@ -57,6 +61,8 @@ export const NAMESPACES = [
   "groupExpenses",
   "social",
   "sync",
+  "legal",
+  "account",
 ] as const;
 
 export type AppNamespace = (typeof NAMESPACES)[number];
@@ -83,6 +89,8 @@ export const resources = {
     groupExpenses: groupExpensesEs,
     social: socialEs,
     sync: syncEs,
+    legal: legalEs,
+    account: accountDeletionEs,
   },
   en: {
     common: commonEn,
@@ -104,5 +112,7 @@ export const resources = {
     groupExpenses: groupExpensesEn,
     social: socialEn,
     sync: syncEn,
+    legal: legalEn,
+    account: accountDeletionEn,
   },
 } as const;

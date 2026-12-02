@@ -1,0 +1,63 @@
+{
+  "title": "Privacidad y legal",
+  "subtitle": "Qué datos tratamos, cómo los protegemos y qué puedes hacer con ellos.",
+  "backHint": "Vuelve a la pantalla anterior",
+  "documentsTitle": "Documentos legales",
+  "documents": {
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Qué datos tratamos, para qué y con quién los compartimos.",
+      "accessibility": "Abrir la política de privacidad",
+      "hint": "Muestra el documento completo dentro de la app."
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "description": "Normas de uso, disponibilidad y límites de responsabilidad.",
+      "accessibility": "Abrir los términos de uso",
+      "hint": "Muestra el documento completo dentro de la app."
+    },
+    "legal-notice": {
+      "title": "Aviso legal",
+      "description": "Quién es el responsable del servicio y cómo contactar.",
+      "accessibility": "Abrir el aviso legal",
+      "hint": "Muestra el documento completo dentro de la app."
+    },
+    "account-deletion": {
+      "title": "Eliminar tu cuenta",
+      "description": "Requisitos, datos que se borran y qué ocurre con los gastos compartidos.",
+      "accessibility": "Abrir la página de eliminación de cuenta",
+      "hint": "Muestra el proceso completo dentro de la app."
+    }
+  },
+  "notesTitle": "Antes de usar la app",
+  "binding": {
+    "title": "Versión vinculante",
+    "body": "Los documentos se publican en español y en inglés. Si hay alguna discrepancia, prevalece la versión en español."
+  },
+  "sharedData": {
+    "title": "Datos compartidos",
+    "body": "Los gastos, liquidaciones y movimientos que compartes con amigos o grupos forman parte también de su historial. Si eliminas tu cuenta, tus datos personales se borran o se anonimizan, pero los importes y las fechas de esos registros se mantienen para no alterar los saldos de los demás."
+  },
+  "deletion": {
+    "title": "Eliminación de la cuenta",
+    "body": "Puedes eliminar tu cuenta cuando todas tus cuentas con amigos y grupos estén saldadas. La eliminación es permanente, necesita conexión y pide confirmar tu identidad antes de borrar los datos."
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "privacyAccessibility": "Abrir la política de privacidad en el navegador",
+    "termsAccessibility": "Abrir los términos de uso en el navegador",
+    "hint": "Muestra el documento dentro de la app."
+  },
+  "draft": {
+    "title": "Borrador técnico",
+    "body": "Este documento no es asesoramiento jurídico y está pendiente de revisión por asesoría legal cualificada. Los datos entre corchetes son marcadores de posición."
+  },
+  "documentNotFound": {
+    "title": "Documento no encontrado",
+    "body": "Este documento legal no está disponible en esta versión de la app."
+  },
+  "hubLink": "Privacidad y términos",
+  "hubLinkAccessibility": "Abrir la pantalla de privacidad y términos",
+  "hubLinkHint": "Muestra los documentos legales dentro de la app."
+}

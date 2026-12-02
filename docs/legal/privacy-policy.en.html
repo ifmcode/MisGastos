@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy policy — MisGastos</title>
+  <meta name="description" content="Technical draft of the MisGastos privacy policy for Android: data, purposes, legal bases, recipients, retention and rights.">
+  <link rel="stylesheet" href="legal.css">
+  <link rel="alternate" hreflang="es" href="privacy-policy.es.html">
+  <link rel="alternate" hreflang="en" href="privacy-policy.en.html">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="draft-banner" role="note" aria-label="Draft notice">
+    <p><strong>Technical draft.</strong> This document is not legal advice and is pending review by qualified legal counsel. Publication date: <span class="placeholder">[FECHA PENDIENTE]</span>.</p>
+  </div>
+
+  <header class="site-header">
+    <p class="brand"><a href="index.html">MisGastos · Legal documents</a></p>
+    <nav class="language-switcher" aria-label="Language">
+      <a href="privacy-policy.es.html" lang="es" hreflang="es">Español</a> · <span aria-current="page">English</span>
+    </nav>
+  </header>
+
+  <nav class="doc-nav" aria-label="Legal documents">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy-policy.en.html" aria-current="page">Privacy</a></li>
+      <li><a href="terms.en.html">Terms</a></li>
+      <li><a href="legal-notice.en.html">Legal notice</a></li>
+      <li><a href="account-deletion.en.html">Account deletion</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+    <article>
+      <header class="doc-header">
+        <p class="eyebrow">Legal document · Draft</p>
+        <h1>Privacy policy</h1>
+        <p class="lede">This policy explains what data MisGastos processes, why, on which legal basis, who receives it, how long it is kept and how you can exercise your rights.</p>
+        <p class="meta">Version: technical draft · Last updated: <span class="placeholder">[FECHA PENDIENTE]</span> · Language: English translation (the Spanish version is binding)</p>
+      </header>
+
+      <div class="callout callout--warning">
+        <p><strong>Language.</strong> The <a href="privacy-policy.es.html" hreflang="es" lang="es">Spanish version</a> is the binding version. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise.</p>
+        <p><strong>Draft.</strong> The controller details and the legal review are pending. Text in brackets is a placeholder and does not identify any real person, company, address, tax ID, email or jurisdiction.</p>
+      </div>
+
+      <section aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <ul>
+          <li>MisGastos records the data you enter to manage wallets, movements, transfers, categories, friends, shared expenses, groups and settlements.</li>
+          <li>The app does not move real money, does not connect to banks and does not execute payments. Balances are a record of the information entered by you and, where applicable, by the other participants.</li>
+          <li>Push notifications are optional, require the operating-system permission and are transactional. We do not send marketing in V1.</li>
+          <li>When you use social or group features, other users can see your display name and normalised email in the public profile, and participants can see the amounts, dates and descriptions of shared records.</li>
+          <li>You can delete your account from <strong>Settings → Delete account</strong> when all your friend and group balances are settled. Deletion is permanent.</li>
+          <li>We do not sell data, do not use advertising or product analytics, do not build advertising profiles and do not use crash reporting or session replay in V1.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="controller">
+        <h2 id="controller">1. Data controller</h2>
+        <p>The data controller is the owner of MisGastos, whose identification and contact details are set out below:</p>
+        <dl class="identity">
+          <dt>Controller</dt>
+          <dd><span class="placeholder">[TITULAR PENDIENTE]</span></dd>
+          <dt>Tax ID</dt>
+          <dd><span class="placeholder">[NIF/CIF PENDIENTE]</span></dd>
+          <dt>Address</dt>
+          <dd><span class="placeholder">[DOMICILIO PENDIENTE]</span></dd>
+          <dt>Contact email</dt>
+          <dd><span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span></dd>
+          <dt>Jurisdiction</dt>
+          <dd><span class="placeholder">[JURISDICCIÓN PENDIENTE]</span></dd>
+        </dl>
+        <p>This draft does not appoint a data protection officer. Legal counsel must confirm whether one is required.</p>
+      </section>
+
+      <section aria-labelledby="scope">
+        <h2 id="scope">2. Scope, versions and language</h2>
+        <p>This policy applies to the MisGastos Android app in its V1 version and to the static pages that host these legal documents. The web version of the app is future work and is outside this policy; web cookies and consent will be covered by their own document when that work exists.</p>
+        <p>The Spanish version is binding. The English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise.</p>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">3. What data we process</h2>
+        <p>We process the categories of data described below. The “Required” column indicates whether the data is necessary to create the account or to use the relevant feature; it does not mean that you must use every feature.</p>
+
+        <div class="table-wrap" role="region" aria-label="Categories of personal data" tabindex="0">
+          <table>
+            <caption>Data categories, source and whether they are required</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Data</th>
+                <th scope="col">Source</th>
+                <th scope="col">Required</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Account and identity</th>
+                <td>Email address, user identifier, email-verification status and the basic Google account data you authorise (email and name). Firebase Authentication manages the password and stores it hashed; MisGastos does not keep the password in clear text.</td>
+                <td>You and the authentication provider</td>
+                <td>Yes, to create the account</td>
+              </tr>
+              <tr>
+                <th scope="row">Profile and preferences</th>
+                <td>Display name, preferred currency, light/dark theme, app language, preference about registering shared expenses in a wallet and the state of the notification-permission prompt.</td>
+                <td>You</td>
+                <td>Display name and currency, yes; the rest are optional</td>
+              </tr>
+              <tr>
+                <th scope="row">Personal finances</th>
+                <td>Wallets (name, currency, type, colour, icon, initial balance, inclusion in totals, archive and order), movements (type, amount, currency, date, concept, notes, category and wallet), transfers (source and destination wallet, amount, currency, date and notes), categories (name, type, icon, colour and order) and derived balances.</td>
+                <td>You</td>
+                <td>Yes, to use the feature</td>
+              </tr>
+              <tr>
+                <th scope="row">1:1 shared finances</th>
+                <td>Friendships and friend requests; public profile (display name and normalised email); shared expenses (amount, currency, date, description, notes, payer, participants, split mode, shares and linked wallet or category); settlements (amount, currency, date, note and linked movement).</td>
+                <td>You and the other participants</td>
+                <td>Only if you use the feature</td>
+              </tr>
+              <tr>
+                <th scope="row">Groups</th>
+                <td>Name, description, default currency, owner, members, join code, debt-simplification preference, invitations, join requests, group expenses, group settlements and group activity (event type, actor, affected member, name in leave or removal snapshots, amounts, currency, description, changes and dates).</td>
+                <td>You and the other members</td>
+                <td>Only if you use the feature</td>
+              </tr>
+              <tr>
+                <th scope="row">Notifications</th>
+                <td>In-app notices (type, identifiers, amount, currency, read and seen stamps), push tokens (Expo token, platform, locale, creation and last-seen dates, and revocation) and delivery metadata (delivery marker, attempts, status and provider error codes). Push payloads do not include names, concepts or notes.</td>
+                <td>You, the app and the providers</td>
+                <td>In-app notices, yes for the feature; push is optional</td>
+              </tr>
+              <tr>
+                <th scope="row">Local device data</th>
+                <td>SQLite cache with personal and social records, pending write queue, sync conflicts, sync state, AsyncStorage preferences and local technical logs.</td>
+                <td>The app on your device</td>
+                <td>For offline mode and local operation</td>
+              </tr>
+              <tr>
+                <th scope="row">Diagnostics</th>
+                <td>Technical logs from the app and the providers: errors, timestamps and technical identifiers needed to operate, protect and diagnose the service. We do not use a crash-reporting or product-analytics SDK.</td>
+                <td>The app and the providers</td>
+                <td>Technical data needed for the service</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note">Shared records may contain other people's data (for example, a friend's or group member's display name). If you enter third-party data, you must have a lawful basis and limit it to what the feature needs.</p>
+      </section>
+
+      <section aria-labelledby="purposes">
+        <h2 id="purposes">4. Why we use the data and on which legal basis</h2>
+        <div class="table-wrap" role="region" aria-label="Purposes and legal bases" tabindex="0">
+          <table>
+            <caption>Purposes, legal bases and scope</caption>
+            <thead>
+              <tr>
+                <th scope="col">Purpose</th>
+                <th scope="col">Legal basis</th>
+                <th scope="col">Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Create and authenticate the account; verify the email; manage the profile</th>
+                <td>Performance of a contract (Art. 6(1)(b) GDPR)</td>
+                <td>Necessary to use the app</td>
+              </tr>
+              <tr>
+                <th scope="row">Record wallets, movements, transfers, categories and personal balances</th>
+                <td>Performance of a contract (Art. 6(1)(b) GDPR)</td>
+                <td>Core app feature</td>
+              </tr>
+              <tr>
+                <th scope="row">Manage friends, shared expenses, groups, settlements and shared activity</th>
+                <td>Performance of a contract (Art. 6(1)(b) GDPR); legitimate interest in preserving the integrity of the shared ledger and the rights of the other participants (Art. 6(1)(f) GDPR), to be confirmed by legal counsel</td>
+                <td>Only if you use social or group features</td>
+              </tr>
+              <tr>
+                <th scope="row">Show transactional in-app notices (settlements, requests, group events)</th>
+                <td>Performance of a contract (Art. 6(1)(b) GDPR)</td>
+                <td>Part of how the app works</td>
+              </tr>
+              <tr>
+                <th scope="row">Send push notifications to the device</th>
+                <td>Consent (Art. 6(1)(a) GDPR), given through the operating-system permission; you can withdraw it</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <th scope="row">Security, abuse and fraud prevention, integrity and service diagnostics</th>
+                <td>Legitimate interest (Art. 6(1)(f) GDPR)</td>
+                <td>Proportionate technical and organisational measures</td>
+              </tr>
+              <tr>
+                <th scope="row">Support</th>
+                <td>Performance of a contract or legitimate interest</td>
+                <td>Only when you contact us</td>
+              </tr>
+              <tr>
+                <th scope="row">Comply with legal obligations and respond to authority requests</th>
+                <td>Legal obligation (Art. 6(1)(c) GDPR)</td>
+                <td>When an applicable obligation exists</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We do not use your data for advertising, marketing, product analytics, advertising profiling or automated decisions with legal effects. We do not sell or rent data.</p>
+      </section>
+
+      <section aria-labelledby="push">
+        <h2 id="push">5. Push notifications and consent</h2>
+        <p>Push notifications are optional. The app registers a push token only if you are signed in, you have granted the operating-system notification permission and the Expo project is configured. If you deny the permission, the in-app notice inbox keeps working.</p>
+        <p>Push notices are transactional: settlements, friend requests, group invitations or join requests and group events. We do not send promotions or marketing in V1. The push content is limited to the event type, amount and currency; it does not include names, concepts or notes.</p>
+        <p>You can withdraw consent and disable notifications from <strong>Settings → Notifications</strong> or from the operating-system settings. Withdrawal does not affect in-app notices or the rest of the service. When you sign out, the app tries to revoke the push token; if there is no connection, revocation may be delayed and the provider may stop delivering notices if the token is no longer valid.</p>
+      </section>
+
+      <section aria-labelledby="recipients">
+        <h2 id="recipients">6. Recipients, processors and third parties</h2>
+        <p>We do not sell data. Data is disclosed only to the recipients needed to operate the service:</p>
+        <ul>
+          <li><strong>Google Firebase (Google):</strong> provides Firebase Authentication, Cloud Firestore and Cloud Functions when deployed. It hosts authentication, the database and the function that prepares and sends push notices. It acts as a service provider and processes data under its terms and data processing agreement.</li>
+          <li><strong>Expo Push Service (Expo):</strong> receives the push token and the message to deliver the notification to the device. Final delivery is performed by the operating system's notification services. Expo acts as a service provider under its terms.</li>
+          <li><strong>Other users:</strong> if you use social features, your display name and normalised email are published in the public profile, which any signed-in user can read when searching by email. Participants in a shared expense, group or settlement can see the amounts, dates, descriptions and notes of those records, and members can see group activity. Do not share data you do not want other participants to see.</li>
+          <li><strong>Authorities and other legitimate recipients:</strong> when a legal obligation or valid request exists, or when necessary to establish, exercise or defend claims.</li>
+        </ul>
+        <p>We do not use advertising networks, analytics providers, crash reporting, session replay or marketing services. FullStory is not enabled in V1. If any of these is added in the future, this policy and the Data safety declaration will be updated before use.</p>
+      </section>
+
+      <section aria-labelledby="transfers">
+        <h2 id="transfers">7. International transfers</h2>
+        <p>Google and Expo are global providers and may process data outside the European Economic Area. Their public data-processing terms describe the safeguards they apply, including, where relevant, contractual mechanisms such as standard contractual clauses. This draft does not claim a specific mechanism other than the one stated in those public terms, nor a specific adequacy decision.</p>
+        <p>Legal counsel must confirm the final position, the applicable mechanism and the information to be given to users before publication. If you need more detail, you can ask at <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>.</p>
+      </section>
+
+      <section aria-labelledby="retention">
+        <h2 id="retention">8. Retention</h2>
+        <ul>
+          <li><strong>Account and personal data:</strong> while the account exists. When you delete it, data is deleted or anonymised as explained in this policy and on the <a href="account-deletion.en.html">account deletion page</a>.</li>
+          <li><strong>Personal financial data:</strong> while the account exists; deleted with the account.</li>
+          <li><strong>Shared and group ledger:</strong> amounts, dates and other ledger data may be retained so that the other participants do not lose their history and balances. The deleted user's identity is removed or anonymised as “Usuario eliminado”. Legal counsel must confirm the balance between the right to erasure and the rights and interests of the other participants.</li>
+          <li><strong>In-app notices:</strong> while the account exists or until deletion. Read and seen stamps are kept with the notice.</li>
+          <li><strong>Push tokens:</strong> until revoked, sign-out or account deletion. A revoked token may be kept as history to avoid resends and is not used to send notices.</li>
+          <li><strong>Delivery metadata:</strong> for the time needed to prevent duplicates, diagnose failures and maintain security; the exact periods depend on Firebase and Expo.</li>
+          <li><strong>Local data:</strong> until you sign out, delete local data, delete the account or uninstall the app.</li>
+          <li><strong>Provider backups and logs:</strong> under their policies and retention periods. This draft does not set a period we cannot verify.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="security">
+        <h2 id="security">9. Security</h2>
+        <p>We apply technical and organisational measures proportionate to the risk, including:</p>
+        <ul>
+          <li>TLS encryption in transit for communications with Firebase and Expo;</li>
+          <li>authentication managed by Firebase Authentication, with hashed password storage and no clear-text password kept in the app;</li>
+          <li>Firestore security rules that limit access to the owner's documents and authorised participants;</li>
+          <li>minimisation of push content, which does not include names, concepts or notes;</li>
+          <li>separation of data per account and deletion of local data on sign-out or account deletion;</li>
+          <li>revocation of push tokens and blocking of the deletion flow when there are pending changes or no connection.</li>
+        </ul>
+        <p>Local app storage is protected by Android's operating-system isolation. This draft does not claim additional encryption of the local SQLite database or preference storage. No system is completely secure; if you detect an incident, contact <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>.</p>
+      </section>
+
+      <section aria-labelledby="rights">
+        <h2 id="rights">10. Your rights</h2>
+        <p>You can exercise the following rights:</p>
+        <ul>
+          <li><strong>Access:</strong> know what data we process and obtain a copy.</li>
+          <li><strong>Rectification:</strong> correct inaccurate or incomplete data.</li>
+          <li><strong>Erasure:</strong> request deletion, subject to the limits of the shared ledger and legal obligations.</li>
+          <li><strong>Restriction:</strong> ask us to suspend certain processing while a complaint is resolved.</li>
+          <li><strong>Portability:</strong> receive your data in a structured, commonly used and machine-readable format, where applicable.</li>
+          <li><strong>Objection:</strong> object to processing based on legitimate interest.</li>
+          <li><strong>Withdraw consent:</strong> withdraw consent for push notifications at any time, without affecting the lawfulness of prior processing.</li>
+          <li><strong>Complaint:</strong> lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es/" rel="noopener noreferrer">www.aepd.es</a>) or with the supervisory authority of your country.</li>
+        </ul>
+        <p>To exercise them, write to <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span> stating the right you exercise and the account concerned. We may ask for additional information to verify your identity. We will respond within the applicable legal period, generally one month, extendable where complexity justifies it.</p>
+        <p>Account deletion is explained on the <a href="account-deletion.en.html">account deletion page</a>. In-app data export will arrive later; in the meantime, you can request a copy by email.</p>
+      </section>
+
+      <section aria-labelledby="age">
+        <h2 id="age">11. Age</h2>
+        <p>The proposed age policy is <strong>18 years or older</strong>. The app is not directed at minors and we do not want to process minors' data. The controller must confirm this policy before publication. If we detect that a minor's data has been processed without a lawful basis, we will delete it.</p>
+      </section>
+
+      <section aria-labelledby="cookies">
+        <h2 id="cookies">12. Cookies and storage technologies</h2>
+        <p>The native app does not use browser cookies. Firebase Authentication, Firestore, Android local storage and Expo use operating-system storage and SDKs, not web cookies. Preferences are stored in the app's local storage.</p>
+        <p>These static pages do not load external fonts, images, scripts, analytics or third-party resources, and they do not set their own cookies. The hosting provider may log technical access data, such as the IP address and request date, under its own policies. Cookies and consent for the future web version are a separate project and are not part of V1.</p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">13. Changes to this policy</h2>
+        <p>We may update this policy to reflect changes in the service, providers or law. We will publish the updated version with a new date and, where the change is significant, notify you in the app or by email before it takes effect. The version published on this page is the one in force.</p>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">14. Contact</h2>
+        <p>For any question about this policy or your data, write to <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>. The data controller is <span class="placeholder">[TITULAR PENDIENTE]</span>, with address at <span class="placeholder">[DOMICILIO PENDIENTE]</span>.</p>
+      </section>
+
+      <section aria-labelledby="annex">
+        <h2 id="annex">Annex A. Technical data mapping</h2>
+        <p>This annex helps keep the policy aligned with the implementation. It is not required to understand your rights.</p>
+        <div class="table-wrap" role="region" aria-label="Mapping between collections and data categories" tabindex="0">
+          <table>
+            <caption>Collections and local storage</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Collections or storage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Account and profile</th>
+                <td><code>users</code>, Firebase Authentication, <code>publicProfiles</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Personal finances</th>
+                <td><code>wallets</code>, <code>transactions</code>, <code>transfers</code>, <code>categories</code></td>
+              </tr>
+              <tr>
+                <th scope="row">1:1 social</th>
+                <td><code>friendRequests</code>, <code>friendships</code>, <code>sharedExpenses</code>, <code>settlements</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Groups</th>
+                <td><code>groups</code>, <code>groupInvitations</code>, join requests, <code>groupExpenses</code>, <code>groupSettlements</code>, <code>groups/{groupId}/activity</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Notifications</th>
+                <td><code>notifications</code>, <code>deviceTokens</code>, <code>pushDeliveries</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Local data</th>
+                <td>SQLite (cache, queue, conflicts and sync state) and AsyncStorage (preferences)</td>
+              </tr>
+              <tr>
+                <th scope="row">Diagnostics</th>
+                <td>Local app logs and technical logs from Firebase and Expo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>MisGastos · <a href="index.html">All documents</a> · <a href="privacy-policy.es.html" lang="es" hreflang="es">Versión en español</a> · <a href="terms.en.html">Terms</a> · <a href="legal-notice.en.html">Legal notice</a> · <a href="account-deletion.en.html">Account deletion</a></p>
+    <p class="small">Technical draft pending legal review. Controller: <span class="placeholder">[TITULAR PENDIENTE]</span> · Tax ID: <span class="placeholder">[NIF/CIF PENDIENTE]</span> · Address: <span class="placeholder">[DOMICILIO PENDIENTE]</span> · Jurisdiction: <span class="placeholder">[JURISDICCIÓN PENDIENTE]</span>.</p>
+  </footer>
+</body>
+</html>

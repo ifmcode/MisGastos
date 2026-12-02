@@ -1,0 +1,255 @@
+{
+  "title": "Términos de uso",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "Estos términos regulan el uso de la aplicación MisGastos para Android. Al crear una cuenta o usar la app, aceptas estos términos y la política de privacidad."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Borrador. Los datos del titular, la jurisdicción y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Quiénes somos y aceptación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "MisGastos es una aplicación de finanzas personales y compartidas operada por [TITULAR PENDIENTE], con NIF/CIF [NIF/CIF PENDIENTE], domicilio en [DOMICILIO PENDIENTE] y correo de contacto [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Al descargar, crear una cuenta o usar la app, aceptas estos términos. Si no estás de acuerdo, no uses el servicio. Debes tener al menos 18 años o la capacidad legal necesaria para aceptar estos términos; el titular debe confirmar la política de edad antes de publicar."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Descripción del servicio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "MisGastos te permite registrar carteras, ingresos, gastos, transferencias y categorías; consultar saldos e historiales; añadir amigos; registrar gastos compartidos y liquidaciones; crear grupos, invitar miembros, registrar gastos de grupo y liquidar deudas; y recibir avisos dentro de la app o, si lo autorizas, notificaciones push."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La app se ofrece en la versión y con las funciones que estén publicadas en cada momento. El titular debe confirmar las condiciones económicas; este borrador no fija precio, suscripción ni compras dentro de la app. Podemos modificar, suspender o retirar funciones, avisando cuando sea razonable."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Tu cuenta y tu responsabilidad"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Debes proporcionar un correo electrónico válido y mantenerlo actualizado. Si usas Google, los datos de identidad provienen de tu cuenta de Google.",
+        "Eres responsable de mantener la confidencialidad de tus credenciales y de toda la actividad realizada con tu cuenta. No compartas tu cuenta ni tus contraseñas.",
+        "Debes usar una cuenta propia. No suplantes a otra persona ni crees cuentas para eludir una suspensión o una medida de seguridad.",
+        "Debes verificar tu correo cuando la app lo solicite. Algunas funciones pueden quedar bloqueadas hasta que la verificación se complete.",
+        "Si detectas un acceso no autorizado, cambia la contraseña y contacta en [EMAIL DE CONTACTO PENDIENTE]."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Uso aceptable"
+    },
+    {
+      "kind": "paragraph",
+      "text": "No puedes usar MisGastos para:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "incumplir la ley, cometer fraude, blanquear dinero o financiar actividades ilícitas;",
+        "acosar, amenazar, suplantar o difamar a otras personas, o publicar contenido ilegal, abusivo o que vulnere derechos de terceros;",
+        "introducir datos de otras personas sin base legítima o sin su consentimiento cuando sea necesario;",
+        "extraer, rastrear o automatizar el acceso al servicio sin autorización, o intentar eludir las reglas de seguridad, la autenticación o los límites de uso;",
+        "realizar ingeniería inversa, descompilar o modificar la app, salvo en los casos permitidos por la ley;",
+        "introducir malware, código dañino o realizar ataques de denegación de servicio;",
+        "usar la app para enviar spam o comunicaciones no solicitadas a otros usuarios."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Podemos investigar y adoptar medidas proporcionadas, incluida la suspensión o el cierre de la cuenta, si detectamos un uso que vulnere estos términos o ponga en riesgo el servicio o a otras personas."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Datos financieros: qué es y qué no es MisGastos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "MisGastos no mueve dinero real. No conecta con bancos, no ejecuta pagos, no custodia fondos, no emite tarjetas y no presta servicios de pago. Los saldos, gastos, transferencias y liquidaciones son un registro de la información que introduces tú y, en su caso, los demás participantes."
+    },
+    {
+      "kind": "list",
+      "items": [
+        "La app no verifica que los importes, fechas, descripciones o saldos sean exactos. Los cálculos se basan en los datos introducidos y pueden contener errores.",
+        "Una liquidación registra un acuerdo o un movimiento entre las partes; no acredita que el dinero se haya pagado realmente.",
+        "MisGastos no ofrece asesoramiento financiero, fiscal, contable, legal ni de inversión. Para decisiones importantes, consulta a un profesional y usa tus extractos y documentos oficiales.",
+        "Eres responsable de la exactitud de los datos que introduces y de las consecuencias de las decisiones que tomes a partir de ellos."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Gastos compartidos, grupos y otros miembros"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cuando usas funciones sociales o de grupo, compartes datos con otras personas:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "tu nombre visible y tu correo normalizado se publican en el perfil público, que puede leer cualquier usuario autenticado que busque por correo;",
+        "los participantes de un gasto compartido o de una liquidación ven el importe, la moneda, la fecha, la descripción, las notas y quién pagó;",
+        "los miembros de un grupo ven el nombre, la descripción, la moneda, los miembros, los gastos, las liquidaciones y la actividad del grupo;",
+        "los demás participantes conservan su historial y sus saldos aunque tú elimines tu cuenta, según la política de datos compartidos."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Debes tener una base legítima para introducir datos de otras personas y limitarte a lo necesario. No introduzcas datos sensibles ni información que no quieras que vean los participantes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La eliminación de la cuenta exige que todas tus deudas con amigos y grupos estén saldadas en todas las monedas; no se exige que los demás miembros estén en paz entre ellos. Es una regla del producto para no alterar los saldos de los demás; no es un mecanismo de cobro de deudas ni sustituye los acuerdos entre las partes."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Disponibilidad, cambios y mantenimiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El servicio se presta «tal cual» y «según disponibilidad». No garantizamos que esté siempre disponible, libre de errores o libre de interrupciones. Podemos realizar mantenimiento, actualizaciones o cambios que afecten temporalmente al acceso."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Algunas funciones dependen de servicios de terceros, como Firebase o Expo Push Service. Una interrupción, un cambio de precio o una limitación de esos proveedores puede afectar al servicio. La app también puede requerir conexión para determinadas operaciones, como crear grupos, gestionar amistades o eliminar la cuenta."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Propiedad intelectual"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La app, su código, su diseño, su marca, sus textos y sus elementos gráficos pertenecen al titular o a sus licenciantes. No se te concede más derecho que el necesario para usar la app conforme a estos términos. No puedes copiar, distribuir, vender, alquilar, sublicenciar ni crear obras derivadas sin autorización, salvo en los casos permitidos por la ley."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los nombres y logotipos de terceros pertenecen a sus titulares. Las referencias a Firebase, Expo, Google o Android se hacen a título informativo."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Contenido del usuario"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Conservas la titularidad de los datos y contenidos que introduces. Nos concedes una licencia limitada para alojarlos, procesarlos, sincronizarlos y mostrarlos a los participantes que correspondan, con la única finalidad de prestar el servicio y cumplir la ley. Esta licencia termina cuando eliminas el contenido o la cuenta, salvo por los registros compartidos que deban conservarse para los demás participantes y por las obligaciones legales."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Eres responsable de que el contenido que introduces sea lícito y de no vulnerar derechos de terceros. Podemos retirar contenido o suspender cuentas cuando exista una reclamación fundada o una obligación legal."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Limitación de responsabilidad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "En la medida máxima permitida por la ley aplicable, el titular no será responsable de:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "errores, omisiones o inexactitudes en los datos introducidos por ti o por otros usuarios;",
+        "decisiones financieras, fiscales o legales que tomes a partir de la información de la app;",
+        "pérdidas derivadas de fallos de conexión, indisponibilidad, mantenimiento o cambios en servicios de terceros;",
+        "pérdida de datos locales por desinstalación, borrado de datos, cambio de dispositivo o cierre de sesión;",
+        "accesos no autorizados causados por la pérdida o el uso indebido de tus credenciales o de tu dispositivo;",
+        "daños indirectos, lucro cesante o pérdida de oportunidades, cuando la ley permita limitarlos."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Nada en estos términos excluye o limita la responsabilidad que no pueda excluirse o limitarse legalmente, incluidos los derechos imperativos de los consumidores y la responsabilidad por dolo o negligencia grave. Si la ley aplicable no permite alguna limitación, se aplicará solo hasta el límite permitido."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "11. Suspensión y terminación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Puedes dejar de usar el servicio y eliminar tu cuenta en cualquier momento desde Ajustes → Eliminar cuenta, siempre que se cumplan las condiciones de saldos saldados y de propiedad de grupos. También puedes solicitar la eliminación por correo a [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Podemos suspender o cerrar tu cuenta si incumples estos términos, si es necesario por seguridad, si lo exige la ley o si el servicio deja de ser viable. Cuando sea posible, avisaremos antes. La suspensión o el cierre no te eximen de las obligaciones pendientes con otros participantes ni de las obligaciones legales."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las secciones sobre datos financieros, contenido del usuario, propiedad intelectual, limitación de responsabilidad, jurisdicción y aquellas que por su naturaleza deban sobrevivir seguirán aplicándose después de la terminación."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "12. Eliminación de cuenta"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La eliminación es permanente y se explica en detalle en la página de eliminación de cuenta. Requiere que todas tus deudas con amigos y grupos estén saldadas en todas las monedas (las deudas entre otros miembros no cuentan), que no seas propietario de un grupo con otras personas y que vuelvas a autenticarte. El flujo es online y puede fallar parcialmente; está diseñado para poder reintentarse sin dejar la cuenta a medias."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los datos compartidos se conservan y se anonimizan según la política de privacidad. Una vez completada la eliminación, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "13. Cambios en los términos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Podemos actualizar estos términos para reflejar cambios en el servicio, en la ley o en los proveedores. Publicaremos la versión actualizada con una nueva fecha y, cuando el cambio sea relevante, avisaremos dentro de la app o por correo antes de que surta efecto. Si no aceptas los nuevos términos, debes dejar de usar el servicio y puedes eliminar tu cuenta."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "14. Legislación y jurisdicción"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La legislación aplicable y la jurisdicción se indican a continuación: [JURISDICCIÓN PENDIENTE]. Para los consumidores, serán competentes los tribunales de su domicilio cuando la ley lo imponga, sin perjuicio de otros fueros legalmente aplicables. La asesoría legal debe confirmar esta cláusula antes de publicar."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "15. Contacto"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Para cualquier duda sobre estos términos, escribe a [EMAIL DE CONTACTO PENDIENTE]. El titular es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Consulta también la política de privacidad y el aviso legal."
+    }
+  ]
+}

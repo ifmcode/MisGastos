@@ -1,0 +1,180 @@
+{
+  "title": "Aviso legal",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "Este aviso legal identifica al titular del sitio y de la aplicación MisGastos y establece las condiciones generales de acceso, uso y responsabilidad."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Borrador. Los datos del titular y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Datos identificativos del titular"
+    },
+    {
+      "kind": "paragraph",
+      "text": "En cumplimiento del deber de información de la Ley de Servicios de la Sociedad de la Información y de Comercio Electrónico, se indican los siguientes datos:"
+    },
+    {
+      "kind": "identity",
+      "rows": [
+        {
+          "label": "Titular",
+          "value": "[TITULAR PENDIENTE]"
+        },
+        {
+          "label": "NIF/CIF",
+          "value": "[NIF/CIF PENDIENTE]"
+        },
+        {
+          "label": "Domicilio",
+          "value": "[DOMICILIO PENDIENTE]"
+        },
+        {
+          "label": "Correo de contacto",
+          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+        },
+        {
+          "label": "Jurisdicción",
+          "value": "[JURISDICCIÓN PENDIENTE]"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "El titular debe completar estos datos antes de publicar el sitio. Este borrador no designa un delegado de protección de datos; la asesoría legal debe confirmar si es necesario."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Objeto"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Este sitio publica información sobre MisGastos y aloja los documentos legales de la aplicación para Android: la política de privacidad, los términos de uso, este aviso legal y la información sobre la eliminación de cuenta. El sitio no es una tienda online, no permite contratar servicios ni realizar pagos y no constituye una oferta comercial vinculante."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La app es una herramienta de registro de finanzas personales y compartidas. No mueve dinero real, no conecta con bancos, no custodia fondos y no presta servicios de pago. Consulta los términos de uso para conocer el alcance del servicio."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Acceso y uso del sitio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El acceso a este sitio es gratuito y no requiere registro. Debes usar el sitio de forma diligente, lícita y respetuosa, sin realizar acciones que puedan dañarlo, saturarlo, impedir su normal funcionamiento o vulnerar derechos de terceros."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El acceso a la app y a las funciones que requieren cuenta se rige por los términos de uso y por la política de privacidad."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Propiedad intelectual e industrial"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los textos, el diseño, la estructura, la marca, el logotipo, el código y los demás elementos de este sitio y de la app pertenecen al titular o a sus licenciantes y están protegidos por la normativa de propiedad intelectual e industrial."
+    },
+    {
+      "kind": "paragraph",
+      "text": "No se concede ninguna licencia o cesión de derechos sobre ellos, salvo la necesaria para consultar el sitio y usar la app conforme a los términos. Queda prohibida su reproducción, distribución, transformación, comunicación pública o puesta a disposición sin autorización, salvo en los supuestos permitidos por la ley."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los nombres y logotipos de terceros pertenecen a sus titulares. Las referencias a Firebase, Expo, Google, Android o GitHub se hacen a título informativo."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Responsabilidad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El titular adopta medidas razonables para mantener el sitio actualizado y libre de errores, pero no garantiza la exactitud, integridad o disponibilidad permanente de los contenidos. El sitio puede sufrir interrupciones por mantenimiento, problemas técnicos o causas ajenas."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El titular no responde de los daños derivados del uso indebido del sitio, de la imposibilidad de acceso, de la pérdida de datos locales o de decisiones tomadas a partir de la información publicada, en la medida permitida por la ley. Nada en este aviso excluye la responsabilidad que no pueda excluirse legalmente, incluidos los derechos imperativos de los consumidores."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La información de este sitio no constituye asesoramiento financiero, fiscal, contable, legal ni de inversión. Para decisiones importantes, consulta a un profesional."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Enlaces"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Este sitio puede incluir enlaces a páginas de terceros, como la Agencia Española de Protección de Datos, Firebase, Expo o Google Play. El titular no controla esos sitios ni responde de sus contenidos, políticas o disponibilidad. Los enlaces se ofrecen para facilitar información y no implican una recomendación o afiliación."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Si detectas un enlace roto o un contenido inadecuado, puedes comunicarlo en [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Protección de datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El tratamiento de datos personales se explica en la política de privacidad. Allí encontrarás el responsable, las finalidades, las bases jurídicas, los destinatarios, las transferencias internacionales, la conservación, la seguridad y tus derechos, incluida la posibilidad de reclamar ante la Agencia Española de Protección de Datos."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Para ejercer tus derechos o plantear una consulta, escribe a [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Cookies y almacenamiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Este sitio estático no carga fuentes, imágenes, scripts, analítica ni recursos de terceros, y no instala cookies propias. El proveedor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP y la fecha de la petición, conforme a sus propias políticas."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La app nativa no usa cookies de navegador. Usa el almacenamiento del sistema Android, Firebase Authentication, Firestore y Expo. El trabajo de cookies y consentimiento de la futura versión web es un proyecto separado y no forma parte de V1. Consulta la política de privacidad para más detalle."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Legislación y jurisdicción"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La legislación aplicable y la jurisdicción se indican a continuación: [JURISDICCIÓN PENDIENTE]. Para los consumidores, serán competentes los tribunales de su domicilio cuando la ley lo imponga. La asesoría legal debe confirmar esta cláusula antes de publicar."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Contacto"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Para cualquier cuestión sobre este aviso legal, escribe a [EMAIL DE CONTACTO PENDIENTE]. El titular es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Consulta también los términos de uso, la política de privacidad y la información sobre eliminación de cuenta."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Delete account",
+  "subtitle": "Review your balances before deleting the account.",
+  "backHint": "Goes back to the previous screen",
+  "loading": "Checking your balances…",
+  "loadErrorTitle": "The account could not be checked",
+  "retry": "Try again",
+  "retryAccessibility": "Retry the account check",
+  "explanation": {
+    "title": "What deleting your account means",
+    "permanent": "Deletion is permanent: it cannot be undone and you will lose access to the account.",
+    "settled": "You can only delete the account when every debt with your friends and groups is settled, in every currency.",
+    "groupSettled": "In a group, only debts you are part of count: if another member owes a third party, that does not block your deletion.",
+    "online": "You need a connection and there can be no changes waiting to upload from this device.",
+    "sharedData": "Expenses and settlements you share stay so the balances of the other members do not change; your profile and identity are removed or anonymised.",
+    "legal": "You can read the details in the privacy policy and the terms of use."
+  },
+  "ready": {
+    "title": "All balances are settled",
+    "body": "You can now continue with the account deletion."
+  },
+  "blockers": {
+    "title": "Outstanding balances",
+    "hint": "Settle these amounts before deleting the account.",
+    "friendOwesYou": "{{name}} owes you {{amount}}",
+    "youOweFriend": "You owe {{name}} {{amount}}",
+    "youAreOwed": "You are owed {{amount}}",
+    "youOwe": "You owe {{amount}}",
+    "settle": "Settle",
+    "settleHint": "Opens the screen to settle this debt.",
+    "settleFriendAccessibility": "Open {{name}}'s account to settle the debt",
+    "settleGroupAccessibility": "Open the settlement of the group {{name}}",
+    "transfer": "Transfer ownership",
+    "transferHint": "Opens the group to choose another owner.",
+    "transferAccessibility": "Open the group {{name}} to transfer the ownership",
+    "ownedGroupBody": "You are the owner and the group has more members. Transfer the ownership before deleting the account."
+  },
+  "warnings": {
+    "offline": "There is no connection. Reconnect to delete the account.",
+    "pending_one": "{{count}} change waiting to upload. Sync before deleting the account.",
+    "pending_other": "{{count}} changes waiting to upload. Sync before deleting the account.",
+    "conflicts_one": "{{count}} unresolved conflict. Resolve it before deleting the account.",
+    "conflicts_other": "{{count}} unresolved conflicts. Resolve them before deleting the account."
+  },
+  "reauth": {
+    "title": "Confirm your identity",
+    "body": "For security, the app asks you to sign in again right before wiping the account.",
+    "methodAccessibility": "Method to confirm your identity",
+    "unavailable": "This account does not offer a confirmation method supported by in-app deletion. Contact support to delete the account.",
+    "methods": {
+      "password": "Password",
+      "google": "Google"
+    },
+    "passwordLabel": "Current password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordAccessibility": "Password to confirm the account deletion",
+    "passwordHint": "It is only used to confirm your identity before the deletion.",
+    "googleHint": "Confirming opens the Google window to sign in again."
+  },
+  "footer": {
+    "delete": "Delete account",
+    "deleteHint": "Permanently deletes the account and your personal data.",
+    "busy": "Deleting the account…",
+    "disabledHint": "Settle every balance and resolve the notices to enable the deletion."
+  },
+  "confirm": {
+    "title": "Delete the account",
+    "message": "Your profile, wallets, movements, transfers, categories, notifications and local data will be removed. This action is permanent and cannot be undone.",
+    "confirm": "Delete permanently",
+    "cancel": "Cancel"
+  },
+  "success": {
+    "title": "Account deleted",
+    "body": "We removed your account and your personal data. Taking you to the sign-in screen."
+  },
+  "errors": {
+    "SIGN_IN_REQUIRED": "Your session expired. Sign in again to delete the account.",
+    "OFFLINE": "There is no connection. Reconnect to delete the account.",
+    "PENDING_CHANGES": "There are changes waiting to upload. Sync before deleting the account.",
+    "BALANCE_NOT_SETTLED": "You still have outstanding balances. Settle every account before deleting it.",
+    "OWNED_GROUP": "You own a group with more members. Transfer the ownership before deleting the account.",
+    "REAUTH_REQUIRED": "We need to confirm your identity before wiping the account.",
+    "REAUTH_CANCELLED": "The confirmation was cancelled. The account has not been deleted.",
+    "INVALID_PASSWORD": "The password is not correct. Try again.",
+    "REAUTH_FAILED": "Your identity could not be confirmed. Try again.",
+    "DELETE_FAILED": "The account could not be deleted. Try again.",
+    "LOAD_FAILED": "Your account could not be checked. Try again."
+  }
+}

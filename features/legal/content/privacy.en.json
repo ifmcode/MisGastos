@@ -1,0 +1,429 @@
+{
+  "title": "Privacy policy",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "This policy explains what data MisGastos processes, why, on which legal basis, who receives it, how long it is kept and how you can exercise your rights."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Version: technical draft · Last updated: [FECHA PENDIENTE] · Language: English translation (the Spanish version is binding)"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Language. The Spanish version is the binding version. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Draft. The controller details and the legal review are pending. Text in brackets is a placeholder and does not identify any real person, company, address, tax ID, email or jurisdiction."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Summary"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "MisGastos records the data you enter to manage wallets, movements, transfers, categories, friends, shared expenses, groups and settlements.",
+        "The app does not move real money, does not connect to banks and does not execute payments. Balances are a record of the information entered by you and, where applicable, by the other participants.",
+        "Push notifications are optional, require the operating-system permission and are transactional. We do not send marketing in V1.",
+        "When you use social or group features, other users can see your display name and normalised email in the public profile, and participants can see the amounts, dates and descriptions of shared records.",
+        "You can delete your account from Settings → Delete account when all your friend and group balances are settled. Deletion is permanent.",
+        "We do not sell data, do not use advertising or product analytics, do not build advertising profiles and do not use crash reporting or session replay in V1."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Data controller"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The data controller is the owner of MisGastos, whose identification and contact details are set out below:"
+    },
+    {
+      "kind": "identity",
+      "rows": [
+        {
+          "label": "Controller",
+          "value": "[TITULAR PENDIENTE]"
+        },
+        {
+          "label": "Tax ID",
+          "value": "[NIF/CIF PENDIENTE]"
+        },
+        {
+          "label": "Address",
+          "value": "[DOMICILIO PENDIENTE]"
+        },
+        {
+          "label": "Contact email",
+          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+        },
+        {
+          "label": "Jurisdiction",
+          "value": "[JURISDICCIÓN PENDIENTE]"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "This draft does not appoint a data protection officer. Legal counsel must confirm whether one is required."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Scope, versions and language"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This policy applies to the MisGastos Android app in its V1 version and to the static pages that host these legal documents. The web version of the app is future work and is outside this policy; web cookies and consent will be covered by their own document when that work exists."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The Spanish version is binding. The English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. What data we process"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We process the categories of data described below. The “Required” column indicates whether the data is necessary to create the account or to use the relevant feature; it does not mean that you must use every feature."
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Category",
+        "Data",
+        "Source",
+        "Required"
+      ],
+      "rows": [
+        [
+          "Account and identity",
+          "Email address, user identifier, email-verification status and the basic Google account data you authorise (email and name). Firebase Authentication manages the password and stores it hashed; MisGastos does not keep the password in clear text.",
+          "You and the authentication provider",
+          "Yes, to create the account"
+        ],
+        [
+          "Profile and preferences",
+          "Display name, preferred currency, light/dark theme, app language, preference about registering shared expenses in a wallet and the state of the notification-permission prompt.",
+          "You",
+          "Display name and currency, yes; the rest are optional"
+        ],
+        [
+          "Personal finances",
+          "Wallets (name, currency, type, colour, icon, initial balance, inclusion in totals, archive and order), movements (type, amount, currency, date, concept, notes, category and wallet), transfers (source and destination wallet, amount, currency, date and notes), categories (name, type, icon, colour and order) and derived balances.",
+          "You",
+          "Yes, to use the feature"
+        ],
+        [
+          "1:1 shared finances",
+          "Friendships and friend requests; public profile (display name and normalised email); shared expenses (amount, currency, date, description, notes, payer, participants, split mode, shares and linked wallet or category); settlements (amount, currency, date, note and linked movement).",
+          "You and the other participants",
+          "Only if you use the feature"
+        ],
+        [
+          "Groups",
+          "Name, description, default currency, owner, members, join code, debt-simplification preference, invitations, join requests, group expenses, group settlements and group activity (event type, actor, affected member, name in leave or removal snapshots, amounts, currency, description, changes and dates).",
+          "You and the other members",
+          "Only if you use the feature"
+        ],
+        [
+          "Notifications",
+          "In-app notices (type, identifiers, amount, currency, read and seen stamps), push tokens (Expo token, platform, locale, creation and last-seen dates, and revocation) and delivery metadata (delivery marker, attempts, status and provider error codes). Push payloads do not include names, concepts or notes.",
+          "You, the app and the providers",
+          "In-app notices, yes for the feature; push is optional"
+        ],
+        [
+          "Local device data",
+          "SQLite cache with personal and social records, pending write queue, sync conflicts, sync state, AsyncStorage preferences and local technical logs.",
+          "The app on your device",
+          "For offline mode and local operation"
+        ],
+        [
+          "Diagnostics",
+          "Technical logs from the app and the providers: errors, timestamps and technical identifiers needed to operate, protect and diagnose the service. We do not use a crash-reporting or product-analytics SDK.",
+          "The app and the providers",
+          "Technical data needed for the service"
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Shared records may contain other people's data (for example, a friend's or group member's display name). If you enter third-party data, you must have a lawful basis and limit it to what the feature needs."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Why we use the data and on which legal basis"
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Purpose",
+        "Legal basis",
+        "Scope"
+      ],
+      "rows": [
+        [
+          "Create and authenticate the account; verify the email; manage the profile",
+          "Performance of a contract (Art. 6(1)(b) GDPR)",
+          "Necessary to use the app"
+        ],
+        [
+          "Record wallets, movements, transfers, categories and personal balances",
+          "Performance of a contract (Art. 6(1)(b) GDPR)",
+          "Core app feature"
+        ],
+        [
+          "Manage friends, shared expenses, groups, settlements and shared activity",
+          "Performance of a contract (Art. 6(1)(b) GDPR); legitimate interest in preserving the integrity of the shared ledger and the rights of the other participants (Art. 6(1)(f) GDPR), to be confirmed by legal counsel",
+          "Only if you use social or group features"
+        ],
+        [
+          "Show transactional in-app notices (settlements, requests, group events)",
+          "Performance of a contract (Art. 6(1)(b) GDPR)",
+          "Part of how the app works"
+        ],
+        [
+          "Send push notifications to the device",
+          "Consent (Art. 6(1)(a) GDPR), given through the operating-system permission; you can withdraw it",
+          "Optional"
+        ],
+        [
+          "Security, abuse and fraud prevention, integrity and service diagnostics",
+          "Legitimate interest (Art. 6(1)(f) GDPR)",
+          "Proportionate technical and organisational measures"
+        ],
+        [
+          "Support",
+          "Performance of a contract or legitimate interest",
+          "Only when you contact us"
+        ],
+        [
+          "Comply with legal obligations and respond to authority requests",
+          "Legal obligation (Art. 6(1)(c) GDPR)",
+          "When an applicable obligation exists"
+        ]
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "We do not use your data for advertising, marketing, product analytics, advertising profiling or automated decisions with legal effects. We do not sell or rent data."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Push notifications and consent"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Push notifications are optional. The app registers a push token only if you are signed in, you have granted the operating-system notification permission and the Expo project is configured. If you deny the permission, the in-app notice inbox keeps working."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Push notices are transactional: settlements, friend requests, group invitations or join requests and group events. We do not send promotions or marketing in V1. The push content is limited to the event type, amount and currency; it does not include names, concepts or notes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "You can withdraw consent and disable notifications from Settings → Notifications or from the operating-system settings. Withdrawal does not affect in-app notices or the rest of the service. When you sign out, the app tries to revoke the push token; if there is no connection, revocation may be delayed and the provider may stop delivering notices if the token is no longer valid."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Recipients, processors and third parties"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We do not sell data. Data is disclosed only to the recipients needed to operate the service:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Google Firebase (Google): provides Firebase Authentication, Cloud Firestore and Cloud Functions when deployed. It hosts authentication, the database and the function that prepares and sends push notices. It acts as a service provider and processes data under its terms and data processing agreement.",
+        "Expo Push Service (Expo): receives the push token and the message to deliver the notification to the device. Final delivery is performed by the operating system's notification services. Expo acts as a service provider under its terms.",
+        "Other users: if you use social features, your display name and normalised email are published in the public profile, which any signed-in user can read when searching by email. Participants in a shared expense, group or settlement can see the amounts, dates, descriptions and notes of those records, and members can see group activity. Do not share data you do not want other participants to see.",
+        "Authorities and other legitimate recipients: when a legal obligation or valid request exists, or when necessary to establish, exercise or defend claims."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "We do not use advertising networks, analytics providers, crash reporting, session replay or marketing services. FullStory is not enabled in V1. If any of these is added in the future, this policy and the Data safety declaration will be updated before use."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. International transfers"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Google and Expo are global providers and may process data outside the European Economic Area. Their public data-processing terms describe the safeguards they apply, including, where relevant, contractual mechanisms such as standard contractual clauses. This draft does not claim a specific mechanism other than the one stated in those public terms, nor a specific adequacy decision."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Legal counsel must confirm the final position, the applicable mechanism and the information to be given to users before publication. If you need more detail, you can ask at [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Retention"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Account and personal data: while the account exists. When you delete it, data is deleted or anonymised as explained in this policy and on the account deletion page.",
+        "Personal financial data: while the account exists; deleted with the account.",
+        "Shared and group ledger: amounts, dates and other ledger data may be retained so that the other participants do not lose their history and balances. The deleted user's identity is removed or anonymised as “Usuario eliminado”. Legal counsel must confirm the balance between the right to erasure and the rights and interests of the other participants.",
+        "In-app notices: while the account exists or until deletion. Read and seen stamps are kept with the notice.",
+        "Push tokens: until revoked, sign-out or account deletion. A revoked token may be kept as history to avoid resends and is not used to send notices.",
+        "Delivery metadata: for the time needed to prevent duplicates, diagnose failures and maintain security; the exact periods depend on Firebase and Expo.",
+        "Local data: until you sign out, delete local data, delete the account or uninstall the app.",
+        "Provider backups and logs: under their policies and retention periods. This draft does not set a period we cannot verify."
+      ]
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Security"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We apply technical and organisational measures proportionate to the risk, including:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "TLS encryption in transit for communications with Firebase and Expo;",
+        "authentication managed by Firebase Authentication, with hashed password storage and no clear-text password kept in the app;",
+        "Firestore security rules that limit access to the owner's documents and authorised participants;",
+        "minimisation of push content, which does not include names, concepts or notes;",
+        "separation of data per account and deletion of local data on sign-out or account deletion;",
+        "revocation of push tokens and blocking of the deletion flow when there are pending changes or no connection."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "Local app storage is protected by Android's operating-system isolation. This draft does not claim additional encryption of the local SQLite database or preference storage. No system is completely secure; if you detect an incident, contact [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Your rights"
+    },
+    {
+      "kind": "paragraph",
+      "text": "You can exercise the following rights:"
+    },
+    {
+      "kind": "list",
+      "items": [
+        "Access: know what data we process and obtain a copy.",
+        "Rectification: correct inaccurate or incomplete data.",
+        "Erasure: request deletion, subject to the limits of the shared ledger and legal obligations.",
+        "Restriction: ask us to suspend certain processing while a complaint is resolved.",
+        "Portability: receive your data in a structured, commonly used and machine-readable format, where applicable.",
+        "Objection: object to processing based on legitimate interest.",
+        "Withdraw consent: withdraw consent for push notifications at any time, without affecting the lawfulness of prior processing.",
+        "Complaint: lodge a complaint with the Spanish Data Protection Agency (www.aepd.es) or with the supervisory authority of your country."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "To exercise them, write to [EMAIL DE CONTACTO PENDIENTE] stating the right you exercise and the account concerned. We may ask for additional information to verify your identity. We will respond within the applicable legal period, generally one month, extendable where complexity justifies it."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Account deletion is explained on the account deletion page. In-app data export will arrive later; in the meantime, you can request a copy by email."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "11. Age"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The proposed age policy is 18 years or older. The app is not directed at minors and we do not want to process minors' data. The controller must confirm this policy before publication. If we detect that a minor's data has been processed without a lawful basis, we will delete it."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "12. Cookies and storage technologies"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The native app does not use browser cookies. Firebase Authentication, Firestore, Android local storage and Expo use operating-system storage and SDKs, not web cookies. Preferences are stored in the app's local storage."
+    },
+    {
+      "kind": "paragraph",
+      "text": "These static pages do not load external fonts, images, scripts, analytics or third-party resources, and they do not set their own cookies. The hosting provider may log technical access data, such as the IP address and request date, under its own policies. Cookies and consent for the future web version are a separate project and are not part of V1."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "13. Changes to this policy"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We may update this policy to reflect changes in the service, providers or law. We will publish the updated version with a new date and, where the change is significant, notify you in the app or by email before it takes effect. The version published on this page is the one in force."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "14. Contact"
+    },
+    {
+      "kind": "paragraph",
+      "text": "For any question about this policy or your data, write to [EMAIL DE CONTACTO PENDIENTE]. The data controller is [TITULAR PENDIENTE], with address at [DOMICILIO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "Annex A. Technical data mapping"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This annex helps keep the policy aligned with the implementation. It is not required to understand your rights."
+    },
+    {
+      "kind": "table",
+      "headers": [
+        "Category",
+        "Collections or storage"
+      ],
+      "rows": [
+        [
+          "Account and profile",
+          "users, Firebase Authentication, publicProfiles"
+        ],
+        [
+          "Personal finances",
+          "wallets, transactions, transfers, categories"
+        ],
+        [
+          "1:1 social",
+          "friendRequests, friendships, sharedExpenses, settlements"
+        ],
+        [
+          "Groups",
+          "groups, groupInvitations, join requests, groupExpenses, groupSettlements, groups/{groupId}/activity"
+        ],
+        [
+          "Notifications",
+          "notifications, deviceTokens, pushDeliveries"
+        ],
+        [
+          "Local data",
+          "SQLite (cache, queue, conflicts and sync state) and AsyncStorage (preferences)"
+        ],
+        [
+          "Diagnostics",
+          "Local app logs and technical logs from Firebase and Expo"
+        ]
+      ]
+    }
+  ]
+}

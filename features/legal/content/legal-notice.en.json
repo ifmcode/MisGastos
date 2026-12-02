@@ -1,0 +1,180 @@
+{
+  "title": "Legal notice",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "This legal notice identifies the owner of the MisGastos site and application and sets out the general conditions for access, use and liability."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Version: technical draft · Last updated: [FECHA PENDIENTE] · Language: English translation (the Spanish version is binding)"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Language. The Spanish version is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Draft. The controller details and the legal review are pending. Text in brackets is a placeholder and does not identify any real person, company, address, tax ID, email or jurisdiction."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Controller identification"
+    },
+    {
+      "kind": "paragraph",
+      "text": "In compliance with the information duty under the Spanish Information Society Services and Electronic Commerce Act, the following details are provided:"
+    },
+    {
+      "kind": "identity",
+      "rows": [
+        {
+          "label": "Controller",
+          "value": "[TITULAR PENDIENTE]"
+        },
+        {
+          "label": "Tax ID",
+          "value": "[NIF/CIF PENDIENTE]"
+        },
+        {
+          "label": "Address",
+          "value": "[DOMICILIO PENDIENTE]"
+        },
+        {
+          "label": "Contact email",
+          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+        },
+        {
+          "label": "Jurisdiction",
+          "value": "[JURISDICCIÓN PENDIENTE]"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "The controller must complete these details before publishing the site. This draft does not appoint a data protection officer; legal counsel must confirm whether one is required."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Purpose"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This site publishes information about MisGastos and hosts the Android app's legal documents: the privacy policy, the terms of use, this legal notice and the account deletion information. The site is not an online shop, does not allow services to be contracted or payments to be made and does not constitute a binding commercial offer."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The app is a tool for recording personal and shared finances. It does not move real money, does not connect to banks, does not hold funds and does not provide payment services. See the terms of use for the scope of the service."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Access to and use of the site"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Access to this site is free and does not require registration. You must use the site diligently, lawfully and respectfully, without taking actions that may damage it, overload it, prevent its normal operation or infringe third-party rights."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Access to the app and to features that require an account is governed by the terms of use and the privacy policy."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Intellectual and industrial property"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The texts, design, structure, brand, logo, code and other elements of this site and the app belong to the controller or its licensors and are protected by intellectual and industrial property law."
+    },
+    {
+      "kind": "paragraph",
+      "text": "No licence or assignment of rights is granted over them, beyond what is necessary to view the site and use the app under the terms. Reproduction, distribution, transformation, public communication or making them available without authorisation is prohibited, except where permitted by law."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Third-party names and logos belong to their owners. References to Firebase, Expo, Google, Android or GitHub are for information only."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Liability"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The controller takes reasonable measures to keep the site updated and error-free, but does not guarantee the accuracy, completeness or permanent availability of the content. The site may experience interruptions due to maintenance, technical problems or causes beyond its control."
+    },
+    {
+      "kind": "paragraph",
+      "text": "To the extent permitted by law, the controller is not liable for damage arising from misuse of the site, inability to access it, loss of local data or decisions taken based on the published information. Nothing in this notice excludes liability that cannot legally be excluded, including mandatory consumer rights."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The information on this site does not constitute financial, tax, accounting, legal or investment advice. For important decisions, consult a professional."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Links"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This site may include links to third-party pages, such as the Spanish Data Protection Agency, Firebase, Expo or Google Play. The controller does not control those sites and is not responsible for their content, policies or availability. Links are provided for information and do not imply a recommendation or affiliation."
+    },
+    {
+      "kind": "paragraph",
+      "text": "If you find a broken link or inappropriate content, you can report it at [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Data protection"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The processing of personal data is explained in the privacy policy. It covers the controller, purposes, legal bases, recipients, international transfers, retention, security and your rights, including the right to complain to the Spanish Data Protection Agency."
+    },
+    {
+      "kind": "paragraph",
+      "text": "To exercise your rights or ask a question, write to [EMAIL DE CONTACTO PENDIENTE]."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Cookies and storage"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This static site does not load external fonts, images, scripts, analytics or third-party resources, and it does not set its own cookies. The hosting provider may log technical access data, such as the IP address and request date, under its own policies."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The native app does not use browser cookies. It uses Android system storage, Firebase Authentication, Firestore and Expo. Cookies and consent for the future web version are a separate project and are not part of V1. See the privacy policy for details."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Governing law and jurisdiction"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The applicable law and jurisdiction are set out below: [JURISDICCIÓN PENDIENTE]. For consumers, the courts of their domicile will have jurisdiction where required by law. Legal counsel must confirm this clause before publication."
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Contact"
+    },
+    {
+      "kind": "paragraph",
+      "text": "For any question about this legal notice, write to [EMAIL DE CONTACTO PENDIENTE]. The controller is [TITULAR PENDIENTE], with address at [DOMICILIO PENDIENTE]."
+    },
+    {
+      "kind": "paragraph",
+      "text": "See also the terms of use, the privacy policy and the account deletion information."
+    }
+  ]
+}

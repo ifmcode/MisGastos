@@ -1,0 +1,89 @@
+{
+  "title": "Eliminar cuenta",
+  "subtitle": "Revisa tus saldos antes de borrar la cuenta.",
+  "backHint": "Vuelve a la pantalla anterior",
+  "loading": "Comprobando tus saldos…",
+  "loadErrorTitle": "No se pudo comprobar la cuenta",
+  "retry": "Reintentar",
+  "retryAccessibility": "Reintentar la comprobación de la cuenta",
+  "explanation": {
+    "title": "Qué implica eliminar tu cuenta",
+    "permanent": "La eliminación es permanente: no se puede deshacer y perderás el acceso a la cuenta.",
+    "settled": "Solo puedes eliminar la cuenta cuando todas tus deudas con amigos y grupos están saldadas, en todas las monedas.",
+    "groupSettled": "En un grupo solo cuentan las deudas en las que participas: si otro miembro debe a un tercero, eso no bloquea tu baja.",
+    "online": "Necesitas conexión y no puede haber cambios pendientes de subir desde este dispositivo.",
+    "sharedData": "Los gastos y liquidaciones que compartes se mantienen para no alterar los saldos de los demás; tu perfil y tu identidad se borran o se anonimizan.",
+    "legal": "Puedes leer el detalle en la política de privacidad y los términos de uso."
+  },
+  "ready": {
+    "title": "Todas las cuentas están saldadas",
+    "body": "Ya puedes continuar con la eliminación de la cuenta."
+  },
+  "blockers": {
+    "title": "Saldos pendientes",
+    "hint": "Salda estos importes antes de eliminar la cuenta.",
+    "friendOwesYou": "{{name}} te debe {{amount}}",
+    "youOweFriend": "Le debes {{amount}} a {{name}}",
+    "youAreOwed": "Te deben {{amount}}",
+    "youOwe": "Debes {{amount}}",
+    "settle": "Liquidar",
+    "settleHint": "Abre la pantalla para saldar esta deuda.",
+    "settleFriendAccessibility": "Abrir la cuenta de {{name}} para liquidar la deuda",
+    "settleGroupAccessibility": "Abrir la liquidación del grupo {{name}}",
+    "transfer": "Transferir propiedad",
+    "transferHint": "Abre el grupo para elegir otro propietario.",
+    "transferAccessibility": "Abrir el grupo {{name}} para transferir la propiedad",
+    "ownedGroupBody": "Eres el propietario y el grupo tiene más miembros. Transfiere la propiedad antes de eliminar la cuenta."
+  },
+  "warnings": {
+    "offline": "No hay conexión. Vuelve a conectarte para poder eliminar la cuenta.",
+    "pending_one": "{{count}} cambio pendiente de subir. Sincroniza antes de eliminar la cuenta.",
+    "pending_other": "{{count}} cambios pendientes de subir. Sincroniza antes de eliminar la cuenta.",
+    "conflicts_one": "{{count}} conflicto sin resolver. Resuélvelo antes de eliminar la cuenta.",
+    "conflicts_other": "{{count}} conflictos sin resolver. Resuélvelos antes de eliminar la cuenta."
+  },
+  "reauth": {
+    "title": "Confirma tu identidad",
+    "body": "Por seguridad, la app te pide iniciar sesión otra vez justo antes de borrar la cuenta.",
+    "methodAccessibility": "Método para confirmar tu identidad",
+    "unavailable": "Esta cuenta no ofrece un método de confirmación compatible con la eliminación desde la app. Contacta con soporte para eliminar la cuenta.",
+    "methods": {
+      "password": "Contraseña",
+      "google": "Google"
+    },
+    "passwordLabel": "Contraseña actual",
+    "passwordPlaceholder": "Escribe tu contraseña",
+    "passwordAccessibility": "Contraseña para confirmar la eliminación de la cuenta",
+    "passwordHint": "Se usa solo para confirmar tu identidad antes de la eliminación.",
+    "googleHint": "Al confirmar se abrirá la ventana de Google para volver a iniciar sesión."
+  },
+  "footer": {
+    "delete": "Eliminar cuenta",
+    "deleteHint": "Borra la cuenta y tus datos personales de forma permanente.",
+    "busy": "Eliminando la cuenta…",
+    "disabledHint": "Salda todas las cuentas y resuelve los avisos para activar la eliminación."
+  },
+  "confirm": {
+    "title": "Eliminar la cuenta",
+    "message": "Se borrarán tu perfil, carteras, movimientos, transferencias, categorías, notificaciones y los datos locales. Esta acción es permanente y no se puede deshacer.",
+    "confirm": "Eliminar definitivamente",
+    "cancel": "Cancelar"
+  },
+  "success": {
+    "title": "Cuenta eliminada",
+    "body": "Hemos borrado tu cuenta y tus datos personales. Te llevamos a la pantalla de inicio de sesión."
+  },
+  "errors": {
+    "SIGN_IN_REQUIRED": "Tu sesión ha caducado. Inicia sesión de nuevo para eliminar la cuenta.",
+    "OFFLINE": "No hay conexión. Vuelve a conectarte para eliminar la cuenta.",
+    "PENDING_CHANGES": "Hay cambios pendientes de subir. Sincroniza antes de eliminar la cuenta.",
+    "BALANCE_NOT_SETTLED": "Todavía tienes saldos pendientes. Salda todas las cuentas antes de eliminar la cuenta.",
+    "OWNED_GROUP": "Eres propietario de un grupo con más miembros. Transfiere la propiedad antes de eliminar la cuenta.",
+    "REAUTH_REQUIRED": "Necesitamos confirmar tu identidad antes de borrar la cuenta.",
+    "REAUTH_CANCELLED": "Se canceló la confirmación. La cuenta no se ha eliminado.",
+    "INVALID_PASSWORD": "La contraseña no es correcta. Inténtalo de nuevo.",
+    "REAUTH_FAILED": "No se pudo confirmar tu identidad. Inténtalo de nuevo.",
+    "DELETE_FAILED": "No pudimos eliminar la cuenta. Inténtalo de nuevo.",
+    "LOAD_FAILED": "No pudimos comprobar tu cuenta. Inténtalo de nuevo."
+  }
+}

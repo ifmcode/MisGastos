@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Delete your account — MisGastos</title>
+  <meta name="description" content="How to delete your MisGastos account: Settings path, settled-balance requirement, reauthentication, shared data and email request.">
+  <link rel="stylesheet" href="legal.css">
+  <link rel="alternate" hreflang="es" href="account-deletion.es.html">
+  <link rel="alternate" hreflang="en" href="account-deletion.en.html">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="draft-banner" role="note" aria-label="Draft notice">
+    <p><strong>Technical draft.</strong> This document is not legal advice and is pending review by qualified legal counsel. Publication date: <span class="placeholder">[FECHA PENDIENTE]</span>.</p>
+  </div>
+
+  <header class="site-header">
+    <p class="brand"><a href="index.html">MisGastos · Legal documents</a></p>
+    <nav class="language-switcher" aria-label="Language">
+      <a href="account-deletion.es.html" lang="es" hreflang="es">Español</a> · <span aria-current="page">English</span>
+    </nav>
+  </header>
+
+  <nav class="doc-nav" aria-label="Legal documents">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy-policy.en.html">Privacy</a></li>
+      <li><a href="terms.en.html">Terms</a></li>
+      <li><a href="legal-notice.en.html">Legal notice</a></li>
+      <li><a href="account-deletion.en.html" aria-current="page">Account deletion</a></li>
+    </ul>
+  </nav>
+
+  <main id="content">
+    <article>
+      <header class="doc-header">
+        <p class="eyebrow">Android V1 · Draft</p>
+        <h1>Delete your account</h1>
+        <p class="lede">This page explains how to permanently delete your MisGastos account, which conditions must be met, what is deleted and what is retained because it affects other people.</p>
+        <p class="meta">Version: technical draft · Last updated: <span class="placeholder">[FECHA PENDIENTE]</span> · Language: English translation (the Spanish version is binding)</p>
+      </header>
+
+      <div class="callout callout--warning">
+        <p><strong>Language.</strong> The <a href="account-deletion.es.html" hreflang="es" lang="es">Spanish version</a> is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise.</p>
+        <p><strong>Draft.</strong> This text describes the flow planned for Android V1 and must be checked against the published app and the legal review before publication. Text in brackets is a placeholder.</p>
+      </div>
+
+      <div class="callout callout--danger">
+        <p><strong>Deletion is permanent.</strong> Once complete, you cannot sign in with that account or recover it. If you register again with the same email, it will be a new account without the previous data.</p>
+      </div>
+
+      <section aria-labelledby="summary">
+        <h2 id="summary">At a glance</h2>
+        <ul>
+          <li>App path: <strong>Settings → Delete account</strong> (<strong>Ajustes → Eliminar cuenta</strong> in the Spanish UI). The action is at the bottom of Settings, separate from <strong>Sign out</strong>, and opens a confirmation screen.</li>
+          <li>It is enabled only when <strong>all your friend and group debts are settled in every currency</strong>.</li>
+          <li>If you own a group with other people, you must transfer ownership first.</li>
+          <li>You must reauthenticate with your password or Google and be online; the flow does not work offline or with pending changes.</li>
+          <li>Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is anonymised as “Usuario eliminado”.</li>
+          <li>If you cannot use the app, you can request deletion by email at <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="path">
+        <h2 id="path">1. Exact path in the app</h2>
+        <ol>
+          <li>Open MisGastos and sign in with the account you want to delete.</li>
+          <li>Open the <strong>Settings</strong> tab.</li>
+          <li>Scroll to the danger zone at the bottom of the screen.</li>
+          <li>Tap <strong>Delete account</strong>. This action is different from <strong>Sign out</strong>.</li>
+          <li>The confirmation screen <code>/account-deletion</code> opens. It explains that deletion is permanent, shows the state of your balances and asks for a second confirmation.</li>
+          <li>If everything is settled, a success check appears and the final <strong>Delete account</strong> button is enabled.</li>
+          <li>Reauthenticate when the app asks. If you cancel reauthentication, nothing is deleted.</li>
+        </ol>
+        <p class="note">The exact labels may change slightly with the Settings visual redesign; the action must remain at the bottom of Settings and separate from sign-out.</p>
+      </section>
+
+      <section aria-labelledby="settled">
+        <h2 id="settled">2. Requirement: all balances settled</h2>
+        <p>Account deletion requires <strong>all balances to be settled</strong>. This means exactly:</p>
+        <ul>
+          <li>every 1:1 balance with every friend is <strong>zero in every currency</strong>; and</li>
+          <li>your <strong>net balance in every group is zero in every currency</strong>, for every group you belong to. Debts between other members do not block your deletion: you are not a party to them and leaving does not change their balances.</li>
+        </ul>
+        <p>Currencies are not converted and one currency is not offset against another. An outstanding balance in any currency, with any friend or in any group blocks deletion.</p>
+        <p>When debts are outstanding, the screen does not show the success check, the button stays disabled and the app lists the blocking debts per friend or group and per currency, with a way to settle them. The check uses current data and is repeated immediately before the destructive operation.</p>
+      </section>
+
+      <section aria-labelledby="groups">
+        <h2 id="groups">3. Group ownership</h2>
+        <p>If you own a group with other people, you cannot delete the account until you <strong>transfer ownership</strong> to another member. This prevents leaving a group without an owner and without anyone able to manage it.</p>
+        <p>A group where you are the only member is deleted as part of the account deletion. Groups you do not own are not deleted: your shared records are retained and anonymised under the shared-data policy.</p>
+      </section>
+
+      <section aria-labelledby="reauth">
+        <h2 id="reauth">4. Reauthentication</h2>
+        <p>Before deleting the account, the app asks you to sign in again with your password or Google. This is a security measure to prevent someone from deleting your account on an unlocked device or with an open session.</p>
+        <p>Reauthentication must be recent. If you cancel it, if it fails or if the session expires, the flow stops and nothing is deleted. You can try again later.</p>
+      </section>
+
+      <section aria-labelledby="connection">
+        <h2 id="connection">5. Connection and pending changes</h2>
+        <p>Deletion is <strong>online-only</strong>. If you are offline or have pending changes to synchronise, the button stays blocked and the app asks you to reconnect and sync before continuing. Deletion in offline mode is not allowed.</p>
+        <p>The flow is designed to be safe to retry if it fails partially. If an operation does not complete, the app shows a translated error and does not leave the account half-deleted; you can try again.</p>
+      </section>
+
+      <section aria-labelledby="order">
+        <h2 id="order">6. What is deleted and in what order</h2>
+        <p>The flow follows this order, in plain language:</p>
+        <ol>
+          <li>Revoke the device's push token so notices stop.</li>
+          <li>Cancel or delete pending friend requests, group invitations and join requests.</li>
+          <li>Leave groups, transfer ownership where required or delete groups where you are the only member.</li>
+          <li>Retain and anonymise the shared-ledger entries that also belong to other people, under the shared-data policy.</li>
+          <li>Delete your personal collections: wallets, movements, transfers, categories, profile, public profile, notifications and device tokens.</li>
+          <li>Delete the Firebase Authentication user.</li>
+          <li>Delete the local SQLite database, queue, conflicts and AsyncStorage preferences, and return to the sign-in screen.</li>
+        </ol>
+        <p>Local cache and preferences are deleted last so that, if the remote deletion fails, you can retry with the session still available. The flow does not delete other people's records, because that would change their balances and history.</p>
+      </section>
+
+      <section aria-labelledby="shared">
+        <h2 id="shared">7. Shared data and groups</h2>
+        <p>If you have participated in shared expenses, settlements, groups, group expenses or group settlements, some of those records also belong to other people. The policy is:</p>
+        <ul>
+          <li><strong>Amounts, dates and other shared-ledger data are retained</strong> because the other participants need them to keep their balances and history.</li>
+          <li><strong>Your profile, public profile, display name and discoverable identity are removed or anonymised.</strong> You will appear as <strong>“Usuario eliminado”</strong>.</li>
+          <li><strong>Name snapshots in group activity and friend references are reviewed</strong> so they do not expose your identity.</li>
+          <li>Free-text descriptions and notes you entered may contain your name or other personal data. They cannot always be reliably erased without altering the record other people see; legal counsel must confirm this balance.</li>
+        </ul>
+        <p>Legal counsel must confirm the balance between the right to erasure and the rights and interests of the other participants. The recommended policy is to retain the ledger and anonymise your identity, not to delete shared records.</p>
+      </section>
+
+      <section aria-labelledby="after">
+        <h2 id="after">8. After deletion</h2>
+        <ul>
+          <li>You cannot sign in with that account or recover it.</li>
+          <li>You cannot be found by email search in the public profile.</li>
+          <li>The other participants keep their balances, history and settlements; they are not changed by your departure.</li>
+          <li>If you register again with the same email, it will be a new account without the previous data.</li>
+          <li>Backups and technical logs from Firebase or Expo may be retained for the periods in their policies, as may data needed to comply with legal obligations.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="email">
+        <h2 id="email">9. If you cannot use the app: email request</h2>
+        <p>If you cannot access the app or prefer to request deletion by email, write from the address registered on your account to <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span> with the subject <strong>“Eliminar cuenta de MisGastos”</strong> and state the account email.</p>
+        <p>We may ask for additional information to verify your identity. The same settled-balance and group-ownership conditions apply. This draft does not promise a specific response time; legal counsel must set the response period and the internal procedure.</p>
+      </section>
+
+      <section aria-labelledby="rights">
+        <h2 id="rights">10. Rights and contact</h2>
+        <p>Account deletion is a way to exercise your right to erasure, subject to the limits of the shared ledger and legal obligations. You can read about your rights in the <a href="privacy-policy.en.html">privacy policy</a> and complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es/" rel="noopener noreferrer">www.aepd.es</a>) or to the supervisory authority of your country.</p>
+        <p>For any question, write to <span class="placeholder">[EMAIL DE CONTACTO PENDIENTE]</span>. The data controller is <span class="placeholder">[TITULAR PENDIENTE]</span>, with address at <span class="placeholder">[DOMICILIO PENDIENTE]</span>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>MisGastos · <a href="index.html">All documents</a> · <a href="account-deletion.es.html" lang="es" hreflang="es">Versión en español</a> · <a href="privacy-policy.en.html">Privacy</a> · <a href="terms.en.html">Terms</a> · <a href="legal-notice.en.html">Legal notice</a></p>
+    <p class="small">Technical draft pending legal review. Controller: <span class="placeholder">[TITULAR PENDIENTE]</span> · Tax ID: <span class="placeholder">[NIF/CIF PENDIENTE]</span> · Address: <span class="placeholder">[DOMICILIO PENDIENTE]</span> · Jurisdiction: <span class="placeholder">[JURISDICCIÓN PENDIENTE]</span>.</p>
+  </footer>
+</body>
+</html>
