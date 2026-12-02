@@ -1,10 +1,10 @@
-# TICKET-083 - Legal Publication, Owner Data and Counsel Review (Post-V1)
+# TICKET-083 - Legal Publication, Owner Data and Counsel Review (V1)
 
 **Type:** Compliance / Release
 **Priority:** High
 **Status:** ⏳ Pending
 **Related:** TICKET-081, TICKET-082, TICKET-076
-**Sprint:** Post-V1 / release follow-up (before the Google Play submission)
+**Sprint:** V1 / Phase 8 (before the Google Play submission)
 
 ## Description
 
@@ -12,7 +12,8 @@ Carry the legal publication and review items deferred from TICKET-081 so the cod
 ticket can close without pretending that the public pages, the owner identity and the
 legal review are done. The Android app already renders the legal drafts natively; this
 ticket makes the same documents publicly available, fills the owner data and records
-the Play Store declarations.
+the Play Store declarations. It runs in Phase 8 after the data migration and before the
+visual redesign, so the V1 release has its legal URL and store declarations ready.
 
 TICKET-081 remains the source of the content model and the deletion flow. This ticket
 does not change the account-deletion logic: it completes the legal and release layer

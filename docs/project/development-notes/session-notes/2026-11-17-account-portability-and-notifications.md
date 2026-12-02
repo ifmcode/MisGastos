@@ -82,7 +82,12 @@ that needs a backend or OS-level delivery out of V1.0.
   appears, and if added later they derive from the same snapshot.
 - Exported balances are informational; import must recompute them.
 
-### 6. Import reuses the snapshot (TICKET-053, post-V1)
+> Superseded on 02/12/2026 by
+> [the XLSX export and internal backup decision](2026-12-02-xlsx-export-and-internal-backup.md):
+> the export is an XLSX workbook aligned with the My Finance layout, plus a PDF only
+> if the spike passes; JSON is not offered to the user and CSV is out of scope.
+
+### 6. Import reuses the snapshot (TICKET-053; moved to V1 Phase 8 on 02/12/2026)
 
 - Validate version, schema and integrity before any write; reject a newer
   `formatVersion` with a translated code.
@@ -95,7 +100,13 @@ that needs a backend or OS-level delivery out of V1.0.
   from another expense-manager app; the reading layer stays behind a source
   seam and that second source is specified later with the app in hand.
 
-### 7. Drive backup is the same snapshot (TICKET-054, post-V1)
+> Superseded on 02/12/2026 by
+> [the XLSX export and internal backup decision](2026-12-02-xlsx-export-and-internal-backup.md):
+> the import reads the XLSX workbook (our export and the My Finance file share
+> one adapter) and the Drive restore uses the internal snapshot of TICKET-054
+> behind the same source seam.
+
+### 7. Drive backup is the same snapshot (TICKET-054, post-V1; stays post-V1)
 
 - Reuse the existing Google sign-in with incremental consent
   (`drive.appdata`, `drive.file` as fallback).
@@ -106,6 +117,12 @@ that needs a backend or OS-level delivery out of V1.0.
   silent overwrite.
 - No backend and no service account: the file lives in the user's Drive and the
   app keeps no copy. Sign-out keeps the backup; disconnecting stops new ones.
+
+> Superseded on 02/12/2026 by
+> [the XLSX export and internal backup decision](2026-12-02-xlsx-export-and-internal-backup.md):
+> the backup is a separate internal lossless snapshot owned by TICKET-054, not
+> the TICKET-013 export; the consent, manual, one-file and
+> restore-through-TICKET-053 rules still apply.
 
 ## Alternatives considered
 

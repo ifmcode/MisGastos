@@ -52,3 +52,7 @@ ui-debug.log
 
 # Test coverage
 coverage/
+
+# Local reference files (real My Finance exports; never commit personal data)
+docs/project/reference/my-finance/raw/
+*.mmbackup

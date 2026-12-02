@@ -1,21 +1,31 @@
 # TICKET-053 - Account Data Import
 
-**Type:** Feature  
-**Priority:** Low  
-**Status:** ⏳ Pending  
-**Related:** TICKET-013, TICKET-054  
-**Sprint:** Post-V1
+**Type:** Feature
+**Priority:** High
+**Status:** ⏳ Pending
+**Related:** TICKET-013, TICKET-054, TICKET-083
+**Sprint:** V1 / Phase 8
+**Scope:** V1.0 release — this ticket is not in the post-V1 backlog.
 
 ## Description
-Let a signed-in user restore an account from a snapshot produced by the export (TICKET-013): wallets, movements, transfers, categories and account settings. Import is additive and explicit — nothing is written before the file is validated and the user confirms a preflight summary — and missing wallets or categories can be created or renamed on the way in. Shared, group and other users' data is never imported.
+Let a signed-in user import an account from an **XLSX** workbook: either the export produced by TICKET-013 or the historical **My Finance** period export (`ru.innim.my_finance`, [Play Store](https://play.google.com/store/apps/details?id=ru.innim.my_finance&hl=es)). Both share the same layout, so one adapter reads them: three mandatory sheets `Gastos`, `Ingresos` and `Transferencias`, a period title in row 1, the contracted Spanish headers in row 2 and data from row 3, plus the optional `Carteras`, `Categorías` and `Ajustes` sheets. The adapter imports wallets, movements, transfers, categories and settings, and the same validation/preflight/write pipeline is reused by the TICKET-054 Drive restore through a second source that reads the internal lossless snapshot. Import is additive and explicit — nothing is written before the file is validated and the user confirms a preflight summary — and missing wallets or categories can be created or renamed on the way in. Shared, group and other users' data is never imported. There is no user-facing JSON import. The contract lives in [`data-formats.md`](../development-notes/data-formats.md).
 
 ## Requirements
 ### Reading and validating
-- [ ] Let the user pick a JSON snapshot produced by TICKET-013 (share sheet, file picker or Drive restore from TICKET-054)
-- [ ] Validate `formatVersion`, the documented schema and the internal integrity (unique ids, wallet references, transfer and movement currency consistency, valid money values) before writing anything
-- [ ] Reject a newer or unsupported `formatVersion`, an unknown top-level shape and malformed money with a translated error code, and never partially write on validation failure
-- [ ] Keep the parser and the validator pure modules with colocated tests, reusing the TICKET-013 contract instead of a second format
-- [ ] Keep the reading layer behind a source seam (the TICKET-013 snapshot being the first source), so a future adapter for another app does not change the validation or write pipeline
+- [ ] Let the user pick an XLSX workbook produced by TICKET-013 or the My Finance period export through the share sheet or the file picker; the TICKET-054 Drive restore enters this same pipeline through the internal snapshot source
+- [ ] Validate that the three mandatory sheets `Gastos`, `Ingresos` and `Transferencias` exist, that row 1 is the period title, that row 2 carries the contracted Spanish headers in the documented order and that data starts in row 3; reject any other shape with a translated error code
+- [ ] Read the optional `Carteras`, `Categorías` and `Ajustes` sheets when present, and treat a workbook without `Ajustes` as the external My Finance source with implicit `formatVersion` 0
+- [ ] When `Carteras` is present, apply the wallet metadata (`type`, `currency`, `includeInTotal`, `archivedAt`); when it is absent (My Finance file), create each wallet from its movements with the currency of the account pair (falling back to the default pair) and the default `other` type, and never invent a currency, convert an amount or guess an archive state
+- [ ] Show the `Ajustes` values (preferred currency, language, theme, include-in-total defaults) in the preflight and apply them only after the explicit confirmation, letting the user skip them; never overwrite the current profile silently
+- [ ] Validate the internal integrity (wallet and category references, transfer and movement currency consistency, valid money values, unique ids when the `Id` column is present) before writing anything
+- [ ] Reject a newer or unsupported `formatVersion`, an unknown sheet layout and malformed money with a translated error code, and never partially write on validation failure
+- [ ] Parse dates accepting both ISO (`YYYY-MM-DD` or ISO datetime) and Excel serial numbers
+- [ ] Parse amounts preferring the account-currency pair (`Cantidad en la divisa de la cuenta` + `Divisa de la cuenta`) and falling back to the default-currency pair (`Cantidad en la divisa predeterminada` + `Divisa predeterminada`) when the account pair is empty; never convert between currencies
+- [ ] Accept `Cuenta`/`Saliente`/`Entrante` values with or without the `"<name> | <group>"` suffix, using the left side of the pipe as the wallet name
+- [ ] Map `Comentario` to `concept` and `Notas` to the optional `notes`; ignore `Etiquetas` because MisGastos has no tags
+- [ ] For transfers, read the outgoing amount and currency, ignore the empty incoming pair and warn when an incoming amount is present and differs from the outgoing one
+- [ ] Keep the parser and the validator pure modules with colocated tests, and read the layout from the documented contract instead of a second format
+- [ ] Keep the reading layer behind a source seam: the XLSX workbook (TICKET-013 export and My Finance file) is the first source and the TICKET-054 internal snapshot is the second source, used only by the Drive restore; a new adapter must not change the validation or write pipeline
 
 ### Preflight and confirmation
 - [ ] Show a preflight summary before any write: wallets, categories, movements, transfers, skipped items and conflicts, with counts the user can compare against the file
@@ -25,43 +35,56 @@ Let a signed-in user restore an account from a snapshot produced by the export (
 
 ### Writing
 - [ ] Assign every imported record to the current signed-in owner, ignoring any owner field in the file
-- [ ] Never import shared expenses, settlements, groups, friends or any other user's data, even when the snapshot contains such entries
-- [ ] Recompute wallet balances from the imported movements and transfers and compare them with the snapshot, warning on a mismatch and never overwriting a balance silently
-- [ ] Make the import idempotent through the origin ids or an import id, so importing the same snapshot twice does not duplicate records
+- [ ] Never import shared expenses, settlements, groups, friends or any other user's data, even when the file contains such entries
+- [ ] Recompute wallet balances from the imported movements and transfers and, when `Carteras` is present, compare them with the exported balance, warning on a mismatch and never overwriting a balance silently
+- [ ] Make the import idempotent: use the `Id` column when present, otherwise derive a deterministic fingerprint `(date, type, amount, currency, wallet name, category name, concept)` plus an import id, and document the duplicate caveat for external rows without an id
 - [ ] Batch the writes, report partial failures with the affected counts and keep the already-written records consistent
 - [ ] Never offer a destructive "replace account" action in this ticket
 - [ ] Keep loading, progress, error and success states, es/en copy, dark mode and accessibility, and pass `npm run check:copy`
 - [ ] Add colocated tests for a version mismatch, unknown fields, duplicate names, invalid money and a partial failure
 
 ## Acceptance Criteria
-- [ ] A valid snapshot imports the wallets, categories, movements, transfers and settings, and the recomputed totals match the snapshot
+- [ ] A valid TICKET-013 XLSX import creates the wallets, categories, movements, transfers and settings, and the recomputed totals match the file
+- [ ] The My Finance period export (`Gastos`/`Ingresos`/`Transferencias`, no `Ajustes`) maps into the same import model and imports the owner's wallets, categories, movements and transfers with matching totals
+- [ ] A workbook with a missing sheet or a mutated header is rejected with a translated code and nothing is written
+- [ ] ISO dates and Excel serial dates both import to the correct day, and the account-currency pair wins over the default-currency pair without any conversion
+- [ ] A `Cuenta` value of the form `"BBVA | Diario"` resolves to the wallet `BBVA`, and the same file with a plain `"BBVA"` resolves identically
+- [ ] A My Finance workbook without `Carteras`/`Ajustes` creates its wallets with the currency of their movements and the default `other` type, and changes no setting
+- [ ] The `Ajustes` values appear in the preflight, apply only on confirmation and can be skipped without touching the current profile
 - [ ] A movement that references a missing wallet or category is offered for creation with an editable name, and skipping it removes the record from the imported counts
 - [ ] A duplicate (same name or same id) is resolved by reuse, rename or skip without losing data
 - [ ] An invalid file or a newer `formatVersion` is rejected with a translated code and nothing is written
 - [ ] Shared, group and friend data and any other user's data never appear after an import
-- [ ] Importing the same snapshot twice leaves the same record count
+- [ ] Importing the same XLSX twice leaves the same record count, and an external row without `Id` is matched by its fingerprint
 - [ ] A partial failure reports the affected records and leaves the account consistent
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy` pass
 
 ## Technical Notes
-- **One contract, two directions:** the parser/validator is the same module family as the TICKET-013 serializer, versioned by `formatVersion`. A snapshot the export refuses to produce must be rejected on import, and the contract lives in `docs/project/` so both tickets and TICKET-054 cannot drift.
-- **Integer cents at the boundary:** the file stores integer cents; decimals appear only at the transactions boundary, exactly like the rest of the project. Mixed currencies are imported per record, never converted.
-- **Balances are derived, not trusted:** the snapshot balance is compared against the recomputed value and mismatches are reported as a warning, because the movements and transfers are the source of truth.
-- **Idempotency:** prefer the origin document ids when they are free; otherwise record an import id and map origin ids to the created ones, so a retry updates instead of duplicating.
+- **One layout, two sources:** the parser/validator reads the XLSX contract documented in [`data-formats.md`](../development-notes/data-formats.md), which is shared with TICKET-013 and the My Finance file. A second, separate My Finance-only adapter is not acceptable.
+- **Metadata lives in `Ajustes`:** XLSX has no top-level version field, so `formatVersion`, `exportedAt` and `appVersion` are read from the optional `Ajustes` sheet. A workbook without it is the external My Finance source with implicit version 0.
+- **Internal snapshot source:** TICKET-054 owns a lossless internal snapshot with a top-level `formatVersion`/`exportedAt`/`appVersion` and the wallets/movements/transfers/categories/settings collections in integer cents. Its restore uses this ticket's validation, preflight, confirmation and write pipeline behind the same source seam; it is restore-only and is never offered as an export.
+- **Integer cents at the boundary:** XLSX stores decimals with the real amount and currency; the import converts to integer cents at the boundary and keeps decimals only for display and writing.
+- **Balances are derived, not trusted:** the exported `Carteras` balance is compared against the recomputed value and mismatches are reported as a warning, because the movements and transfers are the source of truth.
+- **Missing metadata falls back safely:** without `Carteras` the wallet currency comes from the movement's `Divisa de la cuenta` and the type defaults to `other`; without `Ajustes` the profile is left untouched. Settings are never applied silently, and both decisions are listed in the preflight.
+- **Idempotency:** use the `Id` column when present. External My Finance rows have no id, so the fingerprint is the fallback; identical rows (same date, type, amount, currency, wallet, category and concept) are indistinguishable and can collapse, which is a documented caveat.
 - **Firestore limits:** `runTransaction` and `writeBatch` cap the number of operations per commit, so the import chunks its writes and reports per chunk; a failure never leaves a wallet without its movements.
 - **No backend:** the file is parsed and written on the device through the existing repositories and rules; no Cloud Function and no server-side staging.
-- **Possible second source, not specified yet:** the first version consumes only the TICKET-013 snapshot. Importing from another expense-manager app is a real goal, but its file shape, column/field mapping and conflict rules must be researched and defined with that app in hand; the source seam above exists so that work adds an adapter instead of rewriting the pipeline. The idempotency/id strategy (origin ids vs an import log) is deferred until that source is known.
-- Decision record: `docs/project/development-notes/session-notes/2026-11-17-account-portability-and-notifications.md`.
+- Decision record: [`2026-12-02-xlsx-export-and-internal-backup.md`](../development-notes/session-notes/2026-12-02-xlsx-export-and-internal-backup.md).
 
 ## Validation Plan
-- Export a full account, delete some records, import the snapshot and confirm the wallets, categories, movements, transfers and settings are restored with matching totals.
-- Import a snapshot with a movement pointing at a missing wallet and category, rename them in the preflight and confirm the records land on the new names.
-- Import a snapshot whose wallet name already exists and repeat with a colliding id; resolve as reuse, rename and skip and confirm no data loss in each case.
-- Import a newer `formatVersion`, a truncated file and a file with invalid money; confirm each is rejected with a translated code and no write.
+- Use the committed fixtures in `docs/project/reference/my-finance/fixtures/` as the baseline: `my-finance-period-sample.xlsx` (external, serial dates, no `Ajustes`) and `misgastos-export-sample.xlsx` (app export with metadata sheets), and confirm the parsed counts and values before adding more cases.
+- Export a full account from TICKET-013, delete some records, import the workbook and confirm the wallets, categories, movements, transfers and settings are restored with matching totals.
+- Import the owner's My Finance file, including at least one `"<wallet> | <group>"` account value and an Excel serial date, and confirm the wallet, category, movement and transfer counts and totals against the source.
+- Mutate a header, remove a mandatory sheet and add a newer `formatVersion` in `Ajustes`; confirm each is rejected with a translated code and no write.
+- Import a workbook with a movement pointing at a missing wallet and category, rename them in the preflight and confirm the records land on the new names.
+- Import a workbook whose wallet name already exists and repeat with a colliding `Id`; resolve as reuse, rename and skip and confirm no data loss in each case.
+- Import the same workbook twice and confirm the record count does not change; repeat with an external workbook without `Id` and confirm the fingerprint match and the documented caveat.
 - Add shared, group and friend entries to the fixture and confirm they never appear after the import.
-- Import the same snapshot twice and confirm the record count does not change; force a partial failure and confirm the report and the consistency.
+- Force a partial failure and confirm the report and the consistency.
+- Restore a TICKET-054 internal snapshot through the same pipeline and confirm the version check, preflight and confirmation behave as in the XLSX path.
 - Run `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy`.
 
 ## Dependencies
-- TICKET-013 account data export (produces the versioned JSON snapshot and its contract)
-- TICKET-054 Google Drive backup (its restore path reuses this import pipeline)
+- TICKET-013 account data export (produces the XLSX workbook and shares its layout)
+- TICKET-054 Google Drive backup (its internal snapshot restore reuses this import pipeline)
+- The XLSX contract in [`data-formats.md`](../development-notes/data-formats.md)

@@ -1,5 +1,10 @@
 # V1 closeout scope and integral visual redesign (decision record)
 
+> **Order superseded on 02/12/2026:** Phase 8 is now TICKET-081 (done) →
+> TICKET-013 → TICKET-053 → TICKET-083 → TICKET-074 → TICKET-040. See
+> [`2026-12-02-v1-order-migration-before-redesign.md`](2026-12-02-v1-order-migration-before-redesign.md)
+> and the roadmap.
+
 **Date:** 25/11/2026
 **Scope:** docs only — roadmap reordered, TICKET-052 and TICKET-040 updated, TICKET-074 created
 **Status:** decided, not implemented
@@ -37,6 +42,8 @@ retention tickets — TICKET-012 budgets, TICKET-016 statistics, TICKET-015 adva
 search, TICKET-013 export, TICKET-017 history grouping and TICKET-019 dashboard
 quick add — move to a new **Phase 9**, which starts only after V1 ships. TICKET-053
 (import) and TICKET-054 (Google Drive backup) stay in the post-V1 backlog.
+**Changed on 02/12/2026:** TICKET-053 moved to V1 Phase 8 (see the banner above);
+only TICKET-054 stays post-V1.
 
 ## TICKET-074 scope
 

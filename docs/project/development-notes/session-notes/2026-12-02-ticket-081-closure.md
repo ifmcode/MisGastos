@@ -42,7 +42,8 @@ criterion and the related success/other-member criteria are checked in the ticke
 
 ## Consequences
 
-- The roadmap phase item is ticked and **Current Focus** returns to TICKET-074.
+- The roadmap phase item is ticked. After the same-day Phase 8 reorder, **Current Focus**
+  moves to TICKET-013 (then TICKET-053, TICKET-083, TICKET-074 and TICKET-040).
 - TICKET-083 is the release/legal follow-up; it must be completed before the Google Play
   submission even though it is outside the code V1 scope.
 - TICKET-082 (web cookies/consent) consumes the published legal pages from TICKET-083.
