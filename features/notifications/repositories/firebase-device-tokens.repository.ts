@@ -1,5 +1,6 @@
 import type { DeviceTokenRecord } from "../types/device-token.types";
 import {
+  deleteDeviceTokenOperation,
   registerDeviceTokenOperation,
   revokeDeviceTokenOperation,
 } from "./device-tokens.operations";
@@ -14,5 +15,9 @@ export class FirebaseDeviceTokensRepository
 
   revokeDeviceToken(uid: string, token: string, at: string): Promise<void> {
     return revokeDeviceTokenOperation(uid, token, at);
+  }
+
+  deleteDeviceToken(uid: string, token: string): Promise<void> {
+    return deleteDeviceTokenOperation(uid, token);
   }
 }

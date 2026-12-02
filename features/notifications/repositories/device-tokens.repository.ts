@@ -11,4 +11,7 @@ export interface IDeviceTokensRepository {
 
   /** Stamps `revokedAt` and `lastSeenAt`; a missing document is a no-op. */
   revokeDeviceToken(uid: string, token: string, at: string): Promise<void>;
+
+  /** Account purge: hard-deletes the document; a missing one is a no-op. */
+  deleteDeviceToken(uid: string, token: string): Promise<void>;
 }

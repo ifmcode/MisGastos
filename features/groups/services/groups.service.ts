@@ -96,6 +96,22 @@ export class GroupsService extends GroupsJoinUseCases {
     return leaveGroupRecord(this.writeDeps, requireGroupViewer(viewerUid), groupId);
   }
 
+  /**
+   * Account-purge leave (TICKET-081): same guards as `leaveGroup`, but the
+   * `member-left` event never stores the deleted account's display name.
+   */
+  async leaveGroupForDeletion(
+    viewerUid: string,
+    groupId: string,
+  ): Promise<Group> {
+    return leaveGroupRecord(
+      this.writeDeps,
+      requireGroupViewer(viewerUid),
+      groupId,
+      { targetName: null },
+    );
+  }
+
   /** Owner-only; the target must be an active member and not the current owner. */
   async transferOwnership(viewerUid: string, groupId: string, newOwnerId: string): Promise<Group> {
     return transferGroupOwnershipRecord(this.writeDeps, requireGroupViewer(viewerUid), groupId, newOwnerId);

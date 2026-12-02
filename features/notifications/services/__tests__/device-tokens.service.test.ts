@@ -197,3 +197,55 @@ describe("DeviceTokensService.revokePushTokenOnLogout", () => {
     await expect(service.revokePushTokenOnLogout("user-1")).resolves.toBe(false);
   });
 });
+
+describe("DeviceTokensService.purgePushToken", () => {
+  it("revokes, deletes and clears the persisted token", async () => {
+    const { repository, service } = createService();
+    mockStore.read.mockResolvedValue(token);
+
+    await expect(service.purgePushToken(" user-1 ")).resolves.toBe(true);
+
+    expect(repository.revoked).toHaveLength(1);
+    expect(repository.revoked[0]).toMatchObject({ uid: "user-1", token });
+    expect(repository.deleted).toEqual([{ uid: "user-1", token }]);
+    expect(mockStore.clear).toHaveBeenCalledWith("user-1");
+  });
+
+  it("does nothing when the device has no persisted token", async () => {
+    const { repository, service } = createService();
+    mockStore.read.mockResolvedValue(null);
+
+    await expect(service.purgePushToken("user-1")).resolves.toBe(false);
+
+    expect(repository.revoked).toEqual([]);
+    expect(repository.deleted).toEqual([]);
+    expect(mockStore.clear).not.toHaveBeenCalled();
+  });
+
+  it("does nothing without a uid", async () => {
+    const { repository, service } = createService();
+
+    await expect(service.purgePushToken("  ")).resolves.toBe(false);
+
+    expect(mockStore.read).not.toHaveBeenCalled();
+    expect(repository.deleted).toEqual([]);
+  });
+
+  it("returns false when the repository fails and keeps the local copy", async () => {
+    const { repository, service } = createService();
+    repository.failure = new Error("offline");
+    mockStore.read.mockResolvedValue(token);
+
+    await expect(service.purgePushToken("user-1")).resolves.toBe(false);
+
+    expect(repository.deleted).toEqual([]);
+    expect(mockStore.clear).not.toHaveBeenCalled();
+  });
+
+  it("returns false when the storage read throws", async () => {
+    const { service } = createService();
+    mockStore.read.mockRejectedValue(new Error("storage"));
+
+    await expect(service.purgePushToken("user-1")).resolves.toBe(false);
+  });
+});

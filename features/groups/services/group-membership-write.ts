@@ -53,6 +53,15 @@ export async function removeGroupMemberRecord(
 }
 
 /**
+ * Optional override of the `member-left` name snapshot. `undefined` keeps the
+ * profile read; `null` writes no name, which the account purge uses so the
+ * deleted identity is never stored in another member's history.
+ */
+export interface LeaveGroupRecordOptions {
+  targetName?: string | null;
+}
+
+/**
  * A non-owner leaves by themselves. The owner must transfer ownership first,
  * which reuses `CANNOT_REMOVE_OWNER`: its copy already explains that the owner
  * cannot leave. A non-zero net in any currency blocks the leave.
@@ -61,6 +70,7 @@ export async function leaveGroupRecord(
   deps: GroupWriteDeps,
   viewerUid: string,
   groupId: string,
+  options: LeaveGroupRecordOptions = {},
 ): Promise<Group> {
   const group = await requireGroup(deps.repository, groupId);
   assertGroupMember(group, viewerUid);
@@ -70,10 +80,15 @@ export async function leaveGroupRecord(
 
   await assertGroupMemberSettled(deps.balances, group.id, viewerUid);
 
+  const targetName =
+    options.targetName === undefined
+      ? await loadMemberName(deps, viewerUid)
+      : options.targetName;
+
   return deps.repository.leaveGroup({
     groupId: group.id,
     memberId: viewerUid,
-    targetName: await loadMemberName(deps, viewerUid),
+    targetName,
     updatedAt: new Date().toISOString(),
   });
 }

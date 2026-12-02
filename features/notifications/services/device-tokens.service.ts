@@ -14,9 +14,10 @@ import {
 } from "../utils/device-token";
 import { DeviceTokenOperationError } from "./device-token.errors";
 import {
-  readRegisteredDeviceToken,
-  saveRegisteredDeviceToken,
-} from "./device-token-store";
+  purgePersistedPushToken,
+  revokePersistedPushToken,
+} from "./device-token-cleanup";
+import { saveRegisteredDeviceToken } from "./device-token-store";
 
 export interface RegisterDeviceTokenInput {
   uid: string;
@@ -114,31 +115,18 @@ export class DeviceTokensService {
   }
 
   /**
-   * Logout path: reads the token this account persisted on the device and
-   * revokes it. Never throws — a missing token, an offline device or a denied
-   * write must not block signing out, and the in-app inbox keeps working.
-   *
-   * Returns whether the token was revoked, mainly for tests and telemetry.
+   * Logout path: revokes the token this account persisted on the device. Never
+   * throws, so it can never block signing out; see the cleanup helper.
    */
   async revokePushTokenOnLogout(ownerId: string): Promise<boolean> {
-    const uid = normalizeDeviceTokenUid(ownerId);
-    if (!uid) return false;
+    return revokePersistedPushToken(this.repository, ownerId);
+  }
 
-    try {
-      const token = await readRegisteredDeviceToken(uid);
-      if (!token) return false;
-
-      await this.repository.revokeDeviceToken(
-        uid,
-        token,
-        new Date().toISOString(),
-      );
-      // The local copy is kept on purpose: a write that was queued offline can
-      // still be rejected after `signOut`, and the next session of that account
-      // needs the token to retry the revoke. Registering again overwrites it.
-      return true;
-    } catch {
-      return false;
-    }
+  /**
+   * Account-purge path (TICKET-081): revokes, deletes and forgets the token.
+   * Delegates to the helper so the service stays a thin validator; never throws.
+   */
+  async purgePushToken(ownerId: string): Promise<boolean> {
+    return purgePersistedPushToken(this.repository, ownerId);
   }
 }

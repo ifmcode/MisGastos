@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "@jest/globals";
 
 // Imported first so the Firestore mocks are registered before the module under test.
 import {
+  mockDeleteDoc,
   mockDoc,
   mockSetDoc,
   mockUpdateDoc,
@@ -10,6 +11,7 @@ import {
 import type { DeviceTokenRecord } from "../../types/device-token.types";
 import {
   DEVICE_TOKENS_COLLECTION,
+  deleteDeviceTokenOperation,
   registerDeviceTokenOperation,
   revokeDeviceTokenOperation,
 } from "../device-tokens.operations";
@@ -130,6 +132,41 @@ describe("revokeDeviceTokenOperation", () => {
 
     await expect(
       revokeDeviceTokenOperation("user-1", "ExponentPushToken[abc]", "now"),
+    ).rejects.toThrow("offline");
+  });
+});
+
+describe("deleteDeviceTokenOperation", () => {
+  it("deletes the owner-scoped document", async () => {
+    await deleteDeviceTokenOperation("user-1", "ExponentPushToken[abc]");
+
+    expect(mockDoc).toHaveBeenCalledWith(
+      {},
+      DEVICE_TOKENS_COLLECTION,
+      tokenId,
+    );
+    expect(mockDeleteDoc).toHaveBeenCalledWith(
+      expect.objectContaining({ id: tokenId }),
+    );
+  });
+
+  it("treats a missing document as already purged", async () => {
+    mockDeleteDoc.mockRejectedValue(
+      Object.assign(new Error("not-found"), { code: "not-found" }),
+    );
+
+    await expect(
+      deleteDeviceTokenOperation("user-1", "ExponentPushToken[abc]"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("propagates any other error", async () => {
+    mockDeleteDoc.mockRejectedValue(
+      Object.assign(new Error("offline"), { code: "unavailable" }),
+    );
+
+    await expect(
+      deleteDeviceTokenOperation("user-1", "ExponentPushToken[abc]"),
     ).rejects.toThrow("offline");
   });
 });

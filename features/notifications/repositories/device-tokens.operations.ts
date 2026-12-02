@@ -1,4 +1,4 @@
-import { doc, setDoc, updateDoc } from "firebase/firestore";
+import { deleteDoc, doc, setDoc, updateDoc } from "firebase/firestore";
 
 import { db } from "@/lib/firebase";
 
@@ -68,6 +68,25 @@ export async function revokeDeviceTokenOperation(
 
   try {
     await updateDoc(reference, { revokedAt: at, lastSeenAt: at });
+  } catch (error) {
+    if (isNotFoundError(error)) return;
+    throw error;
+  }
+}
+
+/**
+ * Account-purge delete (TICKET-081): removes the owner-scoped document by its
+ * deterministic id. `deleteDoc` on a missing document already resolves; a
+ * `not-found` from a stale SDK is tolerated so the retry stays safe.
+ */
+export async function deleteDeviceTokenOperation(
+  uid: string,
+  token: string,
+): Promise<void> {
+  const reference = deviceTokenRef(buildDeviceTokenId(uid, token));
+
+  try {
+    await deleteDoc(reference);
   } catch (error) {
     if (isNotFoundError(error)) return;
     throw error;

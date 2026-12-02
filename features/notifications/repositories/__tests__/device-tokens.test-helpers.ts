@@ -5,11 +5,15 @@ export const mockSetDoc = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 export const mockUpdateDoc = jest.fn<
   (...args: unknown[]) => Promise<unknown>
 >();
+export const mockDeleteDoc = jest.fn<
+  (...args: unknown[]) => Promise<unknown>
+>();
 
 jest.mock("firebase/firestore", () => ({
   doc: (...args: unknown[]) => mockDoc(...args),
   setDoc: (...args: unknown[]) => mockSetDoc(...args),
   updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
+  deleteDoc: (...args: unknown[]) => mockDeleteDoc(...args),
 }));
 
 jest.mock("@/lib/firebase", () => ({ db: {} }));
@@ -23,4 +27,5 @@ export function setupDeviceTokenMocks() {
   }));
   mockSetDoc.mockResolvedValue(undefined);
   mockUpdateDoc.mockResolvedValue(undefined);
+  mockDeleteDoc.mockResolvedValue(undefined);
 }

@@ -4,9 +4,11 @@ jest.mock("../../repositories/device-tokens.operations", () => ({
   DEVICE_TOKENS_COLLECTION: "deviceTokens",
   registerDeviceTokenOperation: jest.fn(async () => undefined),
   revokeDeviceTokenOperation: jest.fn(async () => undefined),
+  deleteDeviceTokenOperation: jest.fn(async () => undefined),
 }));
 
 import {
+  deleteDeviceTokenOperation,
   registerDeviceTokenOperation,
   revokeDeviceTokenOperation,
 } from "../../repositories/device-tokens.operations";
@@ -43,6 +45,15 @@ describe("FirebaseDeviceTokensRepository", () => {
       "user-1",
       "ExponentPushToken[abc]",
       "2026-11-22T09:00:00.000Z",
+    );
+  });
+
+  it("delegates the account-purge delete to the Firestore operation", async () => {
+    await repository.deleteDeviceToken("user-1", "ExponentPushToken[abc]");
+
+    expect(deleteDeviceTokenOperation).toHaveBeenCalledWith(
+      "user-1",
+      "ExponentPushToken[abc]",
     );
   });
 });

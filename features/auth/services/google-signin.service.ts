@@ -41,8 +41,8 @@ async function loadGoogleSignin(): Promise<GoogleSigninModule> {
   }
 }
 
-/** Native Google flow: native consent screen, then Firebase ID token sign-in. */
-export async function signInWithGoogle(): Promise<User> {
+/** Native Google flow: native consent screen, returns the Firebase ID token. */
+export async function requestGoogleIdToken(): Promise<string> {
   const { GoogleSignin } = await loadGoogleSignin();
   const webClientId = getWebClientId();
 
@@ -71,6 +71,12 @@ export async function signInWithGoogle(): Promise<User> {
     throw createAuthError(MISSING_TOKEN_CODE, "Google returned no ID token.");
   }
 
+  return idToken;
+}
+
+/** Native Google sign-in: the consent flow, then a Firebase credential. */
+export async function signInWithGoogle(): Promise<User> {
+  const idToken = await requestGoogleIdToken();
   const credential = GoogleAuthProvider.credential(idToken);
   const result = await signInWithCredential(auth, credential);
 

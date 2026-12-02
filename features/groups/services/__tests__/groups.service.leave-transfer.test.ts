@@ -80,6 +80,44 @@ describe("GroupsService.leaveGroup", () => {
   });
 });
 
+describe("GroupsService.leaveGroupForDeletion", () => {
+  it("leaves without storing the display name snapshot", async () => {
+    const { repository, friends, balances, service } = createGroupsHarness();
+    const group = repository.seedGroup({ memberIds: ["user-a", "user-b"] });
+    friends.seedProfile("user-b", "Bea", "bea@example.com");
+
+    await service.leaveGroupForDeletion("user-b", group.id);
+
+    expect(repository.leaveInputs).toEqual([
+      {
+        groupId: group.id,
+        memberId: "user-b",
+        targetName: null,
+        updatedAt: NOW_PATTERN,
+      },
+    ]);
+    // The balance guard still runs before the leave.
+    expect(balances.calls).toEqual([
+      { groupId: group.id, memberId: "user-b" },
+    ]);
+  });
+
+  it("keeps the owner and balance guards", async () => {
+    const { repository, balances, service } = createGroupsHarness();
+    const group = repository.seedGroup({ memberIds: ["user-a", "user-b"] });
+
+    await expect(
+      service.leaveGroupForDeletion("user-a", group.id),
+    ).rejects.toMatchObject({ code: "CANNOT_REMOVE_OWNER" });
+
+    balances.setNets(group.id, "user-b", [{ currency: "EUR", netCents: 500 }]);
+    await expect(
+      service.leaveGroupForDeletion("user-b", group.id),
+    ).rejects.toMatchObject({ code: "BALANCE_NOT_SETTLED" });
+    expect(repository.leaveInputs).toEqual([]);
+  });
+});
+
 describe("GroupsService.removeMember balance guard", () => {
   it("blocks a member whose net is non-zero in any currency", async () => {
     const { repository, balances, service } = createGroupsHarness();

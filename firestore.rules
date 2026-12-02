@@ -731,6 +731,45 @@ service cloud.firestore {
         && memberIds.toSet().size() == memberIds.size();
     }
 
+    // ---- TICKET-081 account purge ----------------------------------------
+    // The deletion flow is client-side so V1 does not need Cloud Functions. A
+    // group with other members must transfer ownership first: only the sole
+    // member of a group may hard-delete it and its group-scoped records. Normal
+    // UI never hard-deletes financial records (they keep the soft `deletedAt`).
+    function isSoleMemberGroupOwner(group) {
+      return isSignedIn()
+        && group.ownerId == request.auth.uid
+        && group.memberIds.size() == 1;
+    }
+
+    // The parent group of a purge delete must be a sole-member group owned by
+    // the caller, so deleting another member's ledger is always denied.
+    function isGroupPurgeOwner(groupId) {
+      return isSoleMemberGroupOwner(
+        get(/databases/$(database)/documents/groups/$(groupId)).data
+      );
+    }
+
+    // A sole-member purge must not delete a former member's ledger row. The
+    // caller keeps its own expenses (as creator or payer) and its own
+    // settlements (as creator or party); everything else stays untouched.
+    function isGroupExpensePurgeOwner(data) {
+      return isGroupPurgeOwner(data.groupId)
+        && (
+          data.get('createdBy', null) == request.auth.uid
+          || data.get('payerId', null) == request.auth.uid
+        );
+    }
+
+    function isGroupSettlementPurgeOwner(data) {
+      return isGroupPurgeOwner(data.groupId)
+        && (
+          data.get('createdBy', null) == request.auth.uid
+          || data.get('fromUserId', null) == request.auth.uid
+          || data.get('toUserId', null) == request.auth.uid
+        );
+    }
+
     // Creation identity: the stamp and the immutable creator never move. The
     // tolerant `get` keeps a pre-TICKET-068 group (no `createdBy` yet) editable
     // while still forbidding the client from adding or changing the field.
@@ -1292,12 +1331,13 @@ service cloud.firestore {
           )
         );
 
-      // Transactions are never hard-deleted: a delete is a soft delete (an
-      // update that stamps `deletedAt` and bumps the revision), and a linked
-      // movement is only reverted and closed by the shared-expense, group-expense
-      // or settlement operation that owns it. A physical delete would also drop
-      // the document the wallet balance was reverted from.
-      allow delete: if false;
+      // Transactions are never hard-deleted by the normal UI: a delete is a soft
+      // delete (an update that stamps `deletedAt` and bumps the revision), and a
+      // linked movement is only reverted and closed by the shared-expense,
+      // group-expense or settlement operation that owns it. The account purge
+      // (TICKET-081) is the only hard delete: the owner removes their own rows
+      // after every balance is settled.
+      allow delete: if isWalletOwner(resource.data);
     }
 
     // User-defined categories. The type is fixed after creation so historical
@@ -1317,8 +1357,9 @@ service cloud.firestore {
       allow delete: if isWalletOwner(resource.data);
     }
 
-    // Transfers support edit and soft delete. Documents are never hard-deleted:
-    // deletedAt marks a transfer whose balances were already reverted.
+    // Transfers support edit and soft delete. The normal UI never hard-deletes:
+    // `deletedAt` marks a transfer whose balances were already reverted. The
+    // account purge (TICKET-081) is the only hard delete, owner-only.
     match /transfers/{transferId} {
       // Same missing-document `get` as transactions: the queued delete/update
       // must be able to tell "the record is gone" from a permission error.
@@ -1338,6 +1379,10 @@ service cloud.firestore {
         && request.resource.data.ownerId == resource.data.ownerId
         && request.resource.data.createdAt == resource.data.createdAt
         && isRevisionBump(resource.data, request.resource.data);
+
+      // Account purge only: the owner removes their own transfer rows once the
+      // ledger is settled. Normal UI keeps the soft delete above.
+      allow delete: if isWalletOwner(resource.data);
     }
 
     // Idempotency markers of the offline sync queue (TICKET-023, Phase 5). The
@@ -1395,8 +1440,12 @@ service cloud.firestore {
         && request.resource.data.revisionAfter >= 0
         && request.resource.data.appliedAt is string;
 
-      // A marker is append-only: the data change it proves is never undone.
-      allow update, delete: if false;
+      // A marker is append-only while the account is alive: the data change it
+      // proves is never undone. The account purge (TICKET-081) may hard-delete
+      // the owner's markers, which is safe because the data they point to is
+      // being deleted too.
+      allow update: if false;
+      allow delete: if isWalletOwner(resource.data);
     }
 
     // Public identity shared with other signed-in users: display name plus the
@@ -1427,7 +1476,12 @@ service cloud.firestore {
         && isDisplayNameValue(request.resource.data.displayName)
         && request.resource.data.updatedAt is string;
 
-      allow delete: if false;
+      // Account purge (TICKET-081): the owner removes the discoverable identity.
+      // The id and stored uid must both be the caller so a profile cannot be
+      // deleted by anyone else.
+      allow delete: if isSignedIn()
+        && profileId == request.auth.uid
+        && resource.data.uid == request.auth.uid;
     }
 
     // Friend requests live in the deterministic pair document. Only the two
@@ -1518,10 +1572,10 @@ service cloud.firestore {
           )
         );
 
-      // Inside the accept batch, rules see the pre-batch request, so only the
-      // recipient deletes it and only while it is still pending.
+      // A pending request may be removed by either participant during the
+      // account purge (TICKET-081); the accept flow still deletes it as the
+      // recipient inside the batch below. Normal UI keeps using transitions.
       allow delete: if isRequestParticipant(resource.data)
-        && resource.data.recipientId == request.auth.uid
         && resource.data.status == 'pending';
     }
 
@@ -1759,11 +1813,13 @@ service cloud.firestore {
           || isGroupOwnershipTransfer(resource.data, request.resource.data)
         );
 
-      allow delete: if false;
+      allow delete: if isSoleMemberGroupOwner(resource.data);
 
       // Member-only, append-only history (TICKET-011). Any member reads; only
-      // the signed-in actor appends, with the event shape above; nothing is
-      // ever updated or deleted. See the helper block for the actor trade-off.
+      // the signed-in actor appends, with the event shape above; the account
+      // purge (TICKET-081) is the only exception: a sole-member owner deletes
+      // the whole subcollection, and the target user may self-erase their own
+      // `targetName` snapshot. See the helper block for the actor trade-off.
       match /activity/{activityId} {
         allow get, list: if isGroupActivityMember(groupId);
 
@@ -1773,7 +1829,15 @@ service cloud.firestore {
           && isGroupActivityActor(groupId)
           && hasGroupActivityFields(request.resource.data);
 
-        allow update, delete: if false;
+        // Self-erase only: the caller's own snapshot, one key, set to null.
+        allow update: if isSignedIn()
+          && resource.data.get('targetUserId', null) == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+               ['targetName']
+             )
+          && request.resource.data.targetName == null;
+
+        allow delete: if isGroupPurgeOwner(groupId);
       }
     }
 
@@ -2033,6 +2097,12 @@ service cloud.firestore {
         && request.auth.uid in groupSettlementGroup(data.groupId).memberIds;
     }
 
+    // A former member keeps read access to a settlement they were party to, so
+    // the account purge can still find and unlink its retained income.
+    function isGroupSettlementParticipant(data) {
+      return isSignedIn() && request.auth.uid in data.participantIds;
+    }
+
     // Create: the caller writes their own record, is one of the pair and both
     // sides are active members of the target group.
     function isGroupSettlementCreateTarget(data, group) {
@@ -2135,7 +2205,9 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if false;
+      // Account purge (TICKET-081): the sole-member owner of the parent group
+      // deletes the whole group ledger. Normal edits still use soft deletes.
+      allow delete: if isGroupExpensePurgeOwner(resource.data);
     }
 
     // Group settlements (TICKET-010 Phase B). Root collection with a `groupId`
@@ -2155,10 +2227,12 @@ service cloud.firestore {
       allow get: if isSignedIn()
         && (
           !exists(/databases/$(database)/documents/groupSettlements/$(settlementId))
+          || isGroupSettlementParticipant(resource.data)
           || isGroupSettlementMember(resource.data)
         );
 
-      allow list: if isGroupSettlementMember(resource.data);
+      allow list: if isGroupSettlementParticipant(resource.data)
+        || isGroupSettlementMember(resource.data);
 
       allow create: if isSignedIn()
         && request.resource.data.createdBy == request.auth.uid
@@ -2200,7 +2274,43 @@ service cloud.firestore {
           || isGroupSettlementEdit(resource.data, request.resource.data)
         );
 
-      allow delete: if false;
+      // Account purge (TICKET-081): the creditor clears the receiver link after
+      // leaving the group, so a retained settlement never keeps a link to an
+      // income that is about to be deleted. Only the three link keys and the
+      // revision/update stamps may change.
+      allow update: if isGroupSettlementParticipant(resource.data)
+        && resource.data.deletedAt == null
+        && resource.data.toUserId == request.auth.uid
+        && request.resource.data.groupId == resource.data.groupId
+        && request.resource.data.participantIds == resource.data.participantIds
+        && request.resource.data.pairId == resource.data.pairId
+        && request.resource.data.fromUserId == resource.data.fromUserId
+        && request.resource.data.toUserId == resource.data.toUserId
+        && request.resource.data.currency == resource.data.currency
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && hasGroupSettlementPair(request.resource.data)
+        && hasGroupSettlementMoney(request.resource.data)
+        && hasGroupSettlementFields(request.resource.data)
+        && hasGroupSettlementLinkShape(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             [
+               'receiverWalletId',
+               'receiverCategoryId',
+               'receiverTransactionId',
+               'updatedAt',
+               'revision'
+             ]
+           )
+        && request.resource.data.receiverWalletId == null
+        && request.resource.data.receiverCategoryId == null
+        && request.resource.data.receiverTransactionId == null
+        && request.resource.data.updatedAt is string
+        && isRevisionBump(resource.data, request.resource.data);
+
+      // Account purge (TICKET-081): the sole-member owner of the group removes
+      // its settlements. The UI still soft-deletes while the account is alive.
+      allow delete: if isGroupSettlementPurgeOwner(resource.data);
     }
 
     // Group invitations use the deterministic id `groupId__inviteeId`, so one
@@ -2268,7 +2378,14 @@ service cloud.firestore {
           || isInvitationReopen(resource.data, request.resource.data)
         );
 
-      allow delete: if false;
+      // Account purge (TICKET-081): an invitee removes their received
+      // invitation; a sole-member group owner removes every invitation of the
+      // group. Normal UI keeps the transitions above.
+      allow delete: if isSignedIn()
+        && (
+          resource.data.inviteeId == request.auth.uid
+          || isGroupPurgeOwner(resource.data.groupId)
+        );
     }
 
     // ---- TICKET-061 join code projection and requests --------------------
@@ -2331,7 +2448,11 @@ service cloud.firestore {
              /databases/$(database)/documents/groups/$(resource.data.groupId)
            ).data.joinCode == code;
 
-      allow delete: if false;
+      // Account purge (TICKET-081): only the sole-member owner removes the code
+      // projection of the group being purged. `list` stays denied, so codes are
+      // still not enumerable, and an owner with other members cannot desync the
+      // projection from the group.
+      allow delete: if isGroupPurgeOwner(resource.data.groupId);
     }
 
     // Join requests use the deterministic id `groupId__requesterId`, so one
@@ -2440,7 +2561,14 @@ service cloud.firestore {
           || rejectsJoinRequest(resource.data, request.resource.data)
         );
 
-      allow delete: if false;
+      // Account purge (TICKET-081): the requester removes their own request; a
+      // sole-member group owner removes every request of the group. Normal UI
+      // keeps the accept/reject transitions above.
+      allow delete: if isSignedIn()
+        && (
+          resource.data.requesterId == request.auth.uid
+          || isGroupPurgeOwner(resource.data.groupId)
+        );
     }
 
     // In-app notifications. The document id is the deterministic dedupe key, so a
@@ -2539,7 +2667,9 @@ service cloud.firestore {
             : (request.resource.data.get('seenAt', null) == null
                || request.resource.data.get('seenAt', null) is string));
 
-      allow delete: if false;
+      // Account purge (TICKET-081) removes the inbox of its owner; the normal
+      // UI never deletes a notification.
+      allow delete: if isNotificationOwner(resource.data);
     }
 
     // ---- TICKET-052 push delivery ----------------------------------------
@@ -2617,9 +2747,10 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid
         && isDeviceTokenUpdate(resource.data, request.resource.data);
 
-      // A rotated or revoked token is kept as history for the sender: never
-      // deleted by a client.
-      allow delete: if false;
+      // Account purge (TICKET-081): the owner removes the document by its known
+      // deterministic id. `list`/`get` stay denied, so it is still write-only.
+      allow delete: if isSignedIn()
+        && resource.data.uid == request.auth.uid;
     }
 
     // Push fan-out marker of the sending function: one document per processed
