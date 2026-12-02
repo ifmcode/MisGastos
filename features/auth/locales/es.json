@@ -18,7 +18,13 @@
     "resetFailed": "No pudimos enviar el correo de recuperación. Inténtalo de nuevo.",
     "createFailed": "No pudimos crear la cuenta. Inténtalo de nuevo.",
     "signInFailed": "No pudimos iniciar sesión. Inténtalo de nuevo.",
-    "googleFailed": "No pudimos iniciar sesión con Google. Inténtalo de nuevo."
+    "googleFailed": "No pudimos iniciar sesión con Google. Inténtalo de nuevo.",
+    "termsPrefix": "Acepto los",
+    "termsLink": "términos y condiciones",
+    "termsLinkAccessibility": "Abrir los términos y condiciones",
+    "termsAccessibility": "Acepto los términos y condiciones",
+    "termsHint": "Marca la casilla para poder crear la cuenta.",
+    "termsRequired": "Debes aceptar los términos y condiciones para crear la cuenta."
   },
   "verify": {
     "title": "Verifica tu correo",

@@ -2,7 +2,6 @@ import { describe, expect, it } from "@jest/globals";
 
 import { createAuthUser } from "./auth-user.fixture";
 import { getAuthRedirect } from "../auth-redirect";
-
 describe("getAuthRedirect", () => {
   it("sends anonymous users away from private and verification routes", () => {
     expect(getAuthRedirect({ user: null, segment: "(tabs)" })).toBe("/login");
@@ -74,5 +73,33 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect({ user: verified, segment: "sync" })).toBeNull();
     expect(getAuthRedirect({ user: google, segment: "sync" })).toBeNull();
     expect(getAuthRedirect({ user: null, segment: "sync" })).toBe("/login");
+  });
+
+  it("lets every session state read the public legal hub", () => {
+    expect(getAuthRedirect({ user: null, segment: "legal" })).toBeNull();
+    expect(
+      getAuthRedirect({ user: createAuthUser(), segment: "legal" }),
+    ).toBeNull();
+    expect(
+      getAuthRedirect({
+        user: createAuthUser({ emailVerified: true }),
+        segment: "legal",
+      }),
+    ).toBeNull();
+  });
+
+  it("guards the account-deletion route as private", () => {
+    expect(getAuthRedirect({ user: null, segment: "account-deletion" })).toBe(
+      "/login",
+    );
+    expect(
+      getAuthRedirect({ user: createAuthUser(), segment: "account-deletion" }),
+    ).toBe("/verify-email");
+    expect(
+      getAuthRedirect({
+        user: createAuthUser({ emailVerified: true }),
+        segment: "account-deletion",
+      }),
+    ).toBeNull();
   });
 });

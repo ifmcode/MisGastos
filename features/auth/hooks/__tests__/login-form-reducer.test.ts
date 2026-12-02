@@ -12,6 +12,7 @@ const stateWithFeedback: LoginFormState = {
   email: "ada@example.com",
   password: "secret123",
   fieldErrors: { email: "EMAIL_REQUIRED" },
+  termsError: "Old terms error",
   emailError: "Old email error",
   googleError: "Old Google error",
   resetFeedback: { tone: "error", message: "Old reset error" },
@@ -27,6 +28,7 @@ describe("loginFormReducer", () => {
 
     expect(state.email).toBe("new@example.com");
     expect(state.fieldErrors.email).toBeUndefined();
+    expect(state.termsError).toBeNull();
     expect(state.emailError).toBeNull();
     expect(state.googleError).toBeNull();
     expect(state.resetFeedback).toBeNull();
@@ -47,12 +49,39 @@ describe("loginFormReducer", () => {
     expect(state.fieldErrors.password).toBe("PASSWORD_REQUIRED");
   });
 
-  it("toggles the mode and clears every error", () => {
+  it("toggles the registration consent and clears its error", () => {
+    const accepted = loginFormReducer(
+      { ...stateWithFeedback, termsError: "Accept the terms" },
+      { type: "terms-toggled" },
+    );
+
+    expect(accepted.acceptedTerms).toBe(true);
+    expect(accepted.termsError).toBeNull();
+
+    const rejected = loginFormReducer(accepted, { type: "terms-toggled" });
+    expect(rejected.acceptedTerms).toBe(false);
+  });
+
+  it("stores the missing-consent error without starting a request", () => {
     const state = loginFormReducer(stateWithFeedback, {
-      type: "mode-toggled",
+      type: "terms-required",
+      message: "Accept the terms",
     });
 
+    expect(state.loading).toBe(false);
+    expect(state.termsError).toBe("Accept the terms");
+    expect(state.emailError).toBeNull();
+  });
+
+  it("toggles the mode, clears every error and resets the consent", () => {
+    const state = loginFormReducer(
+      { ...stateWithFeedback, acceptedTerms: true, termsError: "Old" },
+      { type: "mode-toggled" },
+    );
+
     expect(state.isRegister).toBe(true);
+    expect(state.acceptedTerms).toBe(false);
+    expect(state.termsError).toBeNull();
     expect(state.fieldErrors).toEqual({});
     expect(state.emailError).toBeNull();
     expect(state.googleError).toBeNull();

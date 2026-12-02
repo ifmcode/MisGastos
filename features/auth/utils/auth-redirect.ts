@@ -9,8 +9,15 @@ const PRIVATE_SEGMENTS = new Set([
   "social",
   "notifications",
   "sync",
+  "account-deletion",
 ]);
 const VERIFY_SEGMENT = "verify-email";
+/**
+ * Pages with no account data: every session state may read them, so a signed-in
+ * user is not bounced to the tabs and an anonymous or unverified one can open
+ * them from the login and verification screens.
+ */
+const PUBLIC_SEGMENTS = new Set(["legal"]);
 
 export type AuthRedirectTarget = "/login" | "/verify-email" | "/(tabs)";
 
@@ -34,6 +41,9 @@ export function getAuthRedirect({
   const inPrivateRoute =
     segment !== undefined && PRIVATE_SEGMENTS.has(segment);
   const inVerifyRoute = segment === VERIFY_SEGMENT;
+  const inPublicRoute = segment !== undefined && PUBLIC_SEGMENTS.has(segment);
+
+  if (inPublicRoute) return null;
 
   if (!user) {
     return inPrivateRoute || inVerifyRoute ? "/login" : null;

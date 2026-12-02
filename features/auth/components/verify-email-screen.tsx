@@ -1,4 +1,7 @@
+import { ScrollView } from "react-native";
+
 import { ThemedView } from "@/components/themed-view";
+import { LegalLinks } from "@/features/legal/components/legal-links";
 import { useAuth } from "@/hooks/use-auth";
 
 import { useAuthService } from "../hooks/use-auth-service";
@@ -19,21 +22,29 @@ export function VerifyEmailScreen() {
 
   return (
     <ThemedView style={loginStyles.container}>
-      <VerifyEmailHeader email={user.email} />
+      <ScrollView
+        contentContainerStyle={loginStyles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <VerifyEmailHeader email={user.email} />
 
-      <AuthFeedback
-        message={verification.feedback?.message}
-        tone={verification.feedback?.tone}
-        variant="banner"
-      />
+        <AuthFeedback
+          message={verification.feedback?.message}
+          tone={verification.feedback?.tone}
+          variant="banner"
+        />
 
-      <VerifyEmailActions
-        sending={verification.sending}
-        checking={verification.checking}
-        onResend={() => void verification.resend()}
-        onCheck={() => void verification.checkStatus()}
-        onLogout={() => void authService.logout()}
-      />
+        <VerifyEmailActions
+          sending={verification.sending}
+          checking={verification.checking}
+          onResend={() => void verification.resend()}
+          onCheck={() => void verification.checkStatus()}
+          onLogout={() => void authService.logout()}
+        />
+
+        <LegalLinks variant="footer" />
+      </ScrollView>
     </ThemedView>
   );
 }

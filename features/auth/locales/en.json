@@ -18,7 +18,13 @@
     "resetFailed": "We could not send the recovery email. Try again.",
     "createFailed": "We could not create the account. Try again.",
     "signInFailed": "We could not sign you in. Try again.",
-    "googleFailed": "We could not sign in with Google. Try again."
+    "googleFailed": "We could not sign in with Google. Try again.",
+    "termsPrefix": "I accept the",
+    "termsLink": "terms and conditions",
+    "termsLinkAccessibility": "Open the terms and conditions",
+    "termsAccessibility": "I accept the terms and conditions",
+    "termsHint": "Check the box to create the account.",
+    "termsRequired": "You must accept the terms and conditions to create the account."
   },
   "verify": {
     "title": "Verify your email",

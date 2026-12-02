@@ -2,35 +2,18 @@ import { useReducer } from "react";
 
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
-import { getLoginEmailError, validateLoginForm } from "../schemas/login.schema";
-import type { LoginFieldErrors } from "../schemas/login.schema";
-import { getAuthErrorCode } from "../services/auth.errors";
-import type { AuthFeedbackMessage, Email } from "../types/auth.types";
+import {
+  googleLoginForm,
+  resetPasswordForm,
+  submitLoginForm,
+} from "./login-form.actions";
 import {
   INITIAL_LOGIN_FORM_STATE,
   loginFormReducer,
 } from "./login-form-reducer";
+import type { LoginForm } from "./login-form.types";
 import { useAuthService } from "./use-auth-service";
 import { useLoginRequest } from "./use-login-request";
-
-export interface LoginForm {
-  email: string;
-  password: string;
-  name: string;
-  loading: boolean;
-  isRegister: boolean;
-  fieldErrors: LoginFieldErrors;
-  emailError: string | null;
-  googleError: string | null;
-  resetFeedback: AuthFeedbackMessage | null;
-  setEmail: (email: string) => void;
-  setPassword: (password: string) => void;
-  setName: (name: string) => void;
-  toggleMode: () => void;
-  submit: () => Promise<void>;
-  googleLogin: () => Promise<void>;
-  resetPassword: () => Promise<void>;
-}
 
 /** Owns the login/register fields, inline feedback and the auth flows. */
 export function useLoginForm(): LoginForm {
@@ -40,85 +23,33 @@ export function useLoginForm(): LoginForm {
     loginFormReducer,
     INITIAL_LOGIN_FORM_STATE,
   );
-  const { runRequest, isRequestInFlight } = useLoginRequest(dispatch);
+  const request = useLoginRequest(dispatch);
+  const translateError = (code: string) => tr(`errors.${code}`);
 
-  function translateError(code: string): string {
-    return tr(`errors.${code}`);
-  }
-
-  async function submit() {
-    if (isRequestInFlight()) {
-      return;
-    }
-
-    const errors = validateLoginForm({
-      name: state.name,
-      email: state.email,
-      password: state.password,
-      isRegister: state.isRegister,
+  function submit() {
+    return submitLoginForm({
+      state,
+      authService,
+      dispatch,
+      request,
+      translateError,
+      termsRequiredMessage: t("login.termsRequired"),
     });
-
-    if (Object.keys(errors).length > 0) {
-      dispatch({ type: "validation-failed", errors });
-      return;
-    }
-
-    const email = state.email.trim() as Email;
-    const fallback = state.isRegister ? "createFailed" : "signInFailed";
-
-    await runRequest(
-      () =>
-        state.isRegister
-          ? authService.register(state.name.trim(), email, state.password)
-          : authService.signInWithEmail(email, state.password),
-      () => dispatch({ type: "request-finished" }),
-      (error) =>
-        dispatch({
-          type: "email-failed",
-          message: translateError(getAuthErrorCode(error, fallback)),
-        }),
-    );
   }
 
-  async function googleLogin() {
-    await runRequest(
-      () => authService.signInWithGoogle(),
-      () => dispatch({ type: "request-finished" }),
-      (error) =>
-        dispatch({
-          type: "google-failed",
-          message: translateError(getAuthErrorCode(error, "googleFailed")),
-        }),
-    );
+  function googleLogin() {
+    return googleLoginForm({ authService, dispatch, request, translateError });
   }
 
-  async function resetPassword() {
-    if (isRequestInFlight()) {
-      return;
-    }
-
-    const emailError = getLoginEmailError(state.email);
-
-    if (emailError) {
-      dispatch({ type: "reset-invalid", error: emailError });
-      return;
-    }
-
-    const email = state.email.trim() as Email;
-
-    await runRequest(
-      () => authService.resetPassword(email),
-      () =>
-        dispatch({
-          type: "reset-succeeded",
-          message: t("login.resetSent"),
-        }),
-      (error) =>
-        dispatch({
-          type: "reset-failed",
-          message: translateError(getAuthErrorCode(error, "resetFailed")),
-        }),
-    );
+  function resetPassword() {
+    return resetPasswordForm({
+      email: state.email,
+      authService,
+      dispatch,
+      request,
+      translateError,
+      resetSentMessage: t("login.resetSent"),
+    });
   }
 
   function setEmail(email: string) {
@@ -133,10 +64,12 @@ export function useLoginForm(): LoginForm {
     dispatch({ type: "field-changed", field: "name", value: name });
   }
 
+  function toggleTerms() {
+    dispatch({ type: "terms-toggled" });
+  }
+
   function toggleMode() {
-    if (isRequestInFlight()) {
-      return;
-    }
+    if (request.isRequestInFlight()) return;
 
     dispatch({ type: "mode-toggled" });
   }
@@ -147,13 +80,16 @@ export function useLoginForm(): LoginForm {
     name: state.name,
     loading: state.loading,
     isRegister: state.isRegister,
+    acceptedTerms: state.acceptedTerms,
     fieldErrors: state.fieldErrors,
+    termsError: state.termsError,
     emailError: state.emailError,
     googleError: state.googleError,
     resetFeedback: state.resetFeedback,
     setEmail,
     setPassword,
     setName,
+    toggleTerms,
     toggleMode,
     submit,
     googleLogin,

@@ -11,8 +11,11 @@ export interface LoginFormState {
   email: string;
   password: string;
   isRegister: boolean;
+  /** Registration consent; it is not stored and never survives a mode change. */
+  acceptedTerms: boolean;
   loading: boolean;
   fieldErrors: LoginFieldErrors;
+  termsError: string | null;
   emailError: string | null;
   googleError: string | null;
   resetFeedback: AuthFeedbackMessage | null;
@@ -23,8 +26,10 @@ export const INITIAL_LOGIN_FORM_STATE: LoginFormState = {
   email: "",
   password: "",
   isRegister: false,
+  acceptedTerms: false,
   loading: false,
   fieldErrors: {},
+  termsError: null,
   emailError: null,
   googleError: null,
   resetFeedback: null,
@@ -32,6 +37,8 @@ export const INITIAL_LOGIN_FORM_STATE: LoginFormState = {
 
 export type LoginFormAction =
   | { type: "field-changed"; field: LoginFieldName; value: string }
+  | { type: "terms-toggled" }
+  | { type: "terms-required"; message: string }
   | { type: "mode-toggled" }
   | { type: "validation-failed"; errors: LoginFieldErrors }
   | { type: "request-started" }
@@ -45,6 +52,7 @@ export type LoginFormAction =
 function clearActionFeedback(state: LoginFormState): LoginFormState {
   return {
     ...state,
+    termsError: null,
     emailError: null,
     googleError: null,
     resetFeedback: null,
@@ -67,10 +75,24 @@ export function loginFormReducer(
       return { ...next, fieldErrors };
     }
 
+    case "terms-toggled":
+      return {
+        ...clearActionFeedback(state),
+        acceptedTerms: !state.acceptedTerms,
+      };
+
+    case "terms-required":
+      return {
+        ...clearActionFeedback(state),
+        loading: false,
+        termsError: action.message,
+      };
+
     case "mode-toggled":
       return {
         ...clearActionFeedback(state),
         isRegister: !state.isRegister,
+        acceptedTerms: false,
         fieldErrors: {},
       };
 

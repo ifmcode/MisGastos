@@ -11,6 +11,9 @@ export const loginPalette = {
 export const loginStyles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
@@ -62,6 +65,43 @@ export const loginStyles = StyleSheet.create({
     lineHeight: 18,
   },
 
+
+  // Registration consent
+  consentSection: {
+    width: "100%",
+    maxWidth: 340,
+    marginTop: 8,
+    gap: 4,
+  },
+  consentRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+    minHeight: 44,
+  },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 1,
+  },
+  checkboxPressed: {
+    opacity: 0.7,
+  },
+  consentText: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  consentLink: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: "600",
+    textDecorationLine: "underline",
+  },
   // Actions
   button: {
     width: "100%",
