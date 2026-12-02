@@ -17,7 +17,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
 - **Current ticket:** TICKET-013 - Data Export and Migration Contract
-- **Status:** ⏳ Queued
+- **Status:** ⏳ Manual PDF spike pending (owner)
 - **Last completed:** TICKET-081 - Legal, Privacy and Account Deletion (02/12/2026)
 - **Queued:** TICKET-053, TICKET-083, TICKET-074, TICKET-040
 - **Next:** TICKET-013
@@ -196,7 +196,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-080 wallet ordering in the wallets screen, reused by the home slider (after TICKET-075, before push notifications) ✅ 28/11/2026
 - [x] TICKET-052 push notifications for background and closed app (after TICKET-080) ✅ 28/11/2026
 - [x] TICKET-081 legal, privacy and account deletion for the Android V1 release ✅ 02/12/2026
-- [ ] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout
+- [ ] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ⏳ PDF spike pending (owner)
 - [ ] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`)
 - [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations
 - [ ] TICKET-074 integral visual redesign and UX alignment

@@ -1,0 +1,64 @@
+{
+  "header": {
+    "title": "Exportar tus datos",
+    "description": "Genera un libro XLSX con tus carteras, movimientos, transferencias y categorías, o un PDF de solo lectura con el mismo contenido.",
+    "backHint": "Vuelve a la pantalla de configuración."
+  },
+  "loading": "Preparando tus datos…",
+  "loadError": "No se pudieron cargar tus datos. Comprueba tu conexión e inténtalo de nuevo.",
+  "retryAccessibility": "Reintentar la carga de datos de la exportación",
+  "scope": {
+    "title": "Qué exportar",
+    "all": "Todas las carteras",
+    "allHint": "Incluye todas tus carteras, también las archivadas.",
+    "walletPrefix": "Cartera a exportar",
+    "wallet": "Una cartera",
+    "walletHint": "Exporta una sola cartera y las transferencias que la tocan.",
+    "groupAccessibility": "Alcance de la exportación",
+    "missingWallet": "Elige una cartera para poder exportar."
+  },
+  "range": {
+    "title": "Rango de fechas",
+    "description": "Ambos límites son opcionales. Sin fechas se exporta todo el historial.",
+    "from": "Desde",
+    "to": "Hasta",
+    "noBound": "Sin límite",
+    "fromAccessibility": "Fecha inicial de la exportación",
+    "toAccessibility": "Fecha final de la exportación",
+    "openHint": "Abre el calendario para elegir la fecha.",
+    "clearAccessibility": "Quitar {{label}}",
+    "clearHint": "Deja ese límite abierto otra vez.",
+    "valueAccessibility": "{{label}}: {{value}}. Cambiar"
+  },
+  "actions": {
+    "xlsx": "Exportar XLSX",
+    "xlsxHint": "Genera el libro y abre las opciones para compartirlo o descargarlo.",
+    "pdf": "PDF",
+    "pdfHint": "Genera un PDF de solo lectura y abre las opciones para compartirlo o imprimirlo.",
+    "busyXlsx": "Generando XLSX…",
+    "busyPdf": "Generando PDF…"
+  },
+  "note": {
+    "title": "Qué no incluye",
+    "message": "Este archivo no incluye gastos compartidos, liquidaciones, grupos ni amigos, y no es una copia de seguridad completa de tu cuenta."
+  },
+  "success": {
+    "xlsx": "Archivo listo: {{fileName}}",
+    "pdf": "PDF listo: {{fileName}}"
+  },
+  "values": {
+    "yes": "Sí",
+    "no": "No"
+  },
+  "errors": {
+    "INVALID_RANGE": "La fecha inicial no puede ser posterior a la fecha final.",
+    "NO_DATA": "No hay movimientos ni transferencias en ese rango de fechas. Prueba con otras fechas.",
+    "WALLET_NOT_FOUND": "La cartera seleccionada ya no existe. Elige otra.",
+    "SHARE_UNAVAILABLE": "Este dispositivo no puede compartir archivos.",
+    "SHARE_FAILED": "No se pudo compartir el archivo. Inténtalo de nuevo.",
+    "DOWNLOAD_FAILED": "El navegador no ha permitido la descarga. Inténtalo de nuevo.",
+    "PRINT_BLOCKED": "El navegador ha bloqueado la ventana de impresión. Permite las ventanas emergentes e inténtalo de nuevo.",
+    "PRINT_FAILED": "No se pudo generar el PDF. Inténtalo de nuevo.",
+    "GENERATE_FAILED": "No se pudo generar el archivo. Inténtalo de nuevo."
+  }
+}

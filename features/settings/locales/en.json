@@ -11,6 +11,11 @@
     "description": "Privacy policy, terms of use and legal notice.",
     "hint": "Opens the legal documents and the information about your data."
   },
+  "exportData": {
+    "label": "Export data",
+    "description": "Download an XLSX workbook or a PDF with your wallets and movements.",
+    "hint": "Opens the screen to choose a wallet and dates and build the file."
+  },
   "dangerZone": {
     "title": "Danger zone",
     "delete": "Delete account",

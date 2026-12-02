@@ -139,8 +139,10 @@ real files showed that this is the wrong split.
 - Should a personal backup ever include social history (shared expenses and
   settlements)? Today it does not, so a restore leaves social ledgers empty.
 - Which XLSX library is used for reading and writing (and whether it works on
-  native without a Node polyfill)? The spike records the choice in
-  `data-formats.md`.
+  native without a Node polyfill)? **Resolved on 02/12/2026 for writing:** SheetJS
+  `xlsx` 0.18.5 with the base64 writer; it bundles on web and Android without
+  Node polyfills. TICKET-053 must still evaluate a newer CDN build before parsing
+  external workbooks. See `data-formats.md`.
 
 ## Related
 

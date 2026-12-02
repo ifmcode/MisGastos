@@ -31,11 +31,52 @@ restore path.
 - Row 1 is a title, row 2 holds the headers, data starts in row 3.
 - The title follows the My Finance shape: `Lista de gastos/ingresos/transferencias
   para el período entre <desde> y <hasta>`.
+- **Open bounds in the title:** the requested bounds always win; an empty bound
+  falls back to the earliest/latest exported record date, so the title always
+  keeps the My Finance `entre <desde> y <hasta>` shape. Dates render with fixed
+  Spanish month names (`1 de noviembre de 2026`), never with `Intl` or the device
+  locale.
 - Header text and column order are a **fixed Spanish contract**, independent of the
   app language and outside the translation namespaces (they are not UI copy).
 - MisGastos appends `Notas` and `Id` after the My Finance columns on all three
   data sheets. `Id` is the Firestore document id; it is what makes an import
   idempotent.
+- **Soft-deleted records are excluded** from every sheet.
+
+### Scope contents
+
+- **All wallets** (default): every active and archived wallet with its metadata,
+  all movements, all transfers, all owner categories and the account settings.
+- **One wallet:** `Carteras` lists only that wallet and the data sheets carry only
+  its movements; a transfer is included when either side is that wallet, and both
+  wallet names are still written so the movement stays readable.
+- `Categorías` lists every owner category in both scopes (it is a lookup sheet,
+  not a wallet-scoped one), and `Ajustes` is always present.
+- Shared expenses, settlements, groups, friends and other users' data are never
+  part of the snapshot the exporter reads, so no scope can include them.
+
+### Writer and platform delivery
+
+- The workbook is written locally with **SheetJS `xlsx` 0.18.5**:
+  `XLSX.write(workbook, { type: "base64", bookType: "xlsx" })`. No backend and no
+  conversion service are involved.
+- On native, the base64 payload is written to the app cache with
+  `expo-file-system` and handed to the platform share sheet with `expo-sharing`.
+  On web the same bytes are downloaded as a `Blob`; there is no share sheet.
+- The conditional PDF renders the **same workbook model** to HTML
+  (A4 landscape, one section per sheet, a repeating `<thead>`, escaped cells and
+  translated `Sí`/`No` for booleans) and goes through `expo-print` on native
+  (then the share sheet) or the browser print window on web. It is a read-only
+  rendering and is **never** an import source.
+- **Version caveat:** `xlsx@0.18.5` is the last build published on the npm
+  registry, and the published security fixes live only in the CDN builds. The
+  export only serializes the owner's own data, so the risk is low; TICKET-053
+  must evaluate and record a newer build before parsing external workbooks.
+- Empty exports are refused: when the three data sheets would all be empty the
+  service returns the `NO_DATA` code and the UI shows a translated message
+  instead of writing an empty file. An invalid range and a missing wallet have
+  their own codes.
+- Implementation map and the pending manual spike: `session-notes/2026-12-02-data-export-implementation.md`.
 
 ### `Gastos` and `Ingresos`
 
@@ -66,8 +107,8 @@ restore path.
 | 5 | `Divisa saliente` | Currency code |
 | 6 | `Cantidad en divisa entrante` | Always empty in our export |
 | 7 | `Divisa entrante` | Always empty in our export |
-| 8 | `Comentario` | Transfer concept |
-| 9 | `Notas` | Optional notes (MisGastos-only) |
+| 8 | `Comentario` | Always empty: a `Transfer` has no concept field |
+| 9 | `Notas` | Optional transfer notes (MisGastos-only) |
 | 10 | `Id` | Document id (MisGastos-only) |
 
 ### `Carteras` (optional)
@@ -99,17 +140,35 @@ profile is left untouched.
 
 | Key | Content |
 |---|---|
-| `formatVersion` | Contract version of the workbook |
+| `formatVersion` | Contract version of the workbook; our writer emits `"1"` |
 | `exportedAt` | Export timestamp |
 | `appVersion` | App version that wrote the file |
 | `preferredCurrency` | Preferred currency code of the account |
 | `language` | App language |
 | `theme` | Theme preference |
-| `includeInTotalDefault` | Include-in-total default |
+| `includeInTotalDefault` | Default for new wallets (no stored account preference exists), written as the string `"true"`/`"false"` |
 
-Unknown keys are ignored on read. XLSX has no top-level version field, so a
-workbook without `Ajustes` is the **external My Finance source** with implicit
-`formatVersion` 0.
+Version values are strings: `formatVersion` is `"1"` and `includeInTotalDefault` is
+`"true"`/`"false"` (never a boolean cell), so the key/value sheet stays uniform and
+an importer reads it with one coercion rule. `includeInTotalDefault` is the app's
+new-wallet default, not a stored account preference: it is informational and must
+not overwrite a profile value on import. Unknown keys are ignored on read.
+XLSX has no top-level version field, so a workbook without `Ajustes` is the
+**external My Finance source** with implicit `formatVersion` 0.
+
+## File name
+
+`misgastos-<account>-<scope>-<range>.xlsx`, lowercased, diacritic-free and
+dash-separated, with each segment capped at 40 characters:
+
+- `<account>`: the account display name (fallback `cuenta`).
+- `<scope>`: `todas` for all wallets, or the selected wallet name (fallback
+  `cuenta`).
+- `<range>`: `from_to`, `desde-<from>`, `hasta-<to>` or `completo` when both bounds
+  are empty.
+
+Example: `misgastos-ana-garcia-todas-2026-11-01_2026-11-30.xlsx`. The PDF reuses
+the same name with a `.pdf` extension.
 
 ## Value rules
 
@@ -132,6 +191,10 @@ workbook without `Ajustes` is the **external My Finance source** with implicit
   side of the pipe, so `"BBVA | Diario"` resolves to the wallet `BBVA`.
 - **`Comentario` → `concept`, `Notas` → `notes`, `Etiquetas` ignored.** MisGastos
   has no tags.
+- **Transfers keep their notes in `Notas`.** `Transfer` has no concept, so the
+  export leaves `Comentario` empty and writes `Transfer.notes` into `Notas`; the
+  importer maps `Notas` back to `notes`. Movement concepts keep `Comentario` and
+  movement notes keep `Notas`, so both round-trip without changing column.
 - **Excluded by design:** shared expenses, settlements, groups, friends and any
   other user's data never appear in the workbook.
 

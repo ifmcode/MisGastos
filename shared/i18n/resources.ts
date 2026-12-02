@@ -6,6 +6,8 @@ import categoriesEn from "@/features/categories/locales/en.json";
 import categoriesEs from "@/features/categories/locales/es.json";
 import dashboardEn from "@/features/dashboard/locales/en.json";
 import dashboardEs from "@/features/dashboard/locales/es.json";
+import exportEn from "@/features/export/locales/en.json";
+import exportEs from "@/features/export/locales/es.json";
 import friendsEn from "@/features/friends/locales/en.json";
 import friendsEs from "@/features/friends/locales/es.json";
 import groupExpensesEn from "@/features/group-expenses/locales/en.json";
@@ -53,6 +55,7 @@ export const NAMESPACES = [
   "friends",
   "groups",
   "dashboard",
+  "export",
   "settings",
   "profile",
   "settlements",
@@ -81,6 +84,7 @@ export const resources = {
     friends: friendsEs,
     groups: groupsEs,
     dashboard: dashboardEs,
+    export: exportEs,
     settings: settingsEs,
     profile: profileEs,
     settlements: settlementsEs,
@@ -104,6 +108,7 @@ export const resources = {
     friends: friendsEn,
     groups: groupsEn,
     dashboard: dashboardEn,
+    export: exportEn,
     settings: settingsEn,
     profile: profileEn,
     settlements: settlementsEn,

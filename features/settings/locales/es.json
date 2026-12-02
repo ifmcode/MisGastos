@@ -11,6 +11,11 @@
     "description": "Política de privacidad, términos de uso y aviso legal.",
     "hint": "Abre los documentos legales y la información sobre tus datos."
   },
+  "exportData": {
+    "label": "Exportar datos",
+    "description": "Descarga un libro XLSX o un PDF con tus carteras y movimientos.",
+    "hint": "Abre la pantalla para elegir cartera y fechas y generar el archivo."
+  },
   "dangerZone": {
     "title": "Zona de riesgo",
     "delete": "Eliminar cuenta",

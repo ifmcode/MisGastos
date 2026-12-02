@@ -1,0 +1,64 @@
+{
+  "header": {
+    "title": "Export your data",
+    "description": "Generate an XLSX workbook with your wallets, movements, transfers and categories, or a read-only PDF of the same content.",
+    "backHint": "Goes back to the settings screen."
+  },
+  "loading": "Preparing your data…",
+  "loadError": "Your data could not be loaded. Check your connection and try again.",
+  "retryAccessibility": "Retry loading the export data",
+  "scope": {
+    "title": "What to export",
+    "all": "All wallets",
+    "allHint": "Includes every wallet, archived ones too.",
+    "walletPrefix": "Wallet to export",
+    "wallet": "One wallet",
+    "walletHint": "Exports a single wallet and the transfers that touch it.",
+    "groupAccessibility": "Export scope",
+    "missingWallet": "Choose a wallet to export."
+  },
+  "range": {
+    "title": "Date range",
+    "description": "Both bounds are optional. With no dates the whole history is exported.",
+    "from": "From",
+    "to": "To",
+    "noBound": "No limit",
+    "fromAccessibility": "Export start date",
+    "toAccessibility": "Export end date",
+    "openHint": "Opens the calendar to pick the date.",
+    "clearAccessibility": "Clear {{label}}",
+    "clearHint": "Leaves that bound open again.",
+    "valueAccessibility": "{{label}}: {{value}}. Change"
+  },
+  "actions": {
+    "xlsx": "Export XLSX",
+    "xlsxHint": "Builds the workbook and opens the options to share or download it.",
+    "pdf": "PDF",
+    "pdfHint": "Builds a read-only PDF and opens the options to share or print it.",
+    "busyXlsx": "Generating XLSX…",
+    "busyPdf": "Generating PDF…"
+  },
+  "note": {
+    "title": "What it leaves out",
+    "message": "This file does not include shared expenses, settlements, groups or friends, and it is not a full backup of your account."
+  },
+  "success": {
+    "xlsx": "File ready: {{fileName}}",
+    "pdf": "PDF ready: {{fileName}}"
+  },
+  "values": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "errors": {
+    "INVALID_RANGE": "The start date cannot be later than the end date.",
+    "NO_DATA": "There are no movements or transfers in that date range. Try other dates.",
+    "WALLET_NOT_FOUND": "The selected wallet no longer exists. Choose another one.",
+    "SHARE_UNAVAILABLE": "This device cannot share files.",
+    "SHARE_FAILED": "The file could not be shared. Try again.",
+    "DOWNLOAD_FAILED": "The browser did not allow the download. Try again.",
+    "PRINT_BLOCKED": "The browser blocked the print window. Allow pop-ups and try again.",
+    "PRINT_FAILED": "The PDF could not be generated. Try again.",
+    "GENERATE_FAILED": "The file could not be generated. Try again."
+  }
+}

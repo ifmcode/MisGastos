@@ -261,3 +261,38 @@ Use a settled pair, an unsettled pair and a group owned by the deleting account.
     soft-delete behavior.
 
 Reference: `docs/project/development-notes/session-notes/2026-12-01-legal-privacy-and-account-deletion-implementation.md`.
+
+## 15. Data export (TICKET-013)
+
+Run from **Ajustes → Exportar datos** on a physical iOS and Android device, on web
+(Chrome and Safari) and with a large history. The workbook contract is in
+`docs/project/development-notes/data-formats.md`.
+
+1. **XLSX native**: export all wallets, open the file in Excel/Numbers and confirm the
+   sheets `Gastos`, `Ingresos`, `Transferencias`, `Carteras`, `Categorías` and `Ajustes`,
+   the period title in row 1 and the contracted Spanish headers in row 2.
+2. **Share sheet**: the native share sheet opens once with the file; cancelling it leaves
+   the screen usable and no error dialog appears.
+3. **PDF native**: print → share the PDF and confirm the page count, A4 landscape and the
+   headers repeated on every page, with the same content as the workbook.
+4. **Web**: Chrome and Safari download the `.xlsx`; the PDF opens the print window and the
+   popup-blocked path shows its fallback message instead of failing silently.
+5. **One wallet**: export a wallet that is the origin of one transfer and the destination
+   of another; only its movements and the transfers touching it appear (in both
+   directions, with both wallet names) and `Carteras` lists only that wallet.
+6. **All wallets**: every active **and archived** wallet appears in `Carteras`, with all
+   movements, transfers, categories and settings.
+7. **Range**: a range that is not a calendar month exports exactly its rows; empty bounds
+   export the full history; a range with no data shows the translated message and writes
+   no file.
+8. **Currency**: a movement in a currency other than the preferred one keeps the
+   account-currency pair filled, leaves the default-currency pair empty and converts
+   nothing.
+9. **Escaping**: concepts and notes with quotes, line breaks and non-ASCII characters
+   round-trip through both XLSX and PDF.
+10. **Exclusions**: with a shared expense, settlement, group and friend present, none of
+    that data appears in any sheet, for any scope.
+11. **Language and theme**: `es` and `en`, light and dark, with the screen reader; the
+    workbook headers stay Spanish in the English app.
+
+Reference: `docs/project/development-notes/session-notes/2026-12-02-data-export-implementation.md`.
