@@ -38,7 +38,8 @@
     "openHint": "Shows your balances and shared expenses with this person.",
     "removeAccessibility": "Remove {{name}} from your friends",
     "removeHint": "Asks for confirmation before removing this person from your list.",
-    "removingHint": "Removing this person from your friends…"
+    "removingHint": "Removing this person from your friends…",
+    "deletedUser": "Deleted user"
   },
   "detail": {
     "since": "Friends since {{date}}"

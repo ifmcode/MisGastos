@@ -125,6 +125,7 @@
   },
   "details": {
     "title": "Group details",
+    "deletedUser": "Deleted user",
     "subtitle": "Check the group information, share its code and manage its members.",
     "closeAccessibility": "Close the group details",
     "nameLabel": "Name",

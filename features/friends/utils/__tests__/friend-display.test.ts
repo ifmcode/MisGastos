@@ -3,6 +3,7 @@ import { describe, expect, it } from "@jest/globals";
 import {
   getFriendDisplayName,
   getFriendRelationNoteKey,
+  isMissingFriendProfile,
 } from "../friend-display";
 
 describe("getFriendDisplayName", () => {
@@ -40,6 +41,26 @@ describe("getFriendDisplayName", () => {
     expect(
       getFriendDisplayName({ uid: "user-a", displayName: "  ", email: " " }),
     ).toBe("user-a");
+  });
+});
+
+describe("isMissingFriendProfile", () => {
+  it("detects a deleted public profile without losing a real unnamed profile", () => {
+    expect(
+      isMissingFriendProfile({ displayName: null, email: "" }),
+    ).toBe(true);
+    expect(
+      isMissingFriendProfile({ displayName: "  ", email: " " }),
+    ).toBe(true);
+    expect(
+      isMissingFriendProfile({
+        displayName: null,
+        email: "ana@example.com",
+      }),
+    ).toBe(false);
+    expect(
+      isMissingFriendProfile({ displayName: "Ana", email: "" }),
+    ).toBe(false);
   });
 });
 

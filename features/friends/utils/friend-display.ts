@@ -22,6 +22,17 @@ export function getFriendDisplayName(source: FriendDisplaySource): string {
   return source.uid;
 }
 
+/**
+ * True when the public projection is gone (the account was deleted). The UIs
+ * render "Usuario eliminado" instead of the raw uid; the uid is only a
+ * pseudonymous reference kept by the retained friendship.
+ */
+export function isMissingFriendProfile(
+  source: Pick<FriendDisplaySource, "displayName" | "email">,
+): boolean {
+  return !source.displayName?.trim() && source.email.trim().length === 0;
+}
+
 /** Copy key describing how the viewer is related to a search hit. */
 export type FriendRelationNoteKey =
   | "search.relationOutgoing"

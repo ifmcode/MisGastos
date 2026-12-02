@@ -12,7 +12,10 @@ import {
   centsToAmount,
   getFriendBalanceDirection,
 } from "../utils/friend-balance";
-import { getFriendDisplayName } from "../utils/friend-display";
+import {
+  getFriendDisplayName,
+  isMissingFriendProfile,
+} from "../utils/friend-display";
 
 export interface FriendRowProps {
   friend: Friend;
@@ -28,7 +31,10 @@ export function FriendRow({ friend, onOpen }: FriendRowProps) {
   const theme = useFormTheme();
   const locale = useAppLocale();
   const { t } = useScopedTranslation("friends");
-  const name = getFriendDisplayName(friend);
+  const deleted = isMissingFriendProfile(friend);
+  const name = deleted
+    ? t("friends.deletedUser")
+    : getFriendDisplayName(friend);
 
   return (
     <Pressable

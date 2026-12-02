@@ -6,6 +6,16 @@
   "manageCategories": "Gestionar categorías",
   "categories": "Categorías",
   "logout": "Cerrar Sesión",
+  "legalLinks": {
+    "label": "Privacidad y términos",
+    "description": "Política de privacidad, términos de uso y aviso legal.",
+    "hint": "Abre los documentos legales y la información sobre tus datos."
+  },
+  "dangerZone": {
+    "title": "Zona de riesgo",
+    "delete": "Eliminar cuenta",
+    "hint": "Revisa tus saldos y borra la cuenta de forma permanente."
+  },
   "theme": {
     "label": "Modo oscuro",
     "on": "Activado",

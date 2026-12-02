@@ -38,7 +38,8 @@
     "openHint": "Muestra los saldos y los gastos compartidos con esta persona.",
     "removeAccessibility": "Eliminar a {{name}} de tus amigos",
     "removeHint": "Pide confirmación antes de eliminar a esta persona de tu lista.",
-    "removingHint": "Eliminando a esta persona de tus amigos…"
+    "removingHint": "Eliminando a esta persona de tus amigos…",
+    "deletedUser": "Usuario eliminado"
   },
   "detail": {
     "since": "Amigos desde {{date}}"

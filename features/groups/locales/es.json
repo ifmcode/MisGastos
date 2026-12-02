@@ -125,6 +125,7 @@
   },
   "details": {
     "title": "Detalles del grupo",
+    "deletedUser": "Usuario eliminado",
     "subtitle": "Consulta la información del grupo, comparte su código y gestiona sus miembros.",
     "closeAccessibility": "Cerrar los detalles del grupo",
     "nameLabel": "Nombre",

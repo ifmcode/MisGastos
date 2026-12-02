@@ -6,6 +6,16 @@
   "manageCategories": "Manage categories",
   "categories": "Categories",
   "logout": "Sign Out",
+  "legalLinks": {
+    "label": "Privacy and terms",
+    "description": "Privacy policy, terms of use and legal notice.",
+    "hint": "Opens the legal documents and the information about your data."
+  },
+  "dangerZone": {
+    "title": "Danger zone",
+    "delete": "Delete account",
+    "hint": "Review your balances and permanently delete the account."
+  },
   "theme": {
     "label": "Dark mode",
     "on": "On",

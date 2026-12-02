@@ -43,6 +43,9 @@ export function FriendDetailHeader({
   const removeHint = removing
     ? t("friends:friends.removingHint")
     : t("friends:friends.removeHint");
+  const displayName = header.deleted
+    ? t("friends:friends.deletedUser")
+    : header.name;
 
   return (
     <View style={styles.header}>
@@ -69,7 +72,7 @@ export function FriendDetailHeader({
             numberOfLines={2}
             accessibilityRole="header"
           >
-            {header.name}
+            {displayName}
           </ThemedText>
           {header.email ? (
             <ThemedText
@@ -89,7 +92,7 @@ export function FriendDetailHeader({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("friends:friends.removeAccessibility", {
-            name: header.name,
+            name: displayName,
           })}
           accessibilityHint={removeHint}
           accessibilityState={{ busy: removing, disabled: busy }}
@@ -117,7 +120,7 @@ export function FriendDetailHeader({
 
       <FriendDetailBalances
         balances={header.balances}
-        name={header.name}
+        name={displayName}
         onSettle={onSettle}
       />
     </View>

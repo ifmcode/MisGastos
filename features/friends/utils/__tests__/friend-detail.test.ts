@@ -44,6 +44,7 @@ describe("getFriendDetailHeader", () => {
 
     expect(header.uid).toBe("friend-1");
     expect(header.name).toBe("Ana");
+    expect(header.deleted).toBe(false);
     expect(header.email).toBe("ana@example.com");
     expect(header.since).toBe("2026-11-01T10:00:00.000Z");
   });
@@ -62,6 +63,7 @@ describe("getFriendDetailHeader", () => {
     );
 
     expect(header.name).toBe("friend-1");
+    expect(header.deleted).toBe(true);
     expect(header.email).toBe("");
   });
 

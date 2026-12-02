@@ -1,7 +1,10 @@
 import { View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import {
+  getFriendDisplayName,
+  isMissingFriendProfile,
+} from "@/features/friends/utils/friend-display";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
@@ -37,7 +40,9 @@ export function GroupMemberRow({
 }: GroupMemberRowProps) {
   const theme = useFormTheme();
   const { t } = useScopedTranslation("groups");
-  const name = getFriendDisplayName(member);
+  const name = isMissingFriendProfile(member)
+    ? t("details.deletedUser")
+    : getFriendDisplayName(member);
   const isOwner = member.role === "owner";
 
   return (

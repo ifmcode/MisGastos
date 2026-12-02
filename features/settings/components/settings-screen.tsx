@@ -11,7 +11,9 @@ import { SyncStatusBlock } from "@/features/sync/components/sync-status-block";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 
 import { settingsStyles as styles } from "../styles/settings.styles";
+import { SettingsDangerZone } from "./settings-danger-zone";
 import { SettingsLanguageSelector } from "./settings-language-selector";
+import { SettingsLegalLinks } from "./settings-legal-links";
 import { SettingsLogoutSection } from "./settings-logout-section";
 import { SettingsProfileLink } from "./settings-profile-link";
 import { SettingsSharedExpenseToggle } from "./settings-shared-expense-toggle";
@@ -69,9 +71,11 @@ export function SettingsScreen() {
           <SettingsPushNotifications />
           <SettingsSharedExpenseToggle />
           <SyncStatusBlock />
+          <SettingsLegalLinks />
         </View>
 
         <SettingsLogoutSection />
+        <SettingsDangerZone />
       </ScrollView>
     </ThemedView>
   );

@@ -35,6 +35,9 @@ export const settingsStyles = StyleSheet.create({
   menuLabel: {
     flex: 1,
   },
+  menuItemPressed: {
+    opacity: 0.75,
+  },
   helper: {
     fontSize: 13,
     lineHeight: 18,
@@ -85,6 +88,28 @@ export const settingsStyles = StyleSheet.create({
   },
   logoutText: {
     color: settingsPalette.onDanger,
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  dangerZone: {
+    marginTop: 32,
+    gap: 8,
+  },
+  dangerTitle: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  dangerButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+  },
+  dangerButtonText: {
     fontSize: 16,
     fontWeight: "600",
   },
