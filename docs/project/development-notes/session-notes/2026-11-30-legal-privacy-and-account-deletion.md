@@ -1,5 +1,10 @@
 # Legal, privacy and account deletion for the Android V1 (decision record)
 
+> **Superseded on 02/12/2026:** the group condition was narrowed to the deleting
+> user's own net. A debt between other group members no longer blocks the
+> account deletion; see the addendum in
+> [`2026-12-01-legal-privacy-and-account-deletion-implementation.md`](2026-12-01-legal-privacy-and-account-deletion-implementation.md).
+
 **Date:** 30/11/2026
 **Scope:** docs only — TICKET-081 (V1 Android) and TICKET-082 (post-V1 web) created; roadmap, README and project memory updated
 **Status:** decided, not implemented

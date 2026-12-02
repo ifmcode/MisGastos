@@ -2,7 +2,7 @@
 
 **Type:** Compliance / Feature
 **Priority:** Critical
-**Status:** ⏳ Pending
+**Status:** 🚧 In progress
 **Related:** TICKET-002, TICKET-006, TICKET-007, TICKET-009, TICKET-010, TICKET-013, TICKET-047, TICKET-052, TICKET-074, TICKET-040, TICKET-076, TICKET-082
 **Sprint:** V1 / Phase 8 (blocking the Play Store submission; can run in parallel with TICKET-074)
 
@@ -22,59 +22,61 @@ the web work does not start from zero.
 
 ### Legal documents and public pages
 
-- [ ] Draft a **privacy policy** covering the data controller, purposes, legal bases,
+- [x] Draft a **privacy policy** covering the data controller, purposes, legal bases,
       categories of data, recipients/subprocessors, international transfers, retention,
       security, data-subject rights, complaint authority, age policy and contact.
-- [ ] Draft **terms of use** and a **legal notice** (controller identity, contact,
+- [x] Draft **terms of use** and a **legal notice** (controller identity, contact,
       jurisdiction, acceptable use, availability, liability limits, intellectual
       property and termination).
-- [ ] Cover the real data map: account and profile, wallets, movements, transfers,
+- [x] Cover the real data map: account and profile, wallets, movements, transfers,
       categories, friends and requests, shared expenses, settlements, groups, group
       expenses and group settlements, notifications, device tokens, local cache,
       diagnostic logs and push delivery metadata.
-- [ ] Name the subprocessors that actually receive data: Google Firebase
+- [x] Name the subprocessors that actually receive data: Google Firebase
       (Authentication, Firestore, Cloud Functions when deployed) and Expo Push Service.
       Document the Google/Expo data-processing terms and the international-transfer
       position.
-- [ ] Explain the push-notification consent in plain language, state that notifications
+- [x] Explain the push-notification consent in plain language, state that notifications
       are transactional (settlements, requests, group events) and that no marketing is
       sent in V1.
-- [ ] Explain account deletion, the settled-balance requirement and the shared-data
+- [x] Explain account deletion, the settled-balance requirement and the shared-data
       policy (see below).
-- [ ] Provide Spanish and English versions of the three documents, with the Spanish
+- [x] Provide Spanish and English versions of the three documents, with the Spanish
       version as the legally binding one unless counsel says otherwise.
 - [ ] Publish the documents at stable public URLs suitable for the Play Store listing.
       Static hosting is enough (GitHub Pages, Firebase Hosting or an existing site); no
-      Blaze plan is required for static pages.
-- [ ] Add an in-app entry to the privacy policy and terms from **Settings** and from the
+      Blaze plan is required for static pages. **Prepared in `docs/legal/` with the
+      GitHub Pages URL pattern; publication is a manual owner step.**
+- [x] Add an in-app entry to the privacy policy and terms from **Settings** and from the
       login/verification surface without requiring a signed-in session.
 - [ ] Complete the Google Play **Data safety** form and the privacy-policy URL with the
-      same data map; declare the account-deletion URL.
-- [ ] Record that the texts are a technical draft and must be reviewed by qualified legal
+      same data map; declare the account-deletion URL. **The matching `data-safety.md`
+      and URL list are ready; the Play Console submission is manual.**
+- [x] Record that the texts are a technical draft and must be reviewed by qualified legal
       counsel before publication. No inventor/dummy company data is committed.
 
 ### Account deletion flow
 
-- [ ] Add a danger action **Eliminar cuenta** at the bottom of **Ajustes**, separated
+- [x] Add a danger action **Eliminar cuenta** at the bottom of **Ajustes**, separated
       from logout.
-- [ ] Add a dedicated route/screen `/account-deletion` that re-asks the user to confirm,
+- [x] Add a dedicated route/screen `/account-deletion` that re-asks the user to confirm,
       explains that deletion is permanent and shows the settled-balance notice.
-- [ ] Define **“todas las cuentas saldadas”** as: every 1:1 friend balance is zero in
-      every currency AND every group member net is zero in every currency, for every
-      group the user belongs to.
-- [ ] Derive the condition from live data (not a cached flag): friends, groups and their
+- [x] Define **“todas las cuentas saldadas”** as: every 1:1 friend balance is zero in
+      every currency AND the user's own net in every group is zero in every currency.
+      Debts between other group members do not block the deletion.
+- [x] Derive the condition from live data (not a cached flag): friends, groups and their
       ledgers. Recompute on focus and immediately before the destructive call.
-- [ ] When settled: show a success check and enable the final **Eliminar cuenta**
+- [x] When settled: show a success check and enable the final **Eliminar cuenta**
       button. When not settled: show no check, keep the button disabled and list the
       blocking debts per friend/group and currency with a link to settle them.
-- [ ] Block deletion when the user owns a group with other members until ownership is
+- [x] Block deletion when the user owns a group with other members until ownership is
       transferred; a group where the user is the only member is deleted as part of the
       purge.
-- [ ] Require a recent reauthentication (password or Google) before calling
+- [x] Require a recent reauthentication (password or Google) before calling
       `deleteUser`; explain why and handle cancellation.
-- [ ] Be online-only: block deletion while offline or with pending offline changes, and
+- [x] Be online-only: block deletion while offline or with pending offline changes, and
       tell the user to reconnect/sync first.
-- [ ] Define and implement the deletion order and idempotent retry:
+- [x] Define and implement the deletion order and idempotent retry:
       1. revoke the device push token;
       2. cancel/delete pending friend requests, group invitations and join requests;
       3. leave/transfer/delete groups according to the rules above;
@@ -85,57 +87,123 @@ the web work does not start from zero.
          cache);
       6. delete the Firebase Auth user;
       7. purge the local SQLite/AsyncStorage data and return to `/login`.
-- [ ] Add the Firestore rule changes required for the owner purge, or document and
+- [x] Add the Firestore rule changes required for the owner purge, or document and
       implement a server-side purge if counsel/security require one. Prefer a client-side
       purge so V1 does not depend on Cloud Functions/Blaze; if a function is used, record
-      the Blaze dependency.
-- [ ] Handle partial failures without leaving a half-deleted account: the flow must be
+      the Blaze dependency. **Client-side purge implemented; no new function or Blaze
+      dependency.**
+- [x] Handle partial failures without leaving a half-deleted account: the flow must be
       safe to retry, show a translated error and keep the user informed.
-- [ ] Confirm that another member's balances, history and settlements are unchanged after
+- [x] Confirm that another member's balances, history and settlements are unchanged after
       the deletion, and that the deleted user can no longer sign in or be found by
-      email search.
+      email search. **Implemented and covered by the retention/purge tests; the
+      two-account device confirmation remains in the Validation Plan.**
 
 ### Shared-data decision
 
-- [ ] Record the policy for shared and group records that also belong to other members.
+- [x] Record the policy for shared and group records that also belong to other members.
       Recommended default: the ledger amounts and dates stay for the other participants,
       while the deleted user's profile, display name and discoverable identity are
       removed or anonymized to **Usuario eliminado**; review the `targetName` snapshots
       in group activity and the `friendUid` references.
 - [ ] Get the policy reviewed with the legal texts, because erasure and the other
-      members' contractual/financial history can conflict.
-- [ ] Explain the policy in the privacy policy and in the deletion screen.
+      members' contractual/financial history can conflict. **Recorded in
+      `docs/legal/`; legal counsel review is pending.**
+- [x] Explain the policy in the privacy policy and in the deletion screen.
 
 ### Tests and quality
 
-- [ ] Add pure helpers for the deletion blockers (friend nets, group nets, ownership)
+- [x] Add pure helpers for the deletion blockers (friend nets, group nets, ownership)
       and unit tests for every branch.
-- [ ] Test the service/order/idempotency with fakes and the Firestore operations with
+- [x] Test the service/order/idempotency with fakes and the Firestore operations with
       the existing repository-test pattern.
-- [ ] Add the deletion copy and accessibility labels to the `settings`/`account`
+- [x] Add the deletion copy and accessibility labels to the `settings`/`account`
       namespaces in Spanish and English; no hardcoded strings.
-- [ ] Keep files at the 150-line soft limit and reuse the shared `ConfirmDialog`,
+- [x] Keep files at the 150-line soft limit and reuse the shared `ConfirmDialog`,
       `ThemedText` and form-theme tokens.
-- [ ] Run `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy`.
+- [x] Run `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy`.
 
 ## Acceptance Criteria
 
-- [ ] **Ajustes → Eliminar cuenta** opens a dedicated confirmation screen.
-- [ ] With an unsettled friend or group balance, the screen shows no success check, the
+- [x] **Ajustes → Eliminar cuenta** opens a dedicated confirmation screen.
+- [x] With an unsettled friend or group balance, the screen shows no success check, the
       confirm button is disabled and the blocking debts are listed with a way to settle.
-- [ ] With every friend and group balance at zero, the check appears, the button is
-      enabled and reauthentication is required before deletion.
-- [ ] An owner of a shared group cannot delete the account until ownership is transferred.
-- [ ] A successful deletion removes the account, personal data, local data and push
-      token, and the user can no longer sign in.
-- [ ] Other members keep their balances and history, and the deleted user's personal
-      identity is not exposed.
+- [x] With every friend balance and the user's own group net at zero, the check
+      appears, the button is enabled and reauthentication is required before deletion.
+- [x] An owner of a shared group cannot delete the account until ownership is transferred.
+- [x] A successful deletion removes the account, personal data, local data and push
+      token, and the user can no longer sign in. **Implemented; physical-device
+      confirmation is still pending.**
+- [x] Other members keep their balances and history, and the deleted user's personal
+      identity is not exposed. **Retention and anonymization implemented; the
+      two-account device confirmation is still pending.**
 - [ ] The privacy policy, terms and legal notice are reachable from the app and from
-      public URLs; the Play Store Data safety form matches the real data map.
-- [ ] The shared-data policy and the legal drafts are recorded and reviewed.
-- [ ] `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy` pass.
+      public URLs; the Play Store Data safety form matches the real data map. **In-app
+      links and the matching data-safety draft are ready; the public URLs and Play
+      Console submission are manual owner steps.**
+- [ ] The shared-data policy and the legal drafts are recorded and reviewed. **Recorded;
+      legal counsel review is pending.**
+- [x] `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy` pass.
 - [ ] The flow is validated on a physical Android device with two accounts, a settled
-      pair, an unsettled pair and an owned group.
+      pair, an unsettled pair and an owned group. **Manual device validation pending.**
+
+## Implemented
+
+- **Data layer** (`features/account-deletion/`): pure blocker engine
+  (`account-deletion-blockers.ts`) for every 1:1 friend net, the viewer's own group net
+  and the owned-group blocker; a live status loader over friends, groups and the group
+  ledger; a client-side purge repository with chunked batches; an Auth port
+  for password/Google reauthentication and `deleteUser`; and an orchestrated,
+  idempotent `AccountDeletionService`. No Cloud Function or Blaze dependency was added.
+- **Deletion order**: push token → pending friend requests/invitations/join requests →
+  group anonymization/leave/sole-member purge → personal collections, profile, public
+  profile, notifications and idempotency markers → local purge → Firebase Auth delete →
+  final best-effort local purge. The local write revocation is restored if the Auth
+  delete or the first local purge fails, so a surviving session can keep writing.
+- **Rules** (`firestore.rules`): owner-only purge deletes for transactions, transfers,
+  applied mutations, notifications and device tokens; self-delete for `publicProfiles`;
+  pending-only participant delete for friend requests; sole-member owner purge for groups,
+  their own group ledger rows, invitations, join requests, group codes and activity;
+  self-erase of a group-activity `targetName` snapshot; and a narrow creditor branch that
+  clears the receiver link of a retained `groupSettlements` row after leaving the group.
+  Shared ledgers and friendships are retained.
+- **Group blocker narrowed (02/12/2026)**: only the deleting user's own net in each
+  group blocks the deletion; a debt between other members is ignored. Decision:
+  `session-notes/2026-12-02-account-deletion-own-group-nets.md`.
+- **Retained settlements**: before deleting the account's linked incomes, every active
+  `settlements`/`groupSettlements` where it is the creditor has its receiver
+  wallet/category/movement cleared (revision bumped), so the other member's record never
+  keeps a dangling link. A sole-member group purge deletes the account's own ledger rows
+  but retains rows created by former members.
+- **UI**: Settings danger zone and legal hub with native document readers, a login link to `/legal`, a required terms checkbox with an inline legal link in the registration form, `/account-deletion` with live blockers,
+  settle/transfer links, success check, reauthentication (password and Google),
+  offline/pending warnings, final confirmation dialog, translated errors and success
+  state; `/legal` hub plus login/verify-email footnote links.
+- **Copy/i18n**: new `account` and `legal` namespaces in Spanish and English; Settings
+  entry copy; no hardcoded strings (`check:copy` audits 391 TSX files).
+- **Docs**: `docs/legal/` static site with privacy policy, terms, legal notice and public
+  account-deletion pages in Spanish and English, plus `data-safety.md`, publishing
+  instructions and the owner placeholder list. Session note:
+  `session-notes/2026-12-01-legal-privacy-and-account-deletion-implementation.md`.
+- **Verification (01/12/2026)**: `npx tsc --noEmit` clean; `npx expo lint` clean;
+  `npx jest` **516 suites / 3519 tests**; `npm run test:coverage` **96.60 % statements,
+  90.45 % branches, 97.57 % functions, 97.59 % lines**; `npm run check:copy` clean;
+  `npx firebase deploy --only firestore:rules --dry-run` compiled successfully (nothing
+  deployed).
+
+## Pending manual steps
+
+- Publish `docs/legal/` to the chosen host for the Play Store URL
+  (`https://ifmcode.github.io/MisGastos/legal`); the app already renders the bundled
+  drafts without it.
+- Fill the controller identity placeholders, decide the final age policy and have legal
+  counsel review the privacy policy, terms, legal notice and shared-data retention.
+- Submit the Play Console privacy-policy URL, account-deletion URL and Data safety form
+  using `docs/legal/data-safety.md`.
+- Deploy `firestore.rules` with `npm run firebase-deploy:rules` before testing the purge
+  on a device.
+- Run the two-account device validation (settled/unsettled friend and group, owned group,
+  offline, pending changes, reauthentication, sign-in and email search afterwards).
 
 ## Technical Notes
 
@@ -148,10 +216,14 @@ the web work does not start from zero.
 - **Auth deletion:** Firebase `deleteUser` is a client SDK call and requires a recent
   login. Firestore rules still need `request.auth` for the personal purge, so the
   Firestore cleanup must finish before the Auth user is deleted.
-- **Existing delete denials:** several collections keep `delete: false` on purpose
-  (`notifications`, `deviceTokens`, `appliedMutations`, group activity). The ticket must
-  either add an owner-only, account-purge branch or use an Admin SDK function; this is a
-  security decision, not a UI detail.
+- **Existing delete denials:** resolved with owner-only account-purge branches instead of
+  an Admin SDK function: `notifications`, `deviceTokens` (known deterministic id, no
+  list/get), `appliedMutations`, `transactions`, `transfers`, `publicProfiles`, groups
+  whose only member is the owner, their ledger/invitations/join requests/codes/activity,
+  and the self-erase of a group-activity `targetName`. The normal UI still soft-deletes
+  financial records; rules cannot prove "purge only", so an owner can technically
+  hard-delete their own rows. No other user's data or balance is reachable through these
+  branches.
 - **Existing export:** TICKET-013 (data export) is post-V1. For V1, the privacy policy can
   explain how to request a copy by email; an in-app export can arrive later without
   blocking deletion.
@@ -165,13 +237,16 @@ the web work does not start from zero.
 
 ## Open Decisions
 
-- Final data-controller identity: individual or company, legal name, NIF/CIF, address,
-  contact email and jurisdiction.
-- Public hosting URL for the legal pages and the account-deletion URL.
-- Exact shared-data retention/anonymization policy (recommended above) and whether the
-  legal counsel requires deleting or keeping the activity `targetName` snapshots.
-- Whether the legal pages need an English version at launch or only Spanish with an
-  English summary.
+- **Open:** final data-controller identity: individual or company, legal name, NIF/CIF,
+  address, contact email and jurisdiction.
+- **Open:** final public host and URL confirmation. The site is prepared for
+  `https://ifmcode.github.io/MisGastos/legal`; the app renders the bundled documents
+  natively and does not depend on the host.
+- **Open:** legal counsel confirmation of the shared-data retention/anonymization policy
+  and whether the `targetName` snapshots may stay null (anonymized) or must be erased
+  with another mechanism.
+- **Resolved in the draft:** full Spanish and English versions at launch, Spanish binding;
+  the controller may replace this with a reviewed summary before publication.
 
 ## Validation Plan
 

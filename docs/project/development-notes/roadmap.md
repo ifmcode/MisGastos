@@ -1,7 +1,7 @@
 # Roadmap - MisGastos
 
 > Development guide: V1 scope, phase order, ticket order and the current ticket.
-> **Last reviewed:** 30/11/2026
+> **Last reviewed:** 01/12/2026
 
 ## Scope of this file
 - This file answers **what to build next and in which order**, plus the rules for doing it.
@@ -16,10 +16,10 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-074 - Integral Visual Redesign and UX Alignment
-- **Status:** ⏳ Queued
+- **Current ticket:** TICKET-081 - Legal, Privacy and Account Deletion (Android V1)
+- **Status:** 🚧 In progress — implementation and legal drafts delivered; publication, legal review and device validation pending
 - **Last completed:** TICKET-052 - Push Notifications for Background and Closed App (28/11/2026)
-- **Queued:** TICKET-081, TICKET-040
+- **Queued:** TICKET-074, TICKET-040
 - **Next:** TICKET-074
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
@@ -196,7 +196,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-080 wallet ordering in the wallets screen, reused by the home slider (after TICKET-075, before push notifications) ✅ 28/11/2026
 - [x] TICKET-052 push notifications for background and closed app (after TICKET-080) ✅ 28/11/2026
 - [ ] TICKET-074 integral visual redesign and UX alignment (after push notifications)
-- [ ] TICKET-081 legal, privacy and account deletion for the Android V1 release (before TICKET-040; can run in parallel with TICKET-074)
+- [ ] TICKET-081 legal, privacy and account deletion for the Android V1 release (before TICKET-040; can run in parallel with TICKET-074): flow, rules and drafts implemented; publication, legal review and device validation pending
 - [ ] TICKET-040 Storybook component catalog (after the redesign; V1 ships when this closes)
 - These three are the only V1 items left, and their order is the release order.
 

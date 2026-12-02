@@ -224,3 +224,40 @@ and a native rebuild with the `expo-notifications` plugin.
    to the current account's inbox.
 
 Reference: `docs/project/development-notes/session-notes/2026-11-28-push-notifications.md`.
+
+## 14. Account deletion and legal links (TICKET-081)
+
+Run on a physical Android device with `firestore.rules` deployed and two accounts.
+Use a settled pair, an unsettled pair and a group owned by the deleting account.
+
+1. **Entry**: **Ajustes → Eliminar cuenta** opens `/account-deletion`; the screen
+   explains that deletion is permanent and shows the settled-balance notice.
+2. **Unsettled**: with an outstanding 1:1 or group balance, the success check is
+   absent, the final button is disabled and the blocking debt is listed with its
+   currency and a **Liquidar** action. A debt between other group members that does
+   not involve the deleting user does **not** block the account; the screen stays
+   settled for the user and allows the deletion.
+3. **Owned group**: as the owner of a group with another member, the ownership blocker
+   appears and **Transferir propiedad** opens the group; the final button stays
+   disabled.
+4. **Settled**: settle every balance, return to the screen and confirm the check, the
+   enabled button and the password/Google reauthentication block.
+5. **Offline and pending**: turn airplane mode on, or create a movement with pending
+   uploads, and confirm the warning appears and deletion is blocked with a clear
+   message.
+6. **Reauthentication**: cancel the Google flow and confirm nothing is deleted; enter a
+   wrong password and confirm the translated error and that the account survives.
+7. **Delete**: reauthenticate and confirm; the success state appears and the app returns
+   to `/login`. The account cannot sign in again, email search returns no result and the
+   other account keeps the same balances, history and settlements.
+8. **Shared data**: confirm the other member still sees the shared expense/settlement
+   history, the deleted user appears as an anonymous member and group activity no longer
+   shows their name snapshot.
+9. **Legal links**: open **Privacidad y términos** from Settings and the privacy/terms
+   links from login and verify-email; check both languages and the public URLs once
+   published.
+10. **Regression**: with the account still alive before step 7, create/edit/delete
+    movements and transfers and confirm the hard-delete rules did not change the normal
+    soft-delete behavior.
+
+Reference: `docs/project/development-notes/session-notes/2026-12-01-legal-privacy-and-account-deletion-implementation.md`.
