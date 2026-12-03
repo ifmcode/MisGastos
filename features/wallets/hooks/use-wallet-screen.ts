@@ -1,3 +1,5 @@
+import { useCallback, useRef } from "react";
+import { useFocusEffect } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { useConfirmDialog } from "@/shared/hooks/use-confirm-dialog";
@@ -43,6 +45,23 @@ export function useWalletScreen(): WalletScreenController {
     setWallets: wallets.setWallets,
   });
   const archiveDialog = useConfirmDialog();
+
+  // Movements and transfers are created in other tabs and update the wallet
+  // balances remotely, so the list must reload when the tab regains focus. The
+  // first focus is skipped because `useWallets` already loads on mount.
+  const hasFocusedOnce = useRef(false);
+  const { refresh: refreshWallets } = wallets;
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!hasFocusedOnce.current) {
+        hasFocusedOnce.current = true;
+        return;
+      }
+
+      void refreshWallets();
+    }, [refreshWallets]),
+  );
 
   const canAddWallet =
     !wallets.loading && !wallets.error && wallets.wallets.length > 0;
