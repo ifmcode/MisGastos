@@ -14,7 +14,8 @@
           "es",
           "en"
         ]
-      }
+      },
+      "bundleIdentifier": "com.misgastos.app"
     },
     "android": {
       "package": "com.misgastos.app",
