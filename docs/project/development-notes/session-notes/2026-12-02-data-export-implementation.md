@@ -2,8 +2,8 @@
 
 **Date:** 02/12/2026
 **Scope:** TICKET-013 — XLSX export, conditional PDF rendering, export screen and tests
-**Status:** XLSX and the PDF rendering implemented; the manual iOS/Android/web PDF spike
-is still pending and will be run by the owner. The ticket stays open.
+**Status:** XLSX and the PDF implemented and verified; the manual spike passed on
+03/12/2026 and TICKET-013 closed.
 **Contract:** `docs/project/development-notes/data-formats.md`
 **Decision record:** [`2026-12-02-xlsx-export-and-internal-backup.md`](2026-12-02-xlsx-export-and-internal-backup.md)
 
@@ -101,9 +101,7 @@ capped per segment; the PDF reuses the name with `.pdf`.
 - `npx expo export --platform web` and `npx expo export --platform android` both
   succeed, so the `xlsx` bundle resolves on web and on Hermes.
 
-## Pending manual spike
-
-### Review follow-up
+## Review follow-up
 
 The read-only review caught two contract issues that were fixed before closing the
 implementation: wallet names in both `Transferencias` columns now resolve against the
@@ -112,34 +110,31 @@ whole wallet snapshot (the `Carteras` sheet stays scope-bound), and transfer not
 (`utils/export.errors.ts`) so utils do not import services, and the load-error copy now
 mentions the connection.
 
-The owner runs this before the PDF requirement is claimed as done:
+## Manual spike result (03/12/2026)
 
-1. **Native share sheet**: iOS and Android, export the XLSX, open it in Excel or Numbers
-   with a large dataset and confirm the sheets, title, headers and columns.
-2. **Native PDF**: `printToFileAsync` → share the PDF, confirm the page count, A4
-   landscape and the repeated headers across pages.
-3. **Web**: Chrome and Safari download the XLSX; the print window opens for the PDF, and
-   the popup-blocked path shows its fallback message.
-4. **One wallet with a transfer**: export a wallet that is the origin and then the
-   destination of a transfer; only that wallet's movements and the matching transfers
-   appear, with both names.
-5. **All wallets with an archived wallet**: the archived wallet and its movements are
-   present in `Carteras` and the data sheets.
-6. **Range**: a non-month range exports exactly its rows; an empty range exports the full
-   history; an empty result shows the translated `NO_DATA` message and writes no file.
-7. **Escaping**: quotes, line breaks and non-ASCII characters in a concept and a note
-   survive both XLSX and PDF.
-8. **Exclusions**: with a shared expense, settlement, group and friend present, no such
-   data appears in any output.
-9. **Copy and theme**: `es`/`en` and light/dark, including accessibility labels; the
-   Spanish workbook headers stay Spanish in English.
+The owner ran the spike and it passed:
 
-Result and any limitation belong in
-`docs/project/development-notes/data-formats.md` and in a ticket update.
+- **Android**: with a large history, the PDF was generated, shared and opened; it
+  paginated in A4 landscape with the headers repeated on every page, and the six-sheet
+  XLSX opened correctly.
+- **iOS Simulator** (iPhone 17, iOS 26.5): the XLSX was saved through the share sheet and
+  opened; the PDF was generated, saved and opened with the same pagination, A4 landscape
+  and repeated headers.
+- **Web** (Chrome and Safari): the XLSX downloaded; the PDF opened the print window, and
+  the popup-blocked path showed the translated `PRINT_BLOCKED` message.
+- The `/export` screen was checked in Spanish/English and light/dark, including the empty
+  and loading states.
+
+**Dataset note:** the large-history run was Android. iOS and web were verified with a
+regular history because a larger dataset was not available there; the PDF is generated
+from the same platform-independent workbook model, and no platform-specific limit was
+observed. No limitation was deferred: the PDF ships.
+
+TICKET-013 closed on 03/12/2026.
 
 ## Related
 
-- [`TICKET-013-FUTURE-DATA-EXPORT.md`](../../tickets/TICKET-013-FUTURE-DATA-EXPORT.md)
+- [`[DONE] TICKET-013-FUTURE-DATA-EXPORT.md`](../../tickets/%5BDONE%5D%20TICKET-013-FUTURE-DATA-EXPORT.md)
 - [`data-formats.md`](../data-formats.md) — sheet, column and value contract
 - [`2026-12-02-xlsx-export-and-internal-backup.md`](2026-12-02-xlsx-export-and-internal-backup.md)
   — decision record

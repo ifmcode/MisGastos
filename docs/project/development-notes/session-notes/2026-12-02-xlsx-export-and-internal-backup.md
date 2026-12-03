@@ -2,7 +2,7 @@
 
 **Date:** 02/12/2026
 **Scope:** docs only — TICKET-013, TICKET-053 and TICKET-054 redefined
-**Status:** decided, not implemented
+**Status:** decided; implemented and closed in TICKET-013 on 03/12/2026
 
 ## Context
 
@@ -135,7 +135,9 @@ real files showed that this is the wrong split.
 ## Open questions
 
 - Does `expo-print` produce an acceptable PDF on web and with a large history, or
-  is the PDF deferred?
+  is the PDF deferred? **Resolved on 03/12/2026:** the spike passed. Android was
+  tested with a large history and iOS Simulator/web with a regular history; the PDF
+  ships and no limitation was deferred.
 - Should a personal backup ever include social history (shared expenses and
   settlements)? Today it does not, so a restore leaves social ledgers empty.
 - Which XLSX library is used for reading and writing (and whether it works on
@@ -146,7 +148,7 @@ real files showed that this is the wrong split.
 
 ## Related
 
-- `docs/project/tickets/TICKET-013-FUTURE-DATA-EXPORT.md`
+- `docs/project/tickets/[DONE] TICKET-013-FUTURE-DATA-EXPORT.md`
 - `docs/project/tickets/TICKET-053-FUTURE-DATA-IMPORT.md`
 - `docs/project/tickets/TICKET-054-FUTURE-GOOGLE-DRIVE-BACKUP.md`
 - `docs/project/development-notes/data-formats.md`

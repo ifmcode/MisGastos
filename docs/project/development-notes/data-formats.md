@@ -63,7 +63,7 @@ restore path.
 - On native, the base64 payload is written to the app cache with
   `expo-file-system` and handed to the platform share sheet with `expo-sharing`.
   On web the same bytes are downloaded as a `Blob`; there is no share sheet.
-- The conditional PDF renders the **same workbook model** to HTML
+- The PDF (shipped after the 03/12/2026 spike) renders the **same workbook model** to HTML
   (A4 landscape, one section per sheet, a repeating `<thead>`, escaped cells and
   translated `Sí`/`No` for booleans) and goes through `expo-print` on native
   (then the share sheet) or the browser print window on web. It is a read-only

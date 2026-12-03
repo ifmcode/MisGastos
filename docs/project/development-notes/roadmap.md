@@ -1,7 +1,7 @@
 # Roadmap - MisGastos
 
 > Development guide: V1 scope, phase order, ticket order and the current ticket.
-> **Last reviewed:** 02/12/2026
+> **Last reviewed:** 03/12/2026
 
 ## Scope of this file
 - This file answers **what to build next and in which order**, plus the rules for doing it.
@@ -16,11 +16,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-013 - Data Export and Migration Contract
-- **Status:** ⏳ Manual PDF spike pending (owner)
-- **Last completed:** TICKET-081 - Legal, Privacy and Account Deletion (02/12/2026)
-- **Queued:** TICKET-053, TICKET-083, TICKET-074, TICKET-040
-- **Next:** TICKET-013
+- **Current ticket:** TICKET-053 - Account Data Import
+- **Status:** ⏳ Queued
+- **Last completed:** TICKET-013 - Data Export and Migration Contract (03/12/2026)
+- **Queued:** TICKET-083, TICKET-074, TICKET-040
+- **Next:** TICKET-053
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -196,7 +196,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-080 wallet ordering in the wallets screen, reused by the home slider (after TICKET-075, before push notifications) ✅ 28/11/2026
 - [x] TICKET-052 push notifications for background and closed app (after TICKET-080) ✅ 28/11/2026
 - [x] TICKET-081 legal, privacy and account deletion for the Android V1 release ✅ 02/12/2026
-- [ ] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ⏳ PDF spike pending (owner)
+- [x] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ✅ 03/12/2026
 - [ ] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`)
 - [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations
 - [ ] TICKET-074 integral visual redesign and UX alignment

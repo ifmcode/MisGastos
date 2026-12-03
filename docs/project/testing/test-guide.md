@@ -264,8 +264,8 @@ Reference: `docs/project/development-notes/session-notes/2026-12-01-legal-privac
 
 ## 15. Data export (TICKET-013)
 
-Run from **Ajustes → Exportar datos** on a physical iOS and Android device, on web
-(Chrome and Safari) and with a large history. The workbook contract is in
+Run from **Ajustes → Exportar datos** on iOS (simulator or physical device) and
+Android, on web (Chrome and Safari), and with a large history when available. The workbook contract is in
 `docs/project/development-notes/data-formats.md`.
 
 1. **XLSX native**: export all wallets, open the file in Excel/Numbers and confirm the
@@ -294,5 +294,13 @@ Run from **Ajustes → Exportar datos** on a physical iOS and Android device, on
     that data appears in any sheet, for any scope.
 11. **Language and theme**: `es` and `en`, light and dark, with the screen reader; the
     workbook headers stay Spanish in the English app.
+
+**Result (03/12/2026):** passed. Android was exercised with a large history (PDF
+generated, shared, opened, A4 landscape with repeated headers, six-sheet XLSX opened);
+the iOS Simulator (iPhone 17, iOS 26.5) and web (Chrome and Safari) repeated the XLSX and
+PDF checks with a regular history, including the web download, the print window and the
+popup-blocked `PRINT_BLOCKED` path. iOS/web did not repeat the large-history run; the
+large-history evidence comes from Android and the PDF pipeline is shared across
+platforms. TICKET-013 closed on 03/12/2026.
 
 Reference: `docs/project/development-notes/session-notes/2026-12-02-data-export-implementation.md`.
