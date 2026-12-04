@@ -86,6 +86,7 @@ export function AuthNavigator() {
       <Stack.Screen name="legal/[document]" options={{ headerShown: false }} />
       <Stack.Screen name="account-deletion" options={{ headerShown: false }} />
       <Stack.Screen name="export" options={{ headerShown: false }} />
+      <Stack.Screen name="import" options={{ headerShown: false }} />
       <Stack.Screen
         name="modal"
         options={{ presentation: "modal", title: t("stack.modal") }}

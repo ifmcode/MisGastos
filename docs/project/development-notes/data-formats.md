@@ -57,7 +57,7 @@ restore path.
 
 ### Writer and platform delivery
 
-- The workbook is written locally with **SheetJS `xlsx` 0.18.5**:
+- The workbook is written locally with **SheetJS `xlsx` 0.20.3** (CDN build):
   `XLSX.write(workbook, { type: "base64", bookType: "xlsx" })`. No backend and no
   conversion service are involved.
 - On native, the base64 payload is written to the app cache with
@@ -68,10 +68,13 @@ restore path.
   translated `Sí`/`No` for booleans) and goes through `expo-print` on native
   (then the share sheet) or the browser print window on web. It is a read-only
   rendering and is **never** an import source.
-- **Version caveat:** `xlsx@0.18.5` is the last build published on the npm
-  registry, and the published security fixes live only in the CDN builds. The
-  export only serializes the owner's own data, so the risk is low; TICKET-053
-  must evaluate and record a newer build before parsing external workbooks.
+- **Version decision:** the public npm registry stops at `xlsx@0.18.5`; the
+  maintained fixes live in the SheetJS CDN builds. TICKET-053 evaluated the CDN
+  release and pinned **`0.20.3`** from
+  `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`, so the exporter and the
+  external-workbook reader share the patched build. The reader extracts cell
+  values only and never evaluates formulas or macros. Re-evaluate the build when
+  SheetJS publishes a newer release or returns to the npm registry.
 - Empty exports are refused: when the three data sheets would all be empty the
   service returns the `NO_DATA` code and the UI shows a translated message
   instead of writing an empty file. An invalid range and a missing wallet have
@@ -208,6 +211,33 @@ the same name with a `.pdf` extension.
 - **Caveat:** two genuinely identical rows (same date, type, amount, currency,
   wallet, category and concept) collapse into one. This is documented rather than
   solved, because the external file carries no identifier.
+
+## Import balance policy
+
+- **New wallets derive their opening balance** as
+  `Carteras.currentBalance − net` when the sheet carries a balance, so the final
+  balance reproduces the file instead of trusting a stored number.
+- **Otherwise only outgoing transfers force an opening.** A chronological outgoing
+  transfer cannot overdraw its wallet, so the minimum opening that lets every
+  transfer pass is used. Expenses alone may drive a wallet negative: they never
+  invent an opening balance.
+- **A negative derived opening falls back to the transfer minimum** and raises a
+  balance warning that explains the difference.
+- **Reused wallets keep their stored balance.** The import warns with the stored
+  balance plus the imported net; it never rewrites the existing value.
+- **Mixed currencies are blocked, not converted.** A movement whose currency does
+  not match its wallet, or a transfer whose two sides disagree, is `blocked` in the
+  preflight and skipped. The internal snapshot is held to the same strict rule.
+- **Soft-deleted rows with the same `Id` are restored.** A movement or transfer
+  exported before a logical delete still exists with `deletedAt`; the import
+  restores that document (`deletedAt: null`, `revision + 1`, `createdAt` kept) and
+  reapplies its wallet effect instead of failing the revision rules.
+- **Import writes online through the existing Firestore repositories**, even with
+  offline-first enabled. The outbox validates each movement against local wallet and
+  category rows and a bulk file creates both in the same run, so queueing it would
+  half-apply the file; the next sync pull fills the cache.
+
+Implementation detail: `session-notes/2026-12-03-data-import-implementation.md`.
 
 ## Internal backup snapshot (TICKET-054, restore-only)
 

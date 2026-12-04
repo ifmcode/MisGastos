@@ -28,6 +28,11 @@ export interface CreateTransferDto {
   notes?: string;
   /** Client-generated id so an offline create can be referenced before sync. */
   id?: string;
+  /**
+   * Import-only: when the provided id belongs to a soft-deleted document, the
+   * operation restores it instead of failing the Firestore revision rules.
+   */
+  restoreDeleted?: boolean;
 }
 
 export type UpdateTransferDto = CreateTransferDto;

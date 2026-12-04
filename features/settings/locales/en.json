@@ -16,6 +16,11 @@
     "description": "Download an XLSX workbook or a PDF with your wallets and movements.",
     "hint": "Opens the screen to choose a wallet and dates and build the file."
   },
+  "importData": {
+    "label": "Import data",
+    "description": "Restore wallets and movements from an XLSX file.",
+    "hint": "Opens the screen to choose a file, review the summary and confirm the import."
+  },
   "dangerZone": {
     "title": "Danger zone",
     "delete": "Delete account",

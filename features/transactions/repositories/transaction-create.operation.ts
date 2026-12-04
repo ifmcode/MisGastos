@@ -45,6 +45,8 @@ export async function createTransactionOperation(
   let replayed = false;
   let replayedTransaction: Transaction | null = null;
   let replayedWallets: Wallet[] = [];
+  let restoredCreatedAt: string | null = null;
+  let restoredRevision = INITIAL_REVISION;
 
   await runTransaction(db, async (firestoreTransaction) => {
     if (mutation) {
@@ -59,6 +61,22 @@ export async function createTransactionOperation(
         replayedTransaction = replay.transaction;
         replayedWallets = replay.wallets;
         return;
+      }
+    }
+
+    let restoreData: Record<string, unknown> | null = null;
+
+    if (dto.restoreDeleted && providedId) {
+      const existing = await firestoreTransaction.get(transactionRef);
+
+      if (existing.exists()) {
+        const data = existing.data() as Record<string, unknown>;
+
+        if (data.ownerId !== ownerId || typeof data.deletedAt !== "string") {
+          throw new TransactionOperationError("TRANSACTION_INVALID");
+        }
+
+        restoreData = data;
       }
     }
 
@@ -81,10 +99,22 @@ export async function createTransactionOperation(
         getSignedTransactionAmount({ type: dto.type, amount: dto.amount }),
     );
 
-    firestoreTransaction.set(
-      transactionRef,
-      toTransactionData(ownerId, dto, now, INITIAL_REVISION),
-    );
+    if (restoreData) {
+      restoredRevision = nextRevision(restoreData);
+      restoredCreatedAt =
+        typeof restoreData.createdAt === "string" ? restoreData.createdAt : now;
+      firestoreTransaction.update(transactionRef, {
+        ...toTransactionData(ownerId, dto, now, restoredRevision),
+        createdAt: restoredCreatedAt,
+        deletedAt: null,
+      });
+    } else {
+      firestoreTransaction.set(
+        transactionRef,
+        toTransactionData(ownerId, dto, now, INITIAL_REVISION),
+      );
+    }
+
     firestoreTransaction.update(walletRef, {
       balance: nextBalance,
       updatedAt: now,
@@ -97,7 +127,7 @@ export async function createTransactionOperation(
         context: mutation,
         entityType: "transaction",
         entityId: transactionRef.id,
-        revisionAfter: INITIAL_REVISION,
+        revisionAfter: restoredRevision,
         now,
       });
     }
@@ -114,14 +144,18 @@ export async function createTransactionOperation(
   const updatedWallet = await getMappedWallet(walletRef, ownerId);
   const wallets: Wallet[] = updatedWallet ? [updatedWallet] : [];
 
+  const created = buildTransaction(
+    transactionRef.id,
+    ownerId,
+    dto,
+    now,
+    restoredRevision,
+  );
+
   return {
-    transaction: buildTransaction(
-      transactionRef.id,
-      ownerId,
-      dto,
-      now,
-      INITIAL_REVISION,
-    ),
+    transaction: restoredCreatedAt
+      ? { ...created, createdAt: restoredCreatedAt, updatedAt: now }
+      : created,
     wallets,
   };
 }

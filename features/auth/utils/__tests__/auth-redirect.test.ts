@@ -14,6 +14,7 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect({ user: null, segment: "profile" })).toBe("/login");
     expect(getAuthRedirect({ user: null, segment: "social" })).toBe("/login");
     expect(getAuthRedirect({ user: null, segment: "export" })).toBe("/login");
+    expect(getAuthRedirect({ user: null, segment: "import" })).toBe("/login");
     expect(getAuthRedirect({ user: null, segment: "verify-email" })).toBe(
       "/login",
     );
@@ -41,6 +42,9 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect({ user, segment: "export" })).toBe(
       "/verify-email",
     );
+    expect(getAuthRedirect({ user, segment: "import" })).toBe(
+      "/verify-email",
+    );
     expect(getAuthRedirect({ user, segment: "login" })).toBe("/verify-email");
     expect(getAuthRedirect({ user, segment: "verify-email" })).toBeNull();
   });
@@ -54,6 +58,7 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect({ user, segment: "profile" })).toBeNull();
     expect(getAuthRedirect({ user, segment: "social" })).toBeNull();
     expect(getAuthRedirect({ user, segment: "export" })).toBeNull();
+    expect(getAuthRedirect({ user, segment: "import" })).toBeNull();
     expect(getAuthRedirect({ user, segment: "login" })).toBe("/(tabs)");
     expect(getAuthRedirect({ user, segment: "verify-email" })).toBe("/(tabs)");
   });

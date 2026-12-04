@@ -13,6 +13,7 @@ import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { settingsStyles as styles } from "../styles/settings.styles";
 import { SettingsDangerZone } from "./settings-danger-zone";
 import { SettingsExportLink } from "./settings-export-link";
+import { SettingsImportLink } from "./settings-import-link";
 import { SettingsLanguageSelector } from "./settings-language-selector";
 import { SettingsLegalLinks } from "./settings-legal-links";
 import { SettingsLogoutSection } from "./settings-logout-section";
@@ -70,6 +71,7 @@ export function SettingsScreen() {
           <SettingsThemeToggle />
           <SettingsLanguageSelector />
           <SettingsExportLink />
+          <SettingsImportLink />
           <SettingsPushNotifications />
           <SettingsSharedExpenseToggle />
           <SyncStatusBlock />

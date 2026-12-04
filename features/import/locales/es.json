@@ -1,0 +1,188 @@
+{
+  "header": {
+    "title": "Importar datos",
+    "description": "Recupera carteras, categorías, movimientos y transferencias desde un archivo XLSX.",
+    "backHint": "Vuelve a la pantalla de configuración."
+  },
+  "source": {
+    "label": "Origen",
+    "misgastos-xlsx": "Exportación de MisGastos",
+    "my-finance": "My Finance",
+    "snapshot": "Copia de seguridad interna"
+  },
+  "idle": {
+    "title": "Elige un archivo XLSX",
+    "description": "Puedes importar la exportación de MisGastos o el periodo exportado por My Finance. Se leen las hojas Gastos, Ingresos y Transferencias.",
+    "noJson": "No se puede importar un archivo JSON desde esta pantalla.",
+    "sourcesTitle": "Archivos compatibles",
+    "sourceMisgastos": "Exportación XLSX de MisGastos",
+    "sourceMyFinance": "Exportación de periodo de My Finance",
+    "pick": "Elegir archivo",
+    "pickHint": "Abre el selector de archivos para elegir un libro XLSX.",
+    "pickAccessibility": "Elegir un archivo XLSX para importar"
+  },
+  "loading": {
+    "reading": "Leyendo el archivo…",
+    "writing": "Importando los datos…"
+  },
+  "summary": {
+    "title": "Resumen del archivo",
+    "fileLabel": "Archivo",
+    "versionLabel": "Versión del formato",
+    "wallets": "Carteras",
+    "categories": "Categorías",
+    "movements": "Movimientos",
+    "transfers": "Transferencias",
+    "reused": "Reutilizados",
+    "skipped": "Omitidos",
+    "settingsMissing": "El archivo no incluye ajustes; tu perfil no cambiará."
+  },
+  "settings": {
+    "title": "Ajustes del archivo",
+    "description": "Estos valores no se aplican solos. Elige si quieres aplicarlos o mantener tu perfil actual.",
+    "profileNote": "Tu perfil nunca se sobrescribe sin tu confirmación.",
+    "preferredCurrency": "Moneda preferida",
+    "language": "Idioma",
+    "theme": "Tema",
+    "includeInTotalDefault": "Incluir nuevas carteras en el total",
+    "emptyValue": "No definido",
+    "apply": "Aplicar ajustes",
+    "skip": "Mantener mi perfil",
+    "groupAccessibility": "Aplicar o ignorar los ajustes del archivo"
+  },
+  "entity": {
+    "walletsTitle": "Carteras nuevas",
+    "walletsDescription": "Revisa el nombre y decide si crear cada cartera.",
+    "categoriesTitle": "Categorías nuevas",
+    "categoriesDescription": "Revisa el nombre y decide si crear cada categoría.",
+    "nameLabel": "Nombre",
+    "newNameLabel": "Nuevo nombre",
+    "nameAccessibility": "Nombre para {{name}}",
+    "currency": "Moneda: {{currency}}",
+    "walletType": "Tipo de cartera: {{type}}",
+    "categoryType": "Tipo de categoría: {{type}}"
+  },
+  "status": {
+    "new": "Nueva",
+    "same-name": "Mismo nombre",
+    "same-id": "Mismo identificador",
+    "duplicate": "Duplicada",
+    "blocked": "Bloqueada"
+  },
+  "resolution": {
+    "create": "Crear",
+    "reuse": "Reutilizar",
+    "rename": "Renombrar",
+    "skip": "Omitir",
+    "groupAccessibility": "Decisión para {{name}}"
+  },
+  "conflicts": {
+    "walletsTitle": "Conflictos de carteras",
+    "walletsDescription": "Ya existe una cartera con el mismo nombre o identificador. Elige reutilizarla, renombrarla u omitirla.",
+    "categoriesTitle": "Conflictos de categorías",
+    "categoriesDescription": "Ya existe una categoría con el mismo nombre o identificador. Elige reutilizarla, renombrarla u omitirla.",
+    "existing": "Ya existe: {{name}}"
+  },
+  "recordConflicts": {
+    "title": "Conflictos de movimientos",
+    "description": "Estos movimientos o transferencias usan un identificador que ya existe o una divisa incompatible. Elige reutilizar, renombrar u omitir cada uno.",
+    "movement": "Movimiento",
+    "transfer": "Transferencia",
+    "decision": "{{kind}}: {{label}}",
+    "blocked": "La divisa del registro no coincide con la de su cartera: se omitirá para no convertir importes.",
+    "groupAccessibility": "Decisión para {{label}}"
+  },
+  "warnings": {
+    "title": "Avisos",
+    "description": "Son avisos, no errores: puedes continuar con la importación.",
+    "INCOMING_TRANSFER_AMOUNT_MISMATCH": "Una transferencia tiene un importe entrante distinto al saliente (fila {{row}}, valor {{value}}).",
+    "WALLET_CURRENCY_CONFLICT": "Conflicto de moneda en una cartera: {{value}}."
+  },
+  "balances": {
+    "title": "Saldos recalculados",
+    "description": "El saldo del archivo es informativo. La importación usa los movimientos y transferencias.",
+    "row": "{{wallet}}: esperado {{expected}}, recalculado {{recomputed}}",
+    "reusedRow": "{{wallet}} ya existe: el archivo indica {{expected}} y quedará en {{recomputed}} al sumar los movimientos importados."
+  },
+  "types": {
+    "wallet": {
+      "cash": "Efectivo",
+      "bank": "Banco",
+      "other": "Otra"
+    },
+    "category": {
+      "expense": "Gasto",
+      "income": "Ingreso"
+    }
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "themes": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "values": {
+    "yes": "Sí",
+    "no": "No"
+  },
+  "actions": {
+    "import": "Importar",
+    "importHint": "Escribe los datos revisados en tu cuenta.",
+    "importing": "Importando…",
+    "cancel": "Cancelar",
+    "cancelHint": "Descarta esta importación sin escribir nada.",
+    "retry": "Reintentar",
+    "retryHint": "Vuelve a intentar la operación.",
+    "reset": "Importar otro archivo",
+    "resetHint": "Vuelve al selector para importar un archivo distinto."
+  },
+  "result": {
+    "successTitle": "Importación completada",
+    "partialTitle": "Importación completada con avisos",
+    "successMessage": "Se han importado los datos del archivo.",
+    "partialMessage": "Algunos datos no se pudieron escribir. Los datos escritos se mantienen.",
+    "writtenTitle": "Importados",
+    "failedTitle": "No importados",
+    "wallets": "Carteras",
+    "categories": "Categorías",
+    "movements": "Movimientos",
+    "transfers": "Transferencias",
+    "settingsApplied": "Ajustes aplicados",
+    "settingsSkipped": "Ajustes no aplicados",
+    "settingsInformational": "El archivo solo aporta valores informativos; tu perfil no cambia.",
+    "errorsCount": "Errores: {{count}}"
+  },
+  "retryAccessibility": "Reintentar la importación",
+  "errors": {
+    "MISSING_SHEET": "Falta una hoja obligatoria: Gastos, Ingresos o Transferencias.",
+    "INVALID_SHEET_ORDER": "Las hojas obligatorias no están en el orden esperado.",
+    "INVALID_TITLE": "La fila del título del periodo no tiene el formato esperado.",
+    "INVALID_HEADER": "Las cabeceras del archivo no coinciden con el formato contratado.",
+    "INVALID_ROW": "Una fila del archivo tiene datos incompletos o no válidos.",
+    "INVALID_MONEY": "Un importe del archivo no es válido.",
+    "INVALID_DATE": "Una fecha del archivo no es válida.",
+    "INVALID_CURRENCY": "Una divisa del archivo no es válida.",
+    "INVALID_FORMAT_VERSION": "La versión del formato del archivo no es válida.",
+    "INVALID_SETTINGS": "Los ajustes del archivo contienen un valor no válido.",
+    "UNSUPPORTED_VERSION": "El archivo usa una versión más nueva de la que puede leer esta app.",
+    "DUPLICATE_ID": "El archivo repite un identificador que debe ser único.",
+    "WALLET_CURRENCY_CONFLICT": "Una cartera del archivo mezcla monedas distintas.",
+    "CURRENCY_MISMATCH": "Un movimiento o una transferencia mezcla monedas distintas.",
+    "CATEGORY_TYPE_MISMATCH": "Una categoría del archivo no coincide con el tipo esperado.",
+    "AMBIGUOUS_WALLET": "El archivo referencia una cartera que no se puede resolver.",
+    "AMBIGUOUS_CATEGORY": "El archivo referencia una categoría que no se puede resolver.",
+    "MISSING_WALLET": "El archivo referencia una cartera que no existe.",
+    "MISSING_CATEGORY": "El archivo referencia una categoría que no existe.",
+    "INVALID_SNAPSHOT": "La copia de seguridad interna no es válida.",
+    "EMPTY_WORKBOOK": "El archivo no contiene movimientos ni transferencias.",
+    "FILE_UNREADABLE": "No se pudo leer el archivo.",
+    "OWNER_REQUIRED": "No hay una sesión iniciada para importar los datos.",
+    "PICK_FAILED": "No se pudo abrir el selector de archivos.",
+    "READ_FAILED": "No se pudo leer el archivo elegido.",
+    "WRITE_FAILED": "No se pudieron escribir los datos. Inténtalo de nuevo.",
+    "GENERIC": "Algo salió mal durante la importación. Inténtalo de nuevo."
+  }
+}

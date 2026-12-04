@@ -11,6 +11,7 @@ const PRIVATE_SEGMENTS = new Set([
   "sync",
   "account-deletion",
   "export",
+  "import",
 ]);
 const VERIFY_SEGMENT = "verify-email";
 /**

@@ -1,0 +1,188 @@
+{
+  "header": {
+    "title": "Import data",
+    "description": "Restore wallets, categories, movements and transfers from an XLSX workbook.",
+    "backHint": "Goes back to the settings screen."
+  },
+  "source": {
+    "label": "Source",
+    "misgastos-xlsx": "MisGastos export",
+    "my-finance": "My Finance",
+    "snapshot": "Internal backup"
+  },
+  "idle": {
+    "title": "Choose an XLSX file",
+    "description": "You can import the MisGastos export or a period export from My Finance. The Gastos, Ingresos and Transferencias sheets are read.",
+    "noJson": "A JSON file cannot be imported from this screen.",
+    "sourcesTitle": "Compatible files",
+    "sourceMisgastos": "MisGastos XLSX export",
+    "sourceMyFinance": "My Finance period export",
+    "pick": "Choose file",
+    "pickHint": "Opens the file picker to choose an XLSX workbook.",
+    "pickAccessibility": "Choose an XLSX file to import"
+  },
+  "loading": {
+    "reading": "Reading the file…",
+    "writing": "Importing the data…"
+  },
+  "summary": {
+    "title": "File summary",
+    "fileLabel": "File",
+    "versionLabel": "Format version",
+    "wallets": "Wallets",
+    "categories": "Categories",
+    "movements": "Movements",
+    "transfers": "Transfers",
+    "reused": "Reused",
+    "skipped": "Skipped",
+    "settingsMissing": "The file has no settings; your profile will not change."
+  },
+  "settings": {
+    "title": "File settings",
+    "description": "These values are not applied on their own. Choose whether to apply them or keep your current profile.",
+    "profileNote": "Your profile is never overwritten without your confirmation.",
+    "preferredCurrency": "Preferred currency",
+    "language": "Language",
+    "theme": "Theme",
+    "includeInTotalDefault": "Include new wallets in the total",
+    "emptyValue": "Not set",
+    "apply": "Apply settings",
+    "skip": "Keep my profile",
+    "groupAccessibility": "Apply or ignore the file settings"
+  },
+  "entity": {
+    "walletsTitle": "New wallets",
+    "walletsDescription": "Review the name and decide whether to create each wallet.",
+    "categoriesTitle": "New categories",
+    "categoriesDescription": "Review the name and decide whether to create each category.",
+    "nameLabel": "Name",
+    "newNameLabel": "New name",
+    "nameAccessibility": "Name for {{name}}",
+    "currency": "Currency: {{currency}}",
+    "walletType": "Wallet type: {{type}}",
+    "categoryType": "Category type: {{type}}"
+  },
+  "status": {
+    "new": "New",
+    "same-name": "Same name",
+    "same-id": "Same identifier",
+    "duplicate": "Duplicate",
+    "blocked": "Blocked"
+  },
+  "resolution": {
+    "create": "Create",
+    "reuse": "Reuse",
+    "rename": "Rename",
+    "skip": "Skip",
+    "groupAccessibility": "Decision for {{name}}"
+  },
+  "conflicts": {
+    "walletsTitle": "Wallet conflicts",
+    "walletsDescription": "A wallet with the same name or identifier already exists. Choose to reuse it, rename it or skip it.",
+    "categoriesTitle": "Category conflicts",
+    "categoriesDescription": "A category with the same name or identifier already exists. Choose to reuse it, rename it or skip it.",
+    "existing": "Already exists: {{name}}"
+  },
+  "recordConflicts": {
+    "title": "Movement conflicts",
+    "description": "These movements or transfers use an identifier that already exists or an incompatible currency. Choose to reuse, rename or skip each one.",
+    "movement": "Movement",
+    "transfer": "Transfer",
+    "decision": "{{kind}}: {{label}}",
+    "blocked": "The record currency does not match its wallet, so it will be skipped instead of converted.",
+    "groupAccessibility": "Decision for {{label}}"
+  },
+  "warnings": {
+    "title": "Warnings",
+    "description": "These are warnings, not errors: you can continue with the import.",
+    "INCOMING_TRANSFER_AMOUNT_MISMATCH": "A transfer has an incoming amount that differs from the outgoing one (row {{row}}, value {{value}}).",
+    "WALLET_CURRENCY_CONFLICT": "Currency conflict in a wallet: {{value}}."
+  },
+  "balances": {
+    "title": "Recomputed balances",
+    "description": "The file balance is informational. The import uses the movements and transfers.",
+    "row": "{{wallet}}: expected {{expected}}, recomputed {{recomputed}}",
+    "reusedRow": "{{wallet}} already exists: the file says {{expected}} and it will become {{recomputed}} after adding the imported movements."
+  },
+  "types": {
+    "wallet": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "other": "Other"
+    },
+    "category": {
+      "expense": "Expense",
+      "income": "Income"
+    }
+  },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
+  "themes": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "values": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "actions": {
+    "import": "Import",
+    "importHint": "Writes the reviewed data into your account.",
+    "importing": "Importing…",
+    "cancel": "Cancel",
+    "cancelHint": "Discards this import without writing anything.",
+    "retry": "Retry",
+    "retryHint": "Tries the operation again.",
+    "reset": "Import another file",
+    "resetHint": "Goes back to the picker to import a different file."
+  },
+  "result": {
+    "successTitle": "Import completed",
+    "partialTitle": "Import completed with warnings",
+    "successMessage": "The file data has been imported.",
+    "partialMessage": "Some data could not be written. The written data is kept.",
+    "writtenTitle": "Imported",
+    "failedTitle": "Not imported",
+    "wallets": "Wallets",
+    "categories": "Categories",
+    "movements": "Movements",
+    "transfers": "Transfers",
+    "settingsApplied": "Settings applied",
+    "settingsSkipped": "Settings not applied",
+    "settingsInformational": "The file only carries informational values; your profile does not change.",
+    "errorsCount": "Errors: {{count}}"
+  },
+  "retryAccessibility": "Retry the import",
+  "errors": {
+    "MISSING_SHEET": "A mandatory sheet is missing: Gastos, Ingresos or Transferencias.",
+    "INVALID_SHEET_ORDER": "The mandatory sheets are not in the expected order.",
+    "INVALID_TITLE": "The period title row does not have the expected shape.",
+    "INVALID_HEADER": "The file headers do not match the contracted layout.",
+    "INVALID_ROW": "A file row has incomplete or invalid data.",
+    "INVALID_MONEY": "An amount in the file is not valid.",
+    "INVALID_DATE": "A date in the file is not valid.",
+    "INVALID_CURRENCY": "A currency in the file is not valid.",
+    "INVALID_FORMAT_VERSION": "The file format version is not valid.",
+    "INVALID_SETTINGS": "The file settings contain an invalid value.",
+    "UNSUPPORTED_VERSION": "The file uses a newer version than this app can read.",
+    "DUPLICATE_ID": "The file repeats an identifier that must be unique.",
+    "WALLET_CURRENCY_CONFLICT": "A wallet in the file mixes different currencies.",
+    "CURRENCY_MISMATCH": "A movement or transfer mixes different currencies.",
+    "CATEGORY_TYPE_MISMATCH": "A category in the file does not match the expected type.",
+    "AMBIGUOUS_WALLET": "The file references a wallet that cannot be resolved.",
+    "AMBIGUOUS_CATEGORY": "The file references a category that cannot be resolved.",
+    "MISSING_WALLET": "The file references a wallet that does not exist.",
+    "MISSING_CATEGORY": "The file references a category that does not exist.",
+    "INVALID_SNAPSHOT": "The internal backup is not valid.",
+    "EMPTY_WORKBOOK": "The file has no movements or transfers.",
+    "FILE_UNREADABLE": "The file could not be read.",
+    "OWNER_REQUIRED": "There is no signed-in session to import the data.",
+    "PICK_FAILED": "The file picker could not be opened.",
+    "READ_FAILED": "The chosen file could not be read.",
+    "WRITE_FAILED": "The data could not be written. Try again.",
+    "GENERIC": "Something went wrong during the import. Try again."
+  }
+}

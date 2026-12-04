@@ -7,11 +7,14 @@ import {
   mockDoc,
   mockRunTransaction,
   mockWalletSnapshots,
+  walletDocument,
   setupTransferRepositoryMocks,
+  snapshot,
   toWalletRef,
   transactionGet,
   transactionSet,
   transactionUpdate,
+  transferDocument,
   transferRef,
   validDto,
 } from "./transfer-repository.test-helpers";
@@ -120,6 +123,56 @@ describe("FirebaseTransferRepository.createTransfer", () => {
       expect.objectContaining({ revision: 6 }),
     );
     expect(result.transfer.revision).toBe(0);
+  });
+
+  it("restores a soft-deleted transfer with the provided import id", async () => {
+    transactionGet
+      .mockResolvedValueOnce(
+        snapshot(
+          "transfer-1",
+          transferDocument({
+            deletedAt: "2026-10-30T10:00:00.000Z",
+            revision: 2,
+          }),
+        ),
+      )
+      .mockResolvedValueOnce(snapshot("wallet-1", walletDocument()))
+      .mockResolvedValueOnce(snapshot("wallet-2", walletDocument()));
+
+    const result = await new FirebaseTransferRepository().createTransfer(
+      "user-1",
+      { ...validDto, id: "transfer-1", restoreDeleted: true },
+    );
+
+    expect(transactionSet).not.toHaveBeenCalled();
+    expect(transactionUpdate).toHaveBeenCalledWith(
+      transferRef,
+      expect.objectContaining({
+        revision: 3,
+        deletedAt: null,
+        createdAt: "2026-10-29T10:00:00.000Z",
+      }),
+    );
+    expect(result.transfer).toMatchObject({
+      id: "transfer-1",
+      revision: 3,
+      createdAt: "2026-10-29T10:00:00.000Z",
+    });
+  });
+
+  it("rejects restoring an active transfer id", async () => {
+    transactionGet.mockResolvedValueOnce(
+      snapshot("transfer-1", transferDocument({ revision: 2 })),
+    );
+
+    await expect(
+      new FirebaseTransferRepository().createTransfer("user-1", {
+        ...validDto,
+        id: "transfer-1",
+        restoreDeleted: true,
+      }),
+    ).rejects.toMatchObject({ code: "TRANSFER_INVALID" });
+    expect(transactionUpdate).not.toHaveBeenCalled();
   });
 
   it("writes the transfer under the provided client id", async () => {

@@ -2,7 +2,7 @@ import { collection, doc, runTransaction } from "firebase/firestore";
 
 import { db } from "@/lib/firebase";
 import { readClientDocumentId } from "@/shared/utils/client-id";
-import { INITIAL_REVISION } from "@/shared/utils/revision";
+import { INITIAL_REVISION, nextRevision } from "@/shared/utils/revision";
 import {
   writeAppliedMutation,
   type SyncMutationContext,
@@ -36,6 +36,8 @@ export async function createTransferOperation(
   let replayedTransfer: Transfer | null = null;
   let replayedWallets: Wallet[] = [];
   let updatedWallets: Wallet[] = [];
+  let restoredCreatedAt: string | null = null;
+  let restoredRevision = INITIAL_REVISION;
 
   await runTransaction(db, async (firestoreTransaction) => {
     if (mutation) {
@@ -53,6 +55,22 @@ export async function createTransferOperation(
       }
     }
 
+    let restoreData: Record<string, unknown> | null = null;
+
+    if (dto.restoreDeleted && providedId) {
+      const existing = await firestoreTransaction.get(transferRef);
+
+      if (existing.exists()) {
+        const data = existing.data() as Record<string, unknown>;
+
+        if (data.ownerId !== ownerId || typeof data.deletedAt !== "string") {
+          throw new TransferOperationError("TRANSFER_INVALID");
+        }
+
+        restoreData = data;
+      }
+    }
+
     updatedWallets = await applyTransferCreation({
       firestoreTransaction,
       ownerId,
@@ -60,7 +78,19 @@ export async function createTransferOperation(
       now,
     });
 
-    firestoreTransaction.set(transferRef, toTransferData(ownerId, dto, now));
+    if (restoreData) {
+      restoredRevision = nextRevision(restoreData);
+      restoredCreatedAt =
+        typeof restoreData.createdAt === "string" ? restoreData.createdAt : now;
+      firestoreTransaction.update(transferRef, {
+        ...toTransferData(ownerId, dto, now),
+        revision: restoredRevision,
+        createdAt: restoredCreatedAt,
+        deletedAt: null,
+      });
+    } else {
+      firestoreTransaction.set(transferRef, toTransferData(ownerId, dto, now));
+    }
 
     if (mutation) {
       writeAppliedMutation(firestoreTransaction, {
@@ -68,7 +98,7 @@ export async function createTransferOperation(
         context: mutation,
         entityType: "transfer",
         entityId: transferRef.id,
-        revisionAfter: INITIAL_REVISION,
+        revisionAfter: restoredRevision,
         now,
       });
     }
@@ -82,15 +112,19 @@ export async function createTransferOperation(
     return { transfer: replayedTransfer, wallets: replayedWallets };
   }
 
+  const created = buildTransfer(
+    transferRef.id,
+    ownerId,
+    dto,
+    now,
+    now,
+    restoredRevision,
+  );
+
   return {
-    transfer: buildTransfer(
-      transferRef.id,
-      ownerId,
-      dto,
-      now,
-      now,
-      INITIAL_REVISION,
-    ),
+    transfer: restoredCreatedAt
+      ? { ...created, createdAt: restoredCreatedAt, updatedAt: now }
+      : created,
     wallets: updatedWallets,
   };
 }

@@ -28,8 +28,9 @@ export function useTransactionsScreen() {
   const [filtersVisible, setFiltersVisible] = useState(false);
   const hasFocusedOnce = useRef(false);
 
-  // Categories and wallets can change in other tabs; refresh them when the tab
-  // is focused again so the form and filters never show stale options.
+  // Movements, categories and wallets can change in other tabs (including the
+  // XLSX import); refresh them when the tab is focused again so the list, the
+  // form and the filters never show stale data.
   useFocusEffect(
     useCallback(() => {
       if (!hasFocusedOnce.current) {
@@ -37,9 +38,14 @@ export function useTransactionsScreen() {
         return;
       }
 
+      void transactionsState.refresh();
       void categoriesState.refresh();
       void refreshWallets();
-    }, [categoriesState.refresh, refreshWallets]),
+    }, [
+      categoriesState.refresh,
+      refreshWallets,
+      transactionsState.refresh,
+    ]),
   );
 
   const walletMap = useMemo(

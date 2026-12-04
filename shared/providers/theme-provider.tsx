@@ -37,11 +37,17 @@ export function AppThemeProvider({ children }: AppThemeProviderProps) {
     };
   }, []);
 
-  const setDarkMode = useCallback((enabled: boolean) => {
-    const next: ThemePreference = enabled ? "dark" : "light";
+  const setThemePreference = useCallback((next: ThemePreference) => {
     setPreference(next);
     void saveThemePreference(next).catch(() => undefined);
   }, []);
+
+  const setDarkMode = useCallback(
+    (enabled: boolean) => {
+      setThemePreference(enabled ? "dark" : "light");
+    },
+    [setThemePreference],
+  );
 
   const colorScheme = resolveColorScheme(systemScheme, preference);
 
@@ -52,8 +58,9 @@ export function AppThemeProvider({ children }: AppThemeProviderProps) {
       isDark: colorScheme === "dark",
       ready,
       setDarkMode,
+      setThemePreference,
     }),
-    [preference, colorScheme, ready, setDarkMode],
+    [preference, colorScheme, ready, setDarkMode, setThemePreference],
   );
 
   return (

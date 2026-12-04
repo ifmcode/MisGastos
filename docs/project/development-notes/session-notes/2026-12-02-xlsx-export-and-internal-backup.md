@@ -143,13 +143,15 @@ real files showed that this is the wrong split.
 - Which XLSX library is used for reading and writing (and whether it works on
   native without a Node polyfill)? **Resolved on 02/12/2026 for writing:** SheetJS
   `xlsx` 0.18.5 with the base64 writer; it bundles on web and Android without
-  Node polyfills. TICKET-053 must still evaluate a newer CDN build before parsing
-  external workbooks. See `data-formats.md`.
+  Node polyfills. **Resolved on 03/12/2026 for reading:** TICKET-053 evaluated the
+  CDN release and adopted `xlsx@0.20.3` from
+  `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`; the reader extracts cell
+  values only and the web and Android bundles were rebuilt. See `data-formats.md`.
 
 ## Related
 
 - `docs/project/tickets/[DONE] TICKET-013-FUTURE-DATA-EXPORT.md`
-- `docs/project/tickets/TICKET-053-FUTURE-DATA-IMPORT.md`
+- `docs/project/tickets/[DONE] TICKET-053-FUTURE-DATA-IMPORT.md`
 - `docs/project/tickets/TICKET-054-FUTURE-GOOGLE-DRIVE-BACKUP.md`
 - `docs/project/development-notes/data-formats.md`
 - `docs/project/development-notes/session-notes/2026-11-17-account-portability-and-notifications.md`

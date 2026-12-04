@@ -304,3 +304,41 @@ large-history evidence comes from Android and the PDF pipeline is shared across
 platforms. TICKET-013 closed on 03/12/2026.
 
 Reference: `docs/project/development-notes/session-notes/2026-12-02-data-export-implementation.md`.
+
+## 16. Data import (TICKET-053)
+
+Run from **Ajustes → Importar datos** on a physical iOS and Android device, and on
+web (Chrome and Safari). The workbook contract is in
+`docs/project/development-notes/data-formats.md`. This checklist has **not** been
+run yet.
+
+1. **App export round-trip**: export a full account from TICKET-013, delete or
+   change some records, import the workbook and confirm wallets, categories,
+   movements, transfers and the applied settings, with totals matching the file.
+2. **My Finance file**: import the owner's period export (Excel serial dates,
+   `"<wallet> | <group>"` account values, no `Carteras`/`Categorías`/`Ajustes`) and
+   confirm the wallets, categories, movements, transfers and totals; the wallets get
+   the movement currency, the `other` type and no setting changes.
+3. **Rejections**: remove a mandatory sheet, mutate a row-2 header, corrupt a money
+   value and bump `formatVersion`; each case shows a translated error and **nothing
+   is written**.
+4. **Missing references**: import a movement that points at an unknown wallet and
+   category, rename them in the preflight and confirm the records land on the new
+   names; repeat skipping them and confirm they are removed from the counts.
+5. **Collisions**: with an existing wallet/category name and an existing `Id`,
+   resolve as `reuse`, `rename` and `skip` in separate runs and confirm no data loss.
+6. **Idempotency**: import the same workbook twice and confirm the record count does
+   not change; repeat without `Id` and confirm the fingerprint match and the
+   documented duplicate caveat.
+7. **Exclusions**: with shared expenses, settlements, groups and friends present,
+   confirm none of that data appears after the import.
+8. **Partial failure**: force a write failure mid-import and confirm the result card
+   reports the affected counts and the already-written records stay consistent.
+9. **Snapshot restore**: restore a TICKET-054 internal snapshot through the same
+   pipeline; the version check, preflight, confirmation and writes behave as in the
+   XLSX path, and no JSON import is offered anywhere in the UI.
+10. **UI and accessibility**: `es` and `en`, light and dark, screen reader over the
+    preflight, editable names, conflicts, warnings and result; the native picker and
+    the web file input both open and the cancelled picker leaves no state behind.
+
+Reference: `docs/project/development-notes/session-notes/2026-12-03-data-import-implementation.md`.

@@ -14,6 +14,8 @@ import groupExpensesEn from "@/features/group-expenses/locales/en.json";
 import groupExpensesEs from "@/features/group-expenses/locales/es.json";
 import groupsEn from "@/features/groups/locales/en.json";
 import groupsEs from "@/features/groups/locales/es.json";
+import importEn from "@/features/import/locales/en.json";
+import importEs from "@/features/import/locales/es.json";
 import legalEn from "@/features/legal/locales/en.json";
 import legalEs from "@/features/legal/locales/es.json";
 import notificationsEn from "@/features/notifications/locales/en.json";
@@ -56,6 +58,7 @@ export const NAMESPACES = [
   "groups",
   "dashboard",
   "export",
+  "import",
   "settings",
   "profile",
   "settlements",
@@ -85,6 +88,7 @@ export const resources = {
     groups: groupsEs,
     dashboard: dashboardEs,
     export: exportEs,
+    import: importEs,
     settings: settingsEs,
     profile: profileEs,
     settlements: settlementsEs,
@@ -109,6 +113,7 @@ export const resources = {
     groups: groupsEn,
     dashboard: dashboardEn,
     export: exportEn,
+    import: importEn,
     settings: settingsEn,
     profile: profileEn,
     settlements: settlementsEn,

@@ -7,6 +7,7 @@ import {
   setupTransactionRepositoryMocks,
   snapshot,
   transactionGet,
+  transactionDocument,
   transactionRef,
   transactionSet,
   transactionUpdate,
@@ -138,6 +139,57 @@ describe("createTransactionOperation", () => {
       expect.objectContaining({ revision: 7 }),
     );
     expect(result.transaction.revision).toBe(0);
+  });
+
+  it("restores a soft-deleted movement with the provided import id", async () => {
+    transactionGet
+      .mockResolvedValueOnce(
+        snapshot(
+          "transaction-1",
+          transactionDocument({
+            deletedAt: "2026-11-13T10:00:00.000Z",
+            revision: 3,
+          }),
+        ),
+      )
+      .mockResolvedValueOnce(snapshot("wallet-1", walletDocument({ balance: 100 })));
+    mockCreatedWallet();
+
+    const result = await createTransactionOperation("user-1", {
+      ...validDto,
+      id: "transaction-1",
+      restoreDeleted: true,
+    });
+
+    expect(transactionSet).not.toHaveBeenCalled();
+    expect(transactionUpdate).toHaveBeenCalledWith(
+      transactionRef,
+      expect.objectContaining({
+        revision: 4,
+        deletedAt: null,
+        createdAt: "2026-11-12T10:00:00.000Z",
+      }),
+    );
+    expect(result.transaction).toMatchObject({
+      id: "transaction-1",
+      revision: 4,
+      createdAt: "2026-11-12T10:00:00.000Z",
+    });
+  });
+
+  it("rejects restoring an active movement id", async () => {
+    transactionGet.mockResolvedValueOnce(
+      snapshot("transaction-1", transactionDocument({ revision: 3 })),
+    );
+
+    await expect(
+      createTransactionOperation("user-1", {
+        ...validDto,
+        id: "transaction-1",
+        restoreDeleted: true,
+      }),
+    ).rejects.toMatchObject({ code: "TRANSACTION_INVALID" });
+    expect(transactionUpdate).not.toHaveBeenCalled();
   });
 
   it("writes the movement under the provided client id", async () => {

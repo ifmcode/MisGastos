@@ -16,6 +16,11 @@
     "description": "Descarga un libro XLSX o un PDF con tus carteras y movimientos.",
     "hint": "Abre la pantalla para elegir cartera y fechas y generar el archivo."
   },
+  "importData": {
+    "label": "Importar datos",
+    "description": "Recupera carteras y movimientos desde un archivo XLSX.",
+    "hint": "Abre la pantalla para elegir un archivo, revisar el resumen y confirmar la importación."
+  },
   "dangerZone": {
     "title": "Zona de riesgo",
     "delete": "Eliminar cuenta",

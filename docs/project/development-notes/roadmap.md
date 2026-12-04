@@ -16,11 +16,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-053 - Account Data Import
-- **Status:** ⏳ Queued
-- **Last completed:** TICKET-013 - Data Export and Migration Contract (03/12/2026)
+- **Current ticket:** TICKET-086 - Login password visibility toggle
+- **Status:** ⏳ Pending
+- **Last completed:** TICKET-053 - Account Data Import (03/12/2026)
 - **Queued:** TICKET-083, TICKET-074, TICKET-040
-- **Next:** TICKET-053
+- **Next:** TICKET-086
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -31,7 +31,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 | **M3 - Social and platform** | Architecture spike, friends, shared expenses, balances, groups and group history | 4-6 | ✅ Done |
 | **M4 - Offline and V1 closeout** | Offline-first implementation and V1 closeout: pull-to-refresh removal, wallet ordering, push notifications, data migration, legal publication, integral visual redesign and Storybook | 7-8 | 🚧 In progress |
 
-**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-083 (legal publication and Play declarations) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
+**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-086 (login password visibility) → TICKET-083 (legal publication and Play declarations) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
 
 ## Phase Overview
 | Phase | Theme | Status |
@@ -197,7 +197,8 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-052 push notifications for background and closed app (after TICKET-080) ✅ 28/11/2026
 - [x] TICKET-081 legal, privacy and account deletion for the Android V1 release ✅ 02/12/2026
 - [x] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ✅ 03/12/2026
-- [ ] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`)
+- [x] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`) ✅ 03/12/2026
+- [ ] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083)
 - [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations
 - [ ] TICKET-074 integral visual redesign and UX alignment
 - [ ] TICKET-040 Storybook component catalog (V1 ships when this closes)
