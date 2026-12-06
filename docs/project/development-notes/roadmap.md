@@ -17,7 +17,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
 - **Current ticket:** TICKET-086 - Login password visibility toggle
-- **Status:** ⏳ Pending
+- **Status:** 🚧 In progress
 - **Last completed:** TICKET-053 - Account Data Import (03/12/2026)
 - **Queued:** TICKET-083, TICKET-074, TICKET-040
 - **Next:** TICKET-086
