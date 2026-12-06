@@ -41,6 +41,24 @@ export const loginStyles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 16,
   },
+  passwordField: {
+    width: "100%",
+  },
+  passwordInput: {
+    paddingRight: 48,
+  },
+  passwordToggle: {
+    position: "absolute",
+    top: 2,
+    right: 2,
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  passwordTogglePressed: {
+    opacity: 0.6,
+  },
   fieldError: {
     fontSize: 13,
     lineHeight: 18,

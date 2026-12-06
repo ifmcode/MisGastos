@@ -8,6 +8,8 @@
     "emailLabel": "Email address",
     "passwordPlaceholder": "Password",
     "passwordLabel": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "signInEmail": "Sign in with Email",
     "register": "Sign up",
     "google": "Sign in with Google",

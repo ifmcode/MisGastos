@@ -1,5 +1,7 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
 
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 
@@ -30,6 +32,11 @@ export function LoginFields({
 }: LoginFieldsProps) {
   const theme = useFormTheme();
   const { t } = useTranslation(["auth", "validation"]);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+
+  useLayoutEffect(() => {
+    setPasswordVisible(false);
+  }, [isRegister]);
 
   function message(code: LoginValidationCode | undefined): string | undefined {
     return code ? t(`validation:auth.${code}`) : undefined;
@@ -82,22 +89,45 @@ export function LoginFields({
       </View>
 
       <View style={styles.fieldGroup}>
-        <TextInput
-          style={[
-            styles.input,
-            {
-              backgroundColor: theme.surface,
-              borderColor: errors.password ? theme.danger : theme.border,
-              color: theme.text,
-            },
-          ]}
-          placeholder={t("login.passwordPlaceholder")}
-          placeholderTextColor={theme.muted}
-          secureTextEntry
-          accessibilityLabel={t("login.passwordLabel")}
-          value={password}
-          onChangeText={onChangePassword}
-        />
+        <View style={styles.passwordField}>
+          <TextInput
+            style={[
+              styles.input,
+              styles.passwordInput,
+              {
+                backgroundColor: theme.surface,
+                borderColor: errors.password ? theme.danger : theme.border,
+                color: theme.text,
+              },
+            ]}
+            placeholder={t("login.passwordPlaceholder")}
+            placeholderTextColor={theme.muted}
+            secureTextEntry={!passwordVisible}
+            accessibilityLabel={t("login.passwordLabel")}
+            value={password}
+            onChangeText={onChangePassword}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t(
+              passwordVisible ? "login.hidePassword" : "login.showPassword",
+            )}
+            accessibilityState={{ selected: passwordVisible }}
+            hitSlop={8}
+            onPress={() => setPasswordVisible((visible) => !visible)}
+            style={({ pressed }) => [
+              styles.passwordToggle,
+              pressed && styles.passwordTogglePressed,
+            ]}
+          >
+            <Ionicons
+              name={passwordVisible ? "eye-off-outline" : "eye-outline"}
+              size={20}
+              color={passwordVisible ? theme.text : theme.muted}
+              accessible={false}
+            />
+          </Pressable>
+        </View>
         <AuthFeedback message={message(errors.password)} />
       </View>
     </>
