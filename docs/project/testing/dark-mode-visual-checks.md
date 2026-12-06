@@ -101,3 +101,23 @@ text, border and placeholder token:
   in light mode but falls under WCAG AA in dark mode (`#EF5350`). Fixing it needs a
   dedicated badge-text token and is out of TICKET-067 scope, which only converges the
   two badges.
+
+## Login password visibility toggle (06/12/2026)
+
+> Ticket: TICKET-086 - Login password visibility toggle
+
+- The eye control inside the password field takes its colour from the shared form
+  tokens: `theme.muted` while the password is hidden (`eye-outline`) and `theme.text`
+  once it is visible (`eye-off-outline`). No raw hex value is used in the component, so
+  the icon follows the light and dark palettes automatically.
+- The input background, text, placeholder and border are unchanged and keep the
+  values in the tables above (`#FFFFFF` / `#11181C` / `#DCE6E9` in light,
+  `#1C2225` / `#ECEDEE` / `#2B3438` in dark), including the `theme.danger` border of an
+  inline password error.
+- `paddingRight: 48` on the password input keeps long text clear of the icon in both
+  themes, and the pressed state only lowers the opacity of the button.
+- Manual validation confirmed by the owner on 06/12/2026 in light and dark mode with a
+  screen reader (VoiceOver/TalkBack): label, role and state are announced and the icon
+  stays legible against the input surface in both themes. No new screenshots were
+  captured for this check.
+

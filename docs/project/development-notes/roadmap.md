@@ -1,7 +1,7 @@
 # Roadmap - MisGastos
 
 > Development guide: V1 scope, phase order, ticket order and the current ticket.
-> **Last reviewed:** 03/12/2026
+> **Last reviewed:** 06/12/2026
 
 ## Scope of this file
 - This file answers **what to build next and in which order**, plus the rules for doing it.
@@ -16,11 +16,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-086 - Login password visibility toggle
-- **Status:** 🚧 In progress
-- **Last completed:** TICKET-053 - Account Data Import (03/12/2026)
-- **Queued:** TICKET-083, TICKET-074, TICKET-040
-- **Next:** TICKET-086
+- **Current ticket:** TICKET-083 - Legal publication, owner data, counsel review and Play declarations
+- **Status:** ⏳ Pending
+- **Last completed:** TICKET-086 - Login password visibility toggle (06/12/2026)
+- **Queued:** TICKET-074, TICKET-040
+- **Next:** TICKET-083
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -198,7 +198,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-081 legal, privacy and account deletion for the Android V1 release ✅ 02/12/2026
 - [x] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ✅ 03/12/2026
 - [x] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`) ✅ 03/12/2026
-- [ ] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083)
+- [x] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083) ✅ 06/12/2026
 - [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations
 - [ ] TICKET-074 integral visual redesign and UX alignment
 - [ ] TICKET-040 Storybook component catalog (V1 ships when this closes)
