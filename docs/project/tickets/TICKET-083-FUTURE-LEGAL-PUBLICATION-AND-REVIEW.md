@@ -23,6 +23,12 @@ around it.
 
 ### Public pages and hosting
 
+> The HTML, the workflow and the in-app snapshot are pushed. GitHub Pages is not enabled
+> yet: the **Deploy legal pages** run failed at `Configure Pages` because the repository
+> token cannot create the Pages site. The owner must open
+> **Settings → Pages → Source: GitHub Actions** once and re-run the workflow. The
+> publication requirement stays open until the URLs answer 200.
+
 - [ ] Publish `docs/legal/` at stable public URLs suitable for the Play Store listing and
       the future web build (GitHub Pages, Firebase Hosting or an existing site). Static
       hosting is enough; no Blaze plan is required for these pages.
@@ -36,21 +42,21 @@ around it.
 
 ### Owner data and placeholders
 
-- [ ] Replace `[TITULAR PENDIENTE]`, `[NIF/CIF PENDIENTE]`, `[DOMICILIO PENDIENTE]`,
+- [x] Replace `[TITULAR PENDIENTE]`, `[NIF/CIF PENDIENTE]`, `[DOMICILIO PENDIENTE]`,
       `[EMAIL DE CONTACTO PENDIENTE]`, `[JURISDICCIÓN PENDIENTE]` and
       `[FECHA PENDIENTE]` with the real controller data in every HTML page.
-- [ ] Decide whether the controller is an individual or a company and record the final
+- [x] Decide whether the controller is an individual or a company and record the final
       age policy and the free/paid status of the app.
-- [ ] Regenerate the native snapshot with
+- [x] Regenerate the native snapshot with
       `python3 scripts/extract-legal-content.py` and verify the app still renders the
       same texts.
-- [ ] Do not commit invented company, address, NIF, email or jurisdiction data.
+- [x] Do not commit invented company, address, NIF, email or jurisdiction data.
 
 ### Legal review
 
 - [ ] Have qualified legal counsel review the privacy policy, terms of use, legal notice,
       the shared-data retention/anonymization policy and the `targetName` snapshots.
-- [ ] Confirm the binding-language position (Spanish binding, English translation) and
+- [x] Confirm the binding-language position (Spanish binding, English translation) and
       whether the English version ships at launch.
 - [ ] Confirm the international-transfer position, the age policy and the AEPD/authority
       information.
@@ -68,18 +74,43 @@ around it.
 - [ ] Update the ticket, roadmap, README and `project-memory.md` with the published URLs,
       the legal-review outcome and the Play submission state.
 
+## Progress (08/12/2026)
+
+Published content and decisions:
+
+- Controller: **Isaac Fernández**, persona física, NIF 44733503K, Calle Pedro Marichal,
+  7, 35400 Arucas, Las Palmas, España, `ifmcode@gmail.com`, Spanish law and the courts of
+  the controller's domicile.
+- Age policy **14+**; app **free in v1.0** with a clause for future paid features,
+  subscriptions or advertising that updates the texts first.
+- Spanish binding, English published at launch; international transfers documented with
+  Google/Expo terms and SCCs; shared ledger retained with anonymisation; deletion email
+  answers within one month.
+- Draft banners, placeholder spans and internal “counsel must confirm” instructions were
+  removed from the nine HTML pages and the eight JSON snapshots.
+- GitHub Actions workflow `.github/workflows/deploy-legal-pages.yml` publishes only
+  `docs/legal/` under `https://ifmcode.github.io/MisGastos/legal/`.
+- Verification: `npx tsc --noEmit`, `npx expo lint`, `npx jest` (547 suites / 3778
+  tests), `npm run check:copy` (417 TSX), internal-link check and
+  `npx jest features/legal` (7 tests).
+- Session note: `docs/project/development-notes/session-notes/2026-12-08-legal-publication.md`.
+  Counsel dossier: `docs/legal/legal-review-dossier.md`.
+
+Still open: Pages activation, live verification, counsel review, Play Console form and
+URL declarations, TICKET-082 links, and the TICKET-081 rules deployment check.
+
 ## Acceptance Criteria
 
 - [ ] The privacy policy, terms, legal notice and account-deletion page are publicly
       reachable without a session.
-- [ ] No placeholder remains in the published pages or in the in-app legal snapshot.
+- [x] No placeholder remains in the published pages or in the in-app legal snapshot.
 - [ ] Legal counsel has reviewed the texts and the shared-data policy, and the outcome is
       recorded.
 - [ ] The Play Console Data safety form, privacy URL and account-deletion URL match the
       real data map and the published texts.
 - [ ] The web legal links and cookie policy tracked in TICKET-082 point to the published
       pages.
-- [ ] The Android app still renders the same documents natively and the four verification
+- [x] The Android app still renders the same documents natively and the four verification
       commands pass.
 - [ ] The final URLs, owner data and review outcome are recorded in the docs and memory.
 
@@ -88,22 +119,23 @@ around it.
 - The app does not depend on the public host: it renders `features/legal/content/*.json`,
   generated from `docs/legal/` by `scripts/extract-legal-content.py`. This ticket keeps
   both in sync.
-- The texts are a technical draft, not legal advice. Publication before counsel review is
-  a release risk and must be an explicit owner decision.
+- The texts were a technical draft. The owner explicitly decided to publish v1.0 before
+  counsel review; that decision and its risk are recorded in the session note, and the
+  review remains an open acceptance criterion.
 - The account deletion code and its Firestore rules are already delivered in TICKET-081;
   this ticket only covers publication, controller data, legal review and store
   declarations.
-- Static hosting is enough for the legal pages. If Firebase Hosting is used, confirm the
-  hosting `public` directory; do not expose `docs/project/`.
-- The current controller identity is unknown, so the legal pages intentionally contain
-  placeholders and must not be presented as final.
+- Static hosting is enough for the legal pages. GitHub Pages is used through GitHub
+  Actions, which publishes only `docs/legal/`; `docs/project/` is never exposed.
+- The controller identity is now published (Isaac Fernández, persona física) and no
+  placeholder remains in the pages or in the snapshot.
 
 ## Validation Plan
 
 - Open every public URL in a private window, in Spanish and English, and check that the
   language switcher, tables, account-deletion instructions and print layout work.
-- Replace the placeholders in a staging copy, regenerate the snapshot, open `/legal` in
-  the app and confirm the text matches the published page.
+- The pages are published with the real data; open `/legal` in the app and confirm the
+  text matches the published page.
 - Have counsel review the final pages and record the sign-off.
 - Complete the Play Console form in a draft, compare every answer with
   `data-safety.md`, then submit the privacy URL and account-deletion URL.

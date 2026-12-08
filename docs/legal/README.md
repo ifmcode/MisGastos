@@ -9,10 +9,11 @@ Spanish and English, plus the Play **Data safety** mapping.
 > The controller is **Isaac Fernández** (persona física, NIF 44733503K). The owner
 > explicitly decided to publish the v1.0 texts before qualified legal counsel reviews
 > them; that review is still open in **TICKET-083** and its outcome will be recorded in
-> a dated session note. The pages are published at
-> `https://ifmcode.github.io/MisGastos/legal/` from `docs/legal/` with GitHub Actions.
-> The app bundles the same texts as native readers and does **not** depend on this
-> static site being published to show the documents.
+> a dated session note. The pages are committed and served at
+> `https://ifmcode.github.io/MisGastos/legal/` once GitHub Pages is activated with
+> **Settings → Pages → Source: GitHub Actions** (the first workflow run fails until that
+> one-time step is done). The app bundles the same texts as native readers and does
+> **not** depend on this static site being published to show the documents.
 
 ## Contents
 
@@ -182,7 +183,8 @@ with a placeholder host.
 ## Google Play Console steps
 
 These steps are manual and remain the owner's responsibility. The legal pages are
-already published; the Play Console declarations are **not** done yet.
+committed and go live once GitHub Pages is activated; the Play Console declarations are
+**not** done yet.
 
 ### 1. Privacy policy URL
 
