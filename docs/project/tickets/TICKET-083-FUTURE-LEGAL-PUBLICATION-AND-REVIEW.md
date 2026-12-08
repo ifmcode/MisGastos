@@ -97,7 +97,8 @@ Published content and decisions:
   tests), `npm run check:copy` (417 TSX), internal-link check and
   `npx jest features/legal` (7 tests).
 - Session note: `docs/project/development-notes/session-notes/2026-12-08-legal-publication.md`.
-  Counsel dossier: `docs/legal/legal-review-dossier.md`.
+  Counsel dossier: private local copy in `.private/legal/legal-review-dossier.md`,
+  ignored by git and not part of the published site.
 
 Still open: counsel review, Play Console form and URL declarations, TICKET-082 links, and
 the TICKET-081 rules deployment check.

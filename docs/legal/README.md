@@ -25,7 +25,6 @@ Spanish and English, plus the Play **Data safety** mapping.
 | `account-deletion.es.html` / `.en.html` | Public account-deletion page for the Play declaration: app path, settled-balance rule, ownership blocker, reauthentication, online-only, deletion order, shared-data policy and email fallback. |
 | `legal.css` | Self-contained responsive, accessible, print-friendly stylesheet. No external fonts, images, scripts or trackers. |
 | `data-safety.md` | Google Play Data safety answers mapped to the real data model, with the exact deletion and encryption answers. |
-| `legal-review-dossier.md` | Review dossier for qualified legal counsel: scope, decisions taken, data map and the open questions to sign off. |
 | `README.md` | This file: publishing steps, URL patterns, review checklist, Play steps and published controller data. |
 
 The Spanish pages are the binding version. The English pages are translations for the
@@ -244,7 +243,8 @@ Use this list before publishing or submitting to Play.
 - [x] Replaced `[FECHA PENDIENTE]` with 08/12/2026 and keep it updated.
 - [ ] Qualified legal counsel has reviewed the privacy policy, terms, legal notice and
       account-deletion page, including the shared-data retention and the international
-      transfer wording. See `legal-review-dossier.md`.
+      transfer wording. The review dossier is kept as a private local copy, outside the
+      public repository.
 - [x] The owner has confirmed the age policy: **14+**, with authorisation from a legal
       representative for users under 18.
 - [x] The owner has confirmed that v1.0 is free; paid features, subscriptions or

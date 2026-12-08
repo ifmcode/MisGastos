@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "docs/legal/**"
+      - "docs/legal/*.html"
+      - "docs/legal/*.css"
       - ".github/workflows/deploy-legal-pages.yml"
   workflow_dispatch:
 

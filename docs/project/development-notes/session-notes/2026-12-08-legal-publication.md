@@ -52,10 +52,11 @@
 - El titular decidió explícitamente **publicar antes de la revisión** para no bloquear la
   preparación de Play. Es un riesgo asumido y documentado; TICKET-083 **no se cierra**
   hasta que la asesoría firme.
-- Se preparó `docs/legal/legal-review-dossier.md` con el alcance, las decisiones, el mapa
-  de datos y las preguntas abiertas (edad/capacidad, bases jurídicas, transferencias,
-  retención, `targetName`, DPO, información LSSI, jurisdicción, plazo de borrado,
-  monetización futura e inglés).
+- Se preparó un dossier privado (copia local en
+  `.private/legal/legal-review-dossier.md`, ignorada por git y fuera del repositorio
+  público) con el alcance, las decisiones, el mapa de datos y las preguntas abiertas
+  (edad/capacidad, bases jurídicas, transferencias, retención, `targetName`, DPO,
+  información LSSI, jurisdicción, plazo de borrado, monetización futura e inglés).
 - **Resultado de la revisión:** pendiente. No hay cambios de texto derivados de asesoría
   todavía.
 

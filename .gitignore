@@ -56,3 +56,6 @@ coverage/
 # Local reference files (real My Finance exports; never commit personal data)
 docs/project/reference/my-finance/raw/
 *.mmbackup
+
+# Private working documents (legal review dossier, never published)
+.private/
