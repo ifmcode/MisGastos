@@ -23,13 +23,11 @@ around it.
 
 ### Public pages and hosting
 
-> The HTML, the workflow and the in-app snapshot are pushed. GitHub Pages is not enabled
-> yet: the **Deploy legal pages** run failed at `Configure Pages` because the repository
-> token cannot create the Pages site. The owner must open
-> **Settings → Pages → Source: GitHub Actions** once and re-run the workflow. The
-> publication requirement stays open until the URLs answer 200.
+> GitHub Pages is enabled and the **Deploy legal pages** run #2 succeeded (commit
+> `48d23c6`). The ten URLs answer 200 and the site is live at
+> `https://ifmcode.github.io/MisGastos/legal/`.
 
-- [ ] Publish `docs/legal/` at stable public URLs suitable for the Play Store listing and
+- [x] Publish `docs/legal/` at stable public URLs suitable for the Play Store listing and
       the future web build (GitHub Pages, Firebase Hosting or an existing site). Static
       hosting is enough; no Blaze plan is required for these pages.
 - [ ] Confirm the final base URL and update `docs/legal/README.md`,
@@ -37,8 +35,10 @@ around it.
       the provisional `https://ifmcode.github.io/MisGastos/legal` pattern.
 - [ ] Keep the account-deletion page reachable as its own public URL and declare it in
       Google Play.
-- [ ] Verify every page, the language switcher, the account-deletion page and the print
-      layout in Spanish and English.
+- [x] Verify every page, the language switcher, the account-deletion page and the print
+      layout in Spanish and English. The ten URLs answer 200; desktop, 390 px mobile
+      (no horizontal scroll) and print/PDF were checked, and every page has the same
+      navigation, switcher and self-contained CSS.
 
 ### Owner data and placeholders
 
@@ -90,18 +90,21 @@ Published content and decisions:
   removed from the nine HTML pages and the eight JSON snapshots.
 - GitHub Actions workflow `.github/workflows/deploy-legal-pages.yml` publishes only
   `docs/legal/` under `https://ifmcode.github.io/MisGastos/legal/`.
+- GitHub Pages activated; run #2 (commit `48d23c6`) succeeded and the ten URLs answer 200.
+  Desktop, 390 px mobile (no horizontal scroll) and print/PDF were checked; `docs/project/`
+  and `docs/legal/*.md` are not published.
 - Verification: `npx tsc --noEmit`, `npx expo lint`, `npx jest` (547 suites / 3778
   tests), `npm run check:copy` (417 TSX), internal-link check and
   `npx jest features/legal` (7 tests).
 - Session note: `docs/project/development-notes/session-notes/2026-12-08-legal-publication.md`.
   Counsel dossier: `docs/legal/legal-review-dossier.md`.
 
-Still open: Pages activation, live verification, counsel review, Play Console form and
-URL declarations, TICKET-082 links, and the TICKET-081 rules deployment check.
+Still open: counsel review, Play Console form and URL declarations, TICKET-082 links, and
+the TICKET-081 rules deployment check.
 
 ## Acceptance Criteria
 
-- [ ] The privacy policy, terms, legal notice and account-deletion page are publicly
+- [x] The privacy policy, terms, legal notice and account-deletion page are publicly
       reachable without a session.
 - [x] No placeholder remains in the published pages or in the in-app legal snapshot.
 - [ ] Legal counsel has reviewed the texts and the shared-data policy, and the outcome is

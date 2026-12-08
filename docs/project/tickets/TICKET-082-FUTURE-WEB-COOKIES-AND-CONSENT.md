@@ -56,12 +56,11 @@ top of the published pages.
       signing in.
 - [ ] Review the data map with the web analytics decisions and update the privacy policy
       accordingly.
-- **Already published (08/12/2026):** the legal pages are committed at
-      `https://ifmcode.github.io/MisGastos/legal/` (GitHub Pages activation pending;
-      privacy policy, terms, legal notice and account deletion, each in `.es`/`.en`).
-      When the web version lands, the site navigation and the cookie policy must link
-      privacy, terms, legal notice and account deletion (ES/EN) to those URLs instead of
-      duplicating the texts.
+- **Already published (08/12/2026):** the legal pages are live at
+      `https://ifmcode.github.io/MisGastos/legal/` (privacy policy, terms, legal notice
+      and account deletion, each in `.es`/`.en`). When the web version lands, the site
+      navigation and the cookie policy must link privacy, terms, legal notice and account
+      deletion (ES/EN) to those URLs instead of duplicating the texts.
 
 ### Quality and validation
 

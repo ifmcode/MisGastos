@@ -42,7 +42,10 @@
   - `https://ifmcode.github.io/MisGastos/legal/legal-notice.es.html`
   - `https://ifmcode.github.io/MisGastos/legal/account-deletion.es.html`
 - Requisito manual: **Settings → Pages → Source: GitHub Actions** en el repositorio. El
-  workflow no puede habilitar Pages por sí solo si la cuenta no lo permite.
+  titular lo activó el 08/12/2026; el run #2 desplegó el commit `48d23c6` y las diez URLs
+  responden 200. `docs/project/` y los `.md` no se publican.
+- Comprobación visual: escritorio 1280 px, móvil real 390 px sin scroll horizontal
+  (`scrollWidth === innerWidth`) e impresión/PDF en blanco y negro legible.
 
 ## Revisión legal
 
