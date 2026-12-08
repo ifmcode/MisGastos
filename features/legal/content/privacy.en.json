@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Legal document · Version 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "This policy explains what data MisGastos processes, why, on which legal basis, who receives it, how long it is kept and how you can exercise your rights."
     },
     {
       "kind": "paragraph",
-      "text": "Version: technical draft · Last updated: [FECHA PENDIENTE] · Language: English translation (the Spanish version is binding)"
+      "text": "Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)"
     },
     {
       "kind": "paragraph",
-      "text": "Language. The Spanish version is the binding version. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Draft. The controller details and the legal review are pending. Text in brackets is a placeholder and does not identify any real person, company, address, tax ID, email or jurisdiction."
+      "text": "Language. The Spanish version is the binding version. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails."
     },
     {
       "kind": "heading",
@@ -47,29 +47,25 @@
       "rows": [
         {
           "label": "Controller",
-          "value": "[TITULAR PENDIENTE]"
+          "value": "Isaac Fernández"
         },
         {
           "label": "Tax ID",
-          "value": "[NIF/CIF PENDIENTE]"
+          "value": "44733503K"
         },
         {
           "label": "Address",
-          "value": "[DOMICILIO PENDIENTE]"
+          "value": "Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, Spain"
         },
         {
           "label": "Contact email",
-          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+          "value": "ifmcode@gmail.com"
         },
         {
           "label": "Jurisdiction",
-          "value": "[JURISDICCIÓN PENDIENTE]"
+          "value": "Spanish law and the courts of the controller's domicile"
         }
       ]
-    },
-    {
-      "kind": "paragraph",
-      "text": "This draft does not appoint a data protection officer. Legal counsel must confirm whether one is required."
     },
     {
       "kind": "heading",
@@ -82,7 +78,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "The Spanish version is binding. The English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
+      "text": "The Spanish version is binding. The English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails."
     },
     {
       "kind": "heading",
@@ -181,7 +177,7 @@
         ],
         [
           "Manage friends, shared expenses, groups, settlements and shared activity",
-          "Performance of a contract (Art. 6(1)(b) GDPR); legitimate interest in preserving the integrity of the shared ledger and the rights of the other participants (Art. 6(1)(f) GDPR), to be confirmed by legal counsel",
+          "Performance of a contract (Art. 6(1)(b) GDPR); legitimate interest in preserving the integrity of the shared ledger and the rights of the other participants (Art. 6(1)(f) GDPR)",
           "Only if you use social or group features"
         ],
         [
@@ -261,11 +257,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "Google and Expo are global providers and may process data outside the European Economic Area. Their public data-processing terms describe the safeguards they apply, including, where relevant, contractual mechanisms such as standard contractual clauses. This draft does not claim a specific mechanism other than the one stated in those public terms, nor a specific adequacy decision."
+      "text": "Google and Expo are global providers and may process data outside the European Economic Area. Their public data-processing terms describe the safeguards they apply, including, where relevant, contractual mechanisms such as standard contractual clauses. We do not claim a specific adequacy decision other than the one resulting from those terms."
     },
     {
       "kind": "paragraph",
-      "text": "Legal counsel must confirm the final position, the applicable mechanism and the information to be given to users before publication. If you need more detail, you can ask at [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "If you need more detail about the applicable safeguards, you can ask at ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -277,12 +273,12 @@
       "items": [
         "Account and personal data: while the account exists. When you delete it, data is deleted or anonymised as explained in this policy and on the account deletion page.",
         "Personal financial data: while the account exists; deleted with the account.",
-        "Shared and group ledger: amounts, dates and other ledger data may be retained so that the other participants do not lose their history and balances. The deleted user's identity is removed or anonymised as “Usuario eliminado”. Legal counsel must confirm the balance between the right to erasure and the rights and interests of the other participants.",
+        "Shared and group ledger: amounts, dates and other ledger data may be retained so that the other participants do not lose their history and balances. The deleted user's identity is removed or anonymised as “Usuario eliminado”. This balance between the right to erasure and the rights and interests of the other participants is the basis of the policy described on the account deletion page.",
         "In-app notices: while the account exists or until deletion. Read and seen stamps are kept with the notice.",
         "Push tokens: until revoked, sign-out or account deletion. A revoked token may be kept as history to avoid resends and is not used to send notices.",
         "Delivery metadata: for the time needed to prevent duplicates, diagnose failures and maintain security; the exact periods depend on Firebase and Expo.",
         "Local data: until you sign out, delete local data, delete the account or uninstall the app.",
-        "Provider backups and logs: under their policies and retention periods. This draft does not set a period we cannot verify."
+        "Provider backups and logs: under their policies and retention periods. Firebase and Expo retention periods apply."
       ]
     },
     {
@@ -307,7 +303,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Local app storage is protected by Android's operating-system isolation. This draft does not claim additional encryption of the local SQLite database or preference storage. No system is completely secure; if you detect an incident, contact [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "Local app storage is protected by Android's operating-system isolation. MisGastos does not apply additional encryption of the local SQLite database or preference storage. No system is completely secure; if you detect an incident, contact ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -333,7 +329,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "To exercise them, write to [EMAIL DE CONTACTO PENDIENTE] stating the right you exercise and the account concerned. We may ask for additional information to verify your identity. We will respond within the applicable legal period, generally one month, extendable where complexity justifies it."
+      "text": "To exercise them, write to ifmcode@gmail.com stating the right you exercise and the account concerned. We may ask for additional information to verify your identity. We will respond within the applicable legal period, generally one month, extendable where complexity justifies it."
     },
     {
       "kind": "paragraph",
@@ -346,7 +342,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "The proposed age policy is 18 years or older. The app is not directed at minors and we do not want to process minors' data. The controller must confirm this policy before publication. If we detect that a minor's data has been processed without a lawful basis, we will delete it."
+      "text": "MisGastos is intended for users aged 14 or older. Processing the data of children under 14 requires the consent of their parents or guardians, so we do not allow anyone under that age to create an account. If you are under 18, you declare that you have your legal representative's authorisation to use the app. If we detect that a child under 14 has had data processed without a lawful basis, we will delete it."
     },
     {
       "kind": "heading",
@@ -377,7 +373,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "For any question about this policy or your data, write to [EMAIL DE CONTACTO PENDIENTE]. The data controller is [TITULAR PENDIENTE], with address at [DOMICILIO PENDIENTE]."
+      "text": "For any question about this policy or your data, write to ifmcode@gmail.com. The data controller is Isaac Fernández, with address at Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, Spain."
     },
     {
       "kind": "heading",

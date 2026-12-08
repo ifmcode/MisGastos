@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Documento legal · Versión 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "Este aviso legal identifica al titular del sitio y de la aplicación MisGastos y establece las condiciones generales de acceso, uso y responsabilidad."
     },
     {
       "kind": "paragraph",
-      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
-      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Borrador. Los datos del titular y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español."
     },
     {
       "kind": "heading",
@@ -31,29 +31,25 @@
       "rows": [
         {
           "label": "Titular",
-          "value": "[TITULAR PENDIENTE]"
+          "value": "Isaac Fernández"
         },
         {
-          "label": "NIF/CIF",
-          "value": "[NIF/CIF PENDIENTE]"
+          "label": "NIF",
+          "value": "44733503K"
         },
         {
           "label": "Domicilio",
-          "value": "[DOMICILIO PENDIENTE]"
+          "value": "Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España"
         },
         {
           "label": "Correo de contacto",
-          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+          "value": "ifmcode@gmail.com"
         },
         {
           "label": "Jurisdicción",
-          "value": "[JURISDICCIÓN PENDIENTE]"
+          "value": "Legislación española y tribunales del domicilio del titular"
         }
       ]
-    },
-    {
-      "kind": "paragraph",
-      "text": "El titular debe completar estos datos antes de publicar el sitio. Este borrador no designa un delegado de protección de datos; la asesoría legal debe confirmar si es necesario."
     },
     {
       "kind": "heading",
@@ -126,7 +122,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Si detectas un enlace roto o un contenido inadecuado, puedes comunicarlo en [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "Si detectas un enlace roto o un contenido inadecuado, puedes comunicarlo en ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -139,7 +135,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para ejercer tus derechos o plantear una consulta, escribe a [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "Para ejercer tus derechos o plantear una consulta, escribe a ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -161,7 +157,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La legislación aplicable y la jurisdicción se indican a continuación: [JURISDICCIÓN PENDIENTE]. Para los consumidores, serán competentes los tribunales de su domicilio cuando la ley lo imponga. La asesoría legal debe confirmar esta cláusula antes de publicar."
+      "text": "Este aviso legal se rige por la legislación española. Para cualquier controversia serán competentes los tribunales del domicilio del titular, salvo que la ley imponga otro fuero. Si actúas como consumidor, podrás acudir a los tribunales de tu domicilio cuando la ley te reconozca ese derecho."
     },
     {
       "kind": "heading",
@@ -170,7 +166,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para cualquier cuestión sobre este aviso legal, escribe a [EMAIL DE CONTACTO PENDIENTE]. El titular es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+      "text": "Para cualquier cuestión sobre este aviso legal, escribe a ifmcode@gmail.com. El titular es Isaac Fernández, con domicilio en Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España."
     },
     {
       "kind": "paragraph",

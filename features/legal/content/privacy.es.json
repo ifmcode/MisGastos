@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Documento legal · Versión 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "Esta política explica qué datos trata MisGastos, para qué los usa, con qué base jurídica, quién los recibe, cuánto tiempo se conservan y cómo puedes ejercer tus derechos."
     },
     {
       "kind": "paragraph",
-      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
-      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Borrador. Los datos del titular y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español."
     },
     {
       "kind": "heading",
@@ -47,29 +47,25 @@
       "rows": [
         {
           "label": "Titular",
-          "value": "[TITULAR PENDIENTE]"
+          "value": "Isaac Fernández"
         },
         {
-          "label": "NIF/CIF",
-          "value": "[NIF/CIF PENDIENTE]"
+          "label": "NIF",
+          "value": "44733503K"
         },
         {
           "label": "Domicilio",
-          "value": "[DOMICILIO PENDIENTE]"
+          "value": "Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España"
         },
         {
           "label": "Correo de contacto",
-          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+          "value": "ifmcode@gmail.com"
         },
         {
           "label": "Jurisdicción",
-          "value": "[JURISDICCIÓN PENDIENTE]"
+          "value": "Legislación española y tribunales del domicilio del titular"
         }
       ]
-    },
-    {
-      "kind": "paragraph",
-      "text": "Este borrador no designa un delegado de protección de datos. La asesoría legal debe confirmar si es necesario."
     },
     {
       "kind": "heading",
@@ -82,7 +78,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
+      "text": "La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español."
     },
     {
       "kind": "heading",
@@ -181,7 +177,7 @@
         ],
         [
           "Gestionar amigos, gastos compartidos, grupos, liquidaciones y actividad compartida",
-          "Ejecución de un contrato (art. 6.1.b RGPD); interés legítimo en mantener la integridad del libro compartido y los derechos de los demás participantes (art. 6.1.f RGPD), que la asesoría legal debe confirmar",
+          "Ejecución de un contrato (art. 6.1.b RGPD); interés legítimo en mantener la integridad del libro compartido y los derechos de los demás participantes (art. 6.1.f RGPD)",
           "Solo si usas funciones sociales o de grupo"
         ],
         [
@@ -261,11 +257,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "Google y Expo son proveedores globales y pueden tratar datos fuera del Espacio Económico Europeo. Sus términos públicos de tratamiento de datos describen las garantías que aplican, incluidos, cuando corresponda, mecanismos contractuales como las cláusulas contractuales tipo. No afirmamos en este borrador un mecanismo concreto distinto del que figure en esos términos públicos ni una decisión de adecuación específica."
+      "text": "Google y Expo son proveedores globales y pueden tratar datos fuera del Espacio Económico Europeo. Sus términos públicos de tratamiento de datos describen las garantías que aplican, incluidos, cuando corresponda, mecanismos contractuales como las cláusulas contractuales tipo. No afirmamos una decisión de adecuación específica distinta de la que resulte de esos términos."
     },
     {
       "kind": "paragraph",
-      "text": "La asesoría legal debe confirmar la posición definitiva, el mecanismo aplicable y la información que debe trasladarse a los usuarios antes de publicar. Si necesitas más detalle, puedes solicitarlo en [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "Si necesitas más detalle sobre las garantías aplicables, puedes solicitarlo en ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -277,12 +273,12 @@
       "items": [
         "Cuenta y datos personales: mientras la cuenta exista. Al eliminarla, se borran o anonimizan según se explica en esta política y en la página de eliminación de cuenta.",
         "Datos financieros personales: mientras la cuenta exista; se eliminan con la cuenta.",
-        "Libro compartido y de grupo: los importes, fechas y demás datos del libro pueden conservarse para que los otros participantes no pierdan su historial y sus saldos. La identidad del usuario eliminado se elimina o se anonimiza como «Usuario eliminado». La asesoría legal debe confirmar el equilibrio entre el derecho de supresión y los derechos e intereses de los demás participantes.",
+        "Libro compartido y de grupo: los importes, fechas y demás datos del libro pueden conservarse para que los otros participantes no pierdan su historial y sus saldos. La identidad del usuario eliminado se elimina o se anonimiza como «Usuario eliminado». Este equilibrio entre el derecho de supresión y los derechos e intereses de los demás participantes es la base de la política descrita en la página de eliminación de cuenta.",
         "Avisos in-app: mientras la cuenta exista o hasta su eliminación. Las marcas de leído y visto se conservan con el aviso.",
         "Tokens push: hasta que se revocan, se cierra la sesión o se elimina la cuenta. Un token revocado puede conservarse como histórico para evitar reenvíos y no se usa para enviar avisos.",
         "Metadatos de entrega: durante el tiempo necesario para evitar duplicados, diagnosticar fallos y mantener la seguridad; los plazos concretos dependen de Firebase y Expo.",
         "Datos locales: hasta que cierras sesión, borras los datos locales, eliminas la cuenta o desinstalas la app.",
-        "Copias de seguridad y registros de los proveedores: conforme a sus políticas y plazos de retención. No fijamos en este borrador un plazo que no podamos verificar."
+        "Copias de seguridad y registros de los proveedores: conforme a sus políticas y plazos de retención. Se aplican los plazos de retención de Firebase y Expo."
       ]
     },
     {
@@ -307,7 +303,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "El almacenamiento local de la app queda protegido por el aislamiento del sistema operativo Android. Este borrador no afirma un cifrado adicional del SQLite local ni del almacenamiento de preferencias. Ningún sistema es completamente seguro; si detectas un incidente, contacta en [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "El almacenamiento local de la app queda protegido por el aislamiento del sistema operativo Android. MisGastos no aplica un cifrado adicional del SQLite local ni del almacenamiento de preferencias. Ningún sistema es completamente seguro; si detectas un incidente, contacta en ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -333,7 +329,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para ejercerlos, escribe a [EMAIL DE CONTACTO PENDIENTE] indicando el derecho que ejerces y la cuenta afectada. Podemos pedirte información adicional para verificar tu identidad. Responderemos en el plazo legal aplicable, con carácter general un mes, ampliable cuando la complejidad lo justifique."
+      "text": "Para ejercerlos, escribe a ifmcode@gmail.com indicando el derecho que ejerces y la cuenta afectada. Podemos pedirte información adicional para verificar tu identidad. Responderemos en el plazo legal aplicable, con carácter general un mes, ampliable cuando la complejidad lo justifique."
     },
     {
       "kind": "paragraph",
@@ -346,7 +342,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La política de edad propuesta es 18 años o más. La app no está dirigida a menores y no queremos tratar datos de menores. El titular debe confirmar esta política antes de publicar. Si detectamos que se han tratado datos de un menor sin base legal, los eliminaremos."
+      "text": "MisGastos está dirigida a usuarios de 14 años o más. El tratamiento de datos de menores de 14 años requiere el consentimiento de sus padres o tutores, por lo que no permitimos crear una cuenta a menores de esa edad. Si eres menor de 18 años, declaras contar con la autorización de tu representante legal para usar la app. Si detectamos que se han tratado datos de un menor de 14 años sin base legal, los eliminaremos."
     },
     {
       "kind": "heading",
@@ -377,7 +373,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para cualquier cuestión sobre esta política o sobre tus datos, escribe a [EMAIL DE CONTACTO PENDIENTE]. El responsable del tratamiento es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+      "text": "Para cualquier cuestión sobre esta política o sobre tus datos, escribe a ifmcode@gmail.com. El responsable del tratamiento es Isaac Fernández, con domicilio en Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España."
     },
     {
       "kind": "heading",

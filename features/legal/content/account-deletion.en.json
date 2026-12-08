@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Android V1 · Version 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "This page explains how to permanently delete your MisGastos account, which conditions must be met, what is deleted and what is retained because it affects other people."
     },
     {
       "kind": "paragraph",
-      "text": "Version: technical draft · Last updated: [FECHA PENDIENTE] · Language: English translation (the Spanish version is binding)"
+      "text": "Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)"
     },
     {
       "kind": "paragraph",
-      "text": "Language. The Spanish version is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Draft. This text describes the flow planned for Android V1 and must be checked against the published app and the legal review before publication. Text in brackets is a placeholder."
+      "text": "Language. The Spanish version is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails."
     },
     {
       "kind": "paragraph",
@@ -34,7 +34,7 @@
         "If you own a group with other people, you must transfer ownership first.",
         "You must reauthenticate with your password or Google and be online; the flow does not work offline or with pending changes.",
         "Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is anonymised as “Usuario eliminado”.",
-        "If you cannot use the app, you can request deletion by email at [EMAIL DE CONTACTO PENDIENTE]."
+        "If you cannot use the app, you can request deletion by email at ifmcode@gmail.com."
       ]
     },
     {
@@ -161,12 +161,12 @@
         "Amounts, dates and other shared-ledger data are retained because the other participants need them to keep their balances and history.",
         "Your profile, public profile, display name and discoverable identity are removed or anonymised. You will appear as “Usuario eliminado”.",
         "Name snapshots in group activity and friend references are reviewed so they do not expose your identity.",
-        "Free-text descriptions and notes you entered may contain your name or other personal data. They cannot always be reliably erased without altering the record other people see; legal counsel must confirm this balance."
+        "Free-text descriptions and notes you entered may contain your name or other personal data. They cannot always be reliably erased without altering the record other people see, so the shared ledger is retained and your identity is anonymised."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "Legal counsel must confirm the balance between the right to erasure and the rights and interests of the other participants. The recommended policy is to retain the ledger and anonymise your identity, not to delete shared records."
+      "text": "The balance between the right to erasure and the rights and interests of the other participants is resolved by retaining the ledger and anonymising your identity, without deleting shared records."
     },
     {
       "kind": "heading",
@@ -190,11 +190,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "If you cannot access the app or prefer to request deletion by email, write from the address registered on your account to [EMAIL DE CONTACTO PENDIENTE] with the subject “Eliminar cuenta de MisGastos” and state the account email."
+      "text": "If you cannot access the app or prefer to request deletion by email, write from the address registered on your account to ifmcode@gmail.com with the subject “Eliminar cuenta de MisGastos” and state the account email."
     },
     {
       "kind": "paragraph",
-      "text": "We may ask for additional information to verify your identity. The same settled-balance and group-ownership conditions apply. This draft does not promise a specific response time; legal counsel must set the response period and the internal procedure."
+      "text": "We may ask for additional information to verify your identity. The same settled-balance and group-ownership conditions apply. We will respond within one month of verifying your identity, extendable where complexity justifies it."
     },
     {
       "kind": "heading",
@@ -207,7 +207,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "For any question, write to [EMAIL DE CONTACTO PENDIENTE]. The data controller is [TITULAR PENDIENTE], with address at [DOMICILIO PENDIENTE]."
+      "text": "For any question, write to ifmcode@gmail.com. The data controller is Isaac Fernández, with address at Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, Spain."
     }
   ]
 }

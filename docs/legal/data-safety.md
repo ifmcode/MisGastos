@@ -1,17 +1,18 @@
 # Google Play Data safety — MisGastos (Android V1)
 
-**Status:** technical draft for **TICKET-083**. Not submitted to Google Play.
+**Status:** published with the legal pages on 08/12/2026 for **TICKET-083**. The Google
+Play Data safety form is **not submitted yet** and the legal review is still pending.
 **Source of truth:** `docs/project/tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
 `docs/project/tickets/TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
-`docs/project/development-notes/session-notes/2026-11-30-legal-privacy-and-account-deletion.md`
+`docs/project/development-notes/session-notes/2026-12-08-legal-publication.md`
 and the privacy policy in this folder.
 **Privacy policy URL:** `https://ifmcode.github.io/MisGastos/legal/privacy-policy.es.html`
 **Account deletion URL:** `https://ifmcode.github.io/MisGastos/legal/account-deletion.es.html`
 
-> **Do not submit yet.** These answers describe the V1 target. The deletion flow and the
-> in-app legal links are implemented in the app; verify every answer against the release
-> build, replace the owner placeholders, publish these pages and complete the legal review
-> first.
+> **Play Console still pending.** These answers describe the V1 release. Verify every
+> answer against the release build, complete the form and submit it only after the legal
+> review. The published pages already use the real controller data (Isaac Fernández,
+> NIF 44733503K) and the 14+ age policy.
 > Google Play changes the Data safety wording and categories from time to time; check the
 > current Console form before entering the values.
 
@@ -90,7 +91,7 @@ Use these answers in **Play Console → App content → Data deletion**.
 | What is deleted | Account, profile, public profile, display name, personal wallets, movements, transfers, categories, notifications, device tokens, local SQLite/AsyncStorage data, pending requests/invitations/join requests, and the Firebase Auth user. |
 | What is retained | Shared-ledger amounts, dates and other participants' data; the deleted user's identity is anonymised as “Usuario eliminado”. Free-text descriptions/notes may still contain a name and cannot always be reliably scrubbed. Provider backups/logs and data needed for legal obligations may be retained. |
 | Can the user sign in afterwards? | **No.** The account cannot sign in and cannot be found by exact-email search. Registering again with the same email creates a new account without the previous data. |
-| Email fallback | `[EMAIL DE CONTACTO PENDIENTE]`, with the subject “Eliminar cuenta de MisGastos”. Identity verification and the same settled-balance/ownership conditions apply. |
+| Email fallback | `ifmcode@gmail.com`, with the subject “Eliminar cuenta de MisGastos”. Identity verification and the same settled-balance/ownership conditions apply. |
 | Partial failure | The flow is designed to be retryable and does not leave the account half-deleted. |
 
 ## Encryption and security answers
@@ -101,7 +102,7 @@ Use these answers in **Play Console → App content → Data deletion**.
   Google/Firebase encrypts its infrastructure under its terms; Android protects the app's
   private storage. The draft privacy policy says this explicitly.
 - **Independent security review:** **No.**
-- **Data safety contact:** `[EMAIL DE CONTACTO PENDIENTE]`.
+- **Data safety contact:** `ifmcode@gmail.com`.
 
 ## Play Console entry checklist
 
@@ -123,11 +124,11 @@ Use these answers in **Play Console → App content → Data deletion**.
 
 ## Open items
 
-See the “Open owner data” table in [`README.md`](README.md). The blocking items for this
+See the “Open decisions” table in [`README.md`](README.md). The blocking items for this
 sheet are:
 
-- `[EMAIL DE CONTACTO PENDIENTE]` and the final privacy/deletion URLs;
+- the Play Console form and both URL declarations (manual, owner);
 - confirmation that the deletion flow and in-app links are in the release build;
-- confirmation of the shared-ledger retention and `targetName` policy;
-- confirmation that no analytics, ads or crash-reporting SDK is added before submission;
-- legal review of the privacy policy, terms, legal notice and deletion page.
+- legal review of the privacy policy, terms, legal notice, deletion page, shared-data
+  retention and `targetName` policy;
+- confirmation that no analytics, ads or crash-reporting SDK is added before submission.

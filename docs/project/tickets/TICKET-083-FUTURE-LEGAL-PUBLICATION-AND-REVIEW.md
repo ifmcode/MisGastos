@@ -2,7 +2,7 @@
 
 **Type:** Compliance / Release
 **Priority:** High
-**Status:** ⏳ Pending
+**Status:** 🚧 In progress
 **Related:** TICKET-081, TICKET-082, TICKET-076
 **Sprint:** V1 / Phase 8 (before the Google Play submission)
 

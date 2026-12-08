@@ -17,7 +17,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
 - **Current ticket:** TICKET-083 - Legal publication, owner data, counsel review and Play declarations
-- **Status:** ⏳ Pending
+- **Status:** 🚧 In progress
 - **Last completed:** TICKET-086 - Login password visibility toggle (06/12/2026)
 - **Queued:** TICKET-074, TICKET-040
 - **Next:** TICKET-083

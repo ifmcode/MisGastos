@@ -1,19 +1,18 @@
 # Legal pages — MisGastos (Android V1)
 
-Static legal site for MisGastos, prepared for **TICKET-081** and completed for
-publication under **TICKET-083**. It contains the
+Static legal site for MisGastos, prepared for **TICKET-081** and published under
+**TICKET-083**. It contains the
 privacy policy, terms of use, legal notice and the public account-deletion page in
 Spanish and English, plus the Play **Data safety** mapping.
 
-> **Status: technical draft, not published, not legally reviewed.**
-> These texts are not legal advice. Every page carries a draft banner and
-> `[FECHA PENDIENTE]`. The controller identity is unknown and is represented by
-> placeholders. A qualified lawyer must review the texts before publication, and the
-> owner must replace every placeholder. TICKET-081 is closed for the code and in-app
-> legal scope; publication, the controller placeholders, the Play Console submission
-> and the legal review are tracked in **TICKET-083**. The app bundles these drafts as
-> native readers and does **not** depend on this static site being published to show
-> the documents.
+> **Status: published as version 1.0 on 08/12/2026; legal review pending.**
+> The controller is **Isaac Fernández** (persona física, NIF 44733503K). The owner
+> explicitly decided to publish the v1.0 texts before qualified legal counsel reviews
+> them; that review is still open in **TICKET-083** and its outcome will be recorded in
+> a dated session note. The pages are published at
+> `https://ifmcode.github.io/MisGastos/legal/` from `docs/legal/` with GitHub Actions.
+> The app bundles the same texts as native readers and does **not** depend on this
+> static site being published to show the documents.
 
 ## Contents
 
@@ -26,47 +25,48 @@ Spanish and English, plus the Play **Data safety** mapping.
 | `account-deletion.es.html` / `.en.html` | Public account-deletion page for the Play declaration: app path, settled-balance rule, ownership blocker, reauthentication, online-only, deletion order, shared-data policy and email fallback. |
 | `legal.css` | Self-contained responsive, accessible, print-friendly stylesheet. No external fonts, images, scripts or trackers. |
 | `data-safety.md` | Google Play Data safety answers mapped to the real data model, with the exact deletion and encryption answers. |
-| `README.md` | This file: publishing steps, URL patterns, review checklist, Play steps and open owner data. |
+| `legal-review-dossier.md` | Review dossier for qualified legal counsel: scope, decisions taken, data map and the open questions to sign off. |
+| `README.md` | This file: publishing steps, URL patterns, review checklist, Play steps and published controller data. |
 
 The Spanish pages are the binding version. The English pages are translations for the
 app's English-speaking users. Each page states this at the top and links to its
 counterpart.
 
-## Datos pendientes del titular
+## Titular publicado
 
-This box exists only in this README. The legal texts contain the same placeholders and
-do **not** invent a person, company, address, NIF, email or jurisdiction.
+These are the real controller details in every page. Do not publish a different name,
+NIF, address or email without updating all nine HTML files, the in-app snapshot and the
+Play Console.
 
-| Placeholder | What the owner must provide | Where it appears |
-| --- | --- | --- |
-| `[TITULAR PENDIENTE]` | Legal name of the individual or company that operates MisGastos | Privacy, terms, legal notice, deletion page, footers |
-| `[NIF/CIF PENDIENTE]` | Spanish NIF (individual) or CIF (company) | Privacy, terms, legal notice, footers |
-| `[DOMICILIO PENDIENTE]` | Full postal address for notices | Privacy, terms, legal notice, deletion page, footers |
-| `[EMAIL DE CONTACTO PENDIENTE]` | Privacy, support and deletion-request email | All pages |
-| `[JURISDICCIÓN PENDIENTE]` | Governing law and courts, or the clause counsel approves | Privacy, terms, legal notice, footers |
-| `[FECHA PENDIENTE]` | Publication / last-updated date | Banner, page metadata, footers |
+| Field | Value |
+| --- | --- |
+| Titular | Isaac Fernández (persona física) |
+| NIF | 44733503K |
+| Domicilio | Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España |
+| Correo de contacto | ifmcode@gmail.com (privacidad, soporte y eliminación de cuenta) |
+| Jurisdicción | Legislación española y tribunales del domicilio del titular |
+| Versión y fecha | 1.0 · 08/12/2026 |
 
-Additional decisions that are not identity placeholders but are still open:
+Decisions taken for v1.0:
 
-- whether the controller is an individual or a company;
-- whether the app is free, paid or has in-app purchases (the terms deliberately do not
-  set a price);
-- the final age policy (the draft proposes **18+** and says the controller must confirm
-  it);
-- whether legal counsel requires a data protection officer;
-- the final hosting choice and the final public URLs;
-- whether the shared-ledger retention and the `targetName` snapshots satisfy the
-  erasure/legitimate-interest balance;
-- whether the English version is published at launch or only linked as a translation;
-- the email procedure and response period for deletion requests.
+- the controller is an **individual** (persona física), not a company or association;
+- the age policy is **14+**, with authorisation from a legal representative for users
+  under 18;
+- the app is **free in v1.0**; paid features, subscriptions or advertising may arrive
+  later and the terms and privacy policy will be updated before enabling them;
+- the Spanish version is binding and the **English translation ships at launch**;
+- the shared ledger is retained and the deleted user's identity is anonymised; the email
+  deletion procedure answers within one month;
+- hosting is GitHub Pages through GitHub Actions, publishing only `docs/legal/`;
+- no data protection officer is named in the texts.
 
 ## In-app snapshot
 
 The Android app does not open these URLs to show the documents. It bundles a
 native snapshot of every page in `features/legal/content/*.json` so the reader
-works offline, without a browser and before the static site is published.
+works offline and without a browser.
 
-After editing any HTML draft, regenerate the snapshot from the repository root:
+After editing any HTML page, regenerate the snapshot from the repository root:
 
 ```bash
 python3 scripts/extract-legal-content.py
@@ -79,28 +79,31 @@ must stay in sync; the snapshot is not a second legal source.
 
 ## Publishing on GitHub Pages
 
-The repository is `ifmcode/MisGastos` and the site root for these pages is `docs/`, so
-`docs/legal/index.html` is served at:
+The repository is `ifmcode/MisGastos` and the site is served from the `main` branch by
+the workflow `.github/workflows/deploy-legal-pages.yml`, which publishes **only**
+`docs/legal/` under `/legal/`. `docs/legal/index.html` is served at:
 
 ```text
 https://ifmcode.github.io/MisGastos/legal/
 ```
 
-Steps (manual, owner):
+Steps (manual, owner, one time):
 
-1. Push this folder to the default branch.
+1. Push `main` with the workflow and this folder.
 2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-4. Select the default branch (usually `main`) and the **`/docs`** folder, then **Save**.
-5. Wait for the Pages build to finish and open the index URL above in a private window.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Run the **Deploy legal pages** workflow if it did not start automatically; it also
+   runs on every push that changes `docs/legal/**`.
+5. Wait for the deployment and open the index URL above in a private window.
 6. Verify every page and the language switcher; GitHub Pages is case-sensitive and the
    file names must match exactly.
 7. If the repository is renamed, transferred or published under a custom domain, update
    every absolute URL in this README, `data-safety.md` and the Play Console.
 
-The pages are plain HTML and CSS. They do not need Jekyll, a build step, JavaScript or
-any external asset. A `.nojekyll` file is not required for these pages; GitHub Pages can
-serve them as static files.
+The workflow copies the HTML and CSS into `_site/legal/`, adds a root redirect to
+`/legal/` and deploys the artifact. It does not publish `docs/project/`, `docs/legal/*.md`
+or any other repository content. The pages are plain HTML and CSS; they need no Jekyll,
+build step, JavaScript or external asset.
 
 ### Exact URL pattern
 
@@ -122,11 +125,12 @@ The `index.html` file is also reachable as
 `https://ifmcode.github.io/MisGastos/legal/index.html`, but the trailing-slash URL is the
 canonical one to share.
 
-## Publishing on Firebase Hosting
+## Publishing on Firebase Hosting (not used)
 
-Static hosting is enough; **Blaze is not required** for these pages. This ticket does not
-change `firebase.json`, so the owner must confirm the current Hosting `public` directory
-before deploying.
+GitHub Pages is the chosen host. This section is kept only as a fallback. Static hosting
+is enough; **Blaze is not required** for these pages. `firebase.json` has no Hosting
+configuration, so using Firebase would require adding one and confirming the `public`
+directory before deploying.
 
 ### If Hosting already serves `docs/`
 
@@ -177,8 +181,8 @@ with a placeholder host.
 
 ## Google Play Console steps
 
-These steps are manual and remain the owner's responsibility. Publishing the pages and
-submitting the Play Console declarations are **not** done by this documentation change.
+These steps are manual and remain the owner's responsibility. The legal pages are
+already published; the Play Console declarations are **not** done yet.
 
 ### 1. Privacy policy URL
 
@@ -204,7 +208,7 @@ submitting the Play Console declarations are **not** done by this documentation 
    reauthentication and is online-only, and that shared ledger amounts and dates are
    retained for the other participants while the deleted user is anonymised as
    “Usuario eliminado”.
-6. Provide the email fallback: `[EMAIL DE CONTACTO PENDIENTE]`.
+6. Provide the email fallback: `ifmcode@gmail.com`.
 7. Do not claim that all data is deleted immediately if the shared-ledger retention
    remains in the policy.
 
@@ -227,7 +231,7 @@ submitting the Play Console declarations are **not** done by this documentation 
 2. Confirm the account-deletion declaration is saved.
 3. Review the store listing for claims that the app does not support (bank connection,
    real money movement, payments, analytics, ads, crash reporting).
-4. Submit only after the legal review and after every placeholder is replaced.
+4. Submit only after the legal review.
 
 ## Review checklist
 
@@ -235,19 +239,21 @@ Use this list before publishing or submitting to Play.
 
 ### Owner and legal review
 
-- [ ] Replace `[TITULAR PENDIENTE]`, `[NIF/CIF PENDIENTE]`, `[DOMICILIO PENDIENTE]`,
+- [x] Replaced `[TITULAR PENDIENTE]`, `[NIF/CIF PENDIENTE]`, `[DOMICILIO PENDIENTE]`,
       `[EMAIL DE CONTACTO PENDIENTE]` and `[JURISDICCIÓN PENDIENTE]` in every page.
-- [ ] Replace `[FECHA PENDIENTE]` with the publication date and keep it updated.
+- [x] Replaced `[FECHA PENDIENTE]` with 08/12/2026 and keep it updated.
 - [ ] Qualified legal counsel has reviewed the privacy policy, terms, legal notice and
       account-deletion page, including the shared-data retention and the international
-      transfer wording.
-- [ ] The owner has confirmed the age policy (the draft proposes 18+).
-- [ ] The owner has confirmed whether the app is free, paid or has in-app purchases.
-- [ ] The owner has confirmed the final hosting URLs and that they are public.
-- [ ] The owner has confirmed whether the English version is published at launch.
+      transfer wording. See `legal-review-dossier.md`.
+- [x] The owner has confirmed the age policy: **14+**, with authorisation from a legal
+      representative for users under 18.
+- [x] The owner has confirmed that v1.0 is free; paid features, subscriptions or
+      advertising may arrive later with a prior update of these texts.
+- [x] The owner has confirmed the final hosting URLs and that they are public.
+- [x] The owner has confirmed that the English version is published at launch.
 - [ ] The `targetName` snapshot and `friendUid` handling in group activity and friend
       references have been reviewed against the erasure policy.
-- [ ] The email deletion procedure and response period are defined.
+- [x] The email deletion procedure and response period are defined (one month).
 
 ### Content consistency
 
@@ -272,7 +278,7 @@ Use this list before publishing or submitting to Play.
       the intentionally scrollable tables.
 - [ ] Test light mode, dark mode, keyboard navigation, the skip link, focus rings and
       screen-reader headings.
-- [ ] Test print/PDF output; the draft banner and the text remain readable.
+- [ ] Test print/PDF output; the text remains readable.
 - [ ] Confirm there are no external fonts, images, scripts or trackers.
 - [ ] Confirm there are no browser cookies set by these pages beyond the hosting
       provider's own technical behaviour.
@@ -309,29 +315,29 @@ Not collected: location, contacts, messages, photos or videos, audio, files or d
 calendar, health and fitness, web browsing, installed apps, purchase history, payment
 info.
 
-## Open owner data
+## Open decisions
 
 | Item | Status |
 | --- | --- |
-| Controller legal identity (individual or company) | Pending |
-| Legal name, NIF/CIF, address, contact email, jurisdiction | Pending |
-| Publication date | Pending |
-| Age policy (draft proposes 18+) | Pending confirmation |
-| Price / free / in-app purchases | Pending confirmation |
-| Hosting choice (GitHub Pages, Firebase Hosting or another site) | Pending |
-| Final public URLs and custom domain | Pending |
-| Legal counsel review | Pending |
-| Shared-ledger retention and `targetName` decision | Pending confirmation |
-| Data protection officer | Pending confirmation |
-| English version at launch | Pending confirmation |
-| Email deletion procedure and response period | Pending definition |
-| Cloud Functions deployment status (the privacy text says “when deployed”) | Pending |
+| Controller legal identity | **Individual** (persona física) |
+| Legal name, NIF, address, contact email, jurisdiction | Published: Isaac Fernández · 44733503K · Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas · ifmcode@gmail.com · Spanish law |
+| Publication date | Published 08/12/2026 (v1.0) |
+| Age policy | **14+** |
+| Price / free / in-app purchases | Free in v1.0; future paid features require a prior text update |
+| Hosting choice | **GitHub Pages via GitHub Actions**, only `docs/legal/` |
+| Final public URLs and custom domain | GitHub Pages URLs; no custom domain |
+| Legal counsel review | **Pending** (published before review at the owner's explicit request) |
+| Shared-ledger retention and `targetName` decision | Policy set: retain the ledger and anonymise the user; counsel to confirm |
+| Data protection officer | Not named in the texts; counsel to confirm |
+| English version at launch | **Published** |
+| Email deletion procedure and response period | One month after identity verification |
+| Cloud Functions deployment status (the privacy text says “when deployed”) | Pending owner confirmation |
 
 ## Maintenance rules
 
 - Edit the Spanish page first; it is the binding version. Then update the English
   translation so both say the same thing.
-- Update `[FECHA PENDIENTE]` on every page you change.
+- Update the `Última actualización` date on every page you change.
 - Keep the file names stable: they are the public URLs declared to Google Play.
 - Keep the pages self-contained. Do not add external fonts, images, scripts, analytics or
   cookies.
@@ -345,9 +351,10 @@ info.
 
 ## What this deliverable does not do
 
-- It does not modify application source, tests, Firestore rules, `firebase.json` or the
-  Play Console.
-- It does not submit the app to Google Play.
-- It does not publish the pages, replace the controller placeholders or replace legal
-  review; those release steps are tracked in TICKET-083.
-- It does not replace legal review. The texts are a technical draft with placeholders.
+- It does not modify application source, tests, Firestore rules or `firebase.json`.
+- It does not complete or submit the Google Play Console form; that remains a manual
+  owner action.
+- It does not replace legal review. The texts were published before counsel review at
+  the owner's explicit request, and the review is still open in TICKET-083.
+- It does not switch the app, the deletion logic or the Firestore rules to a different
+  controller identity.

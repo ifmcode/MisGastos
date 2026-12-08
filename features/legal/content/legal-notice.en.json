@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Legal document · Version 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "This legal notice identifies the owner of the MisGastos site and application and sets out the general conditions for access, use and liability."
     },
     {
       "kind": "paragraph",
-      "text": "Version: technical draft · Last updated: [FECHA PENDIENTE] · Language: English translation (the Spanish version is binding)"
+      "text": "Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)"
     },
     {
       "kind": "paragraph",
-      "text": "Language. The Spanish version is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails, unless legal counsel advises otherwise."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Draft. The controller details and the legal review are pending. Text in brackets is a placeholder and does not identify any real person, company, address, tax ID, email or jurisdiction."
+      "text": "Language. The Spanish version is binding. This English version is a translation for the app's English-speaking users. In case of discrepancy, the Spanish version prevails."
     },
     {
       "kind": "heading",
@@ -31,29 +31,25 @@
       "rows": [
         {
           "label": "Controller",
-          "value": "[TITULAR PENDIENTE]"
+          "value": "Isaac Fernández"
         },
         {
           "label": "Tax ID",
-          "value": "[NIF/CIF PENDIENTE]"
+          "value": "44733503K"
         },
         {
           "label": "Address",
-          "value": "[DOMICILIO PENDIENTE]"
+          "value": "Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, Spain"
         },
         {
           "label": "Contact email",
-          "value": "[EMAIL DE CONTACTO PENDIENTE]"
+          "value": "ifmcode@gmail.com"
         },
         {
           "label": "Jurisdiction",
-          "value": "[JURISDICCIÓN PENDIENTE]"
+          "value": "Spanish law and the courts of the controller's domicile"
         }
       ]
-    },
-    {
-      "kind": "paragraph",
-      "text": "The controller must complete these details before publishing the site. This draft does not appoint a data protection officer; legal counsel must confirm whether one is required."
     },
     {
       "kind": "heading",
@@ -126,7 +122,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "If you find a broken link or inappropriate content, you can report it at [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "If you find a broken link or inappropriate content, you can report it at ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -139,7 +135,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "To exercise your rights or ask a question, write to [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "To exercise your rights or ask a question, write to ifmcode@gmail.com."
     },
     {
       "kind": "heading",
@@ -161,7 +157,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "The applicable law and jurisdiction are set out below: [JURISDICCIÓN PENDIENTE]. For consumers, the courts of their domicile will have jurisdiction where required by law. Legal counsel must confirm this clause before publication."
+      "text": "This legal notice is governed by Spanish law. Any dispute will be subject to the courts of the controller's domicile, unless the law provides otherwise. If you act as a consumer, you may bring proceedings before the courts of your domicile where the law grants you that right."
     },
     {
       "kind": "heading",
@@ -170,7 +166,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "For any question about this legal notice, write to [EMAIL DE CONTACTO PENDIENTE]. The controller is [TITULAR PENDIENTE], with address at [DOMICILIO PENDIENTE]."
+      "text": "For any question about this legal notice, write to ifmcode@gmail.com. The controller is Isaac Fernández, with address at Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, Spain."
     },
     {
       "kind": "paragraph",

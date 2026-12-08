@@ -1,0 +1,54 @@
+name: Deploy legal pages
+
+# Publishes only docs/legal/ under /legal/. The project docs, tickets and memory are
+# never uploaded to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/legal/**"
+      - ".github/workflows/deploy-legal-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/legal
+          cp docs/legal/*.html docs/legal/*.css _site/legal/
+          printf '%s\n' '<!doctype html>' '<html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./legal/"><title>MisGastos</title></head><body><p><a href="./legal/">Documentos legales de MisGastos</a></p></body></html>' > _site/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

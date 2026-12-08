@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Documento legal · Versión 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "Estos términos regulan el uso de la aplicación MisGastos para Android. Al crear una cuenta o usar la app, aceptas estos términos y la política de privacidad."
     },
     {
       "kind": "paragraph",
-      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
-      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Borrador. Los datos del titular, la jurisdicción y la revisión legal están pendientes. Los textos entre corchetes son marcadores de posición y no identifican a ninguna persona, empresa, dirección, NIF, correo o jurisdicción real."
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español."
     },
     {
       "kind": "heading",
@@ -24,11 +24,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "MisGastos es una aplicación de finanzas personales y compartidas operada por [TITULAR PENDIENTE], con NIF/CIF [NIF/CIF PENDIENTE], domicilio en [DOMICILIO PENDIENTE] y correo de contacto [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "MisGastos es una aplicación de finanzas personales y compartidas operada por Isaac Fernández, con NIF 44733503K, domicilio en Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España y correo de contacto ifmcode@gmail.com."
     },
     {
       "kind": "paragraph",
-      "text": "Al descargar, crear una cuenta o usar la app, aceptas estos términos. Si no estás de acuerdo, no uses el servicio. Debes tener al menos 18 años o la capacidad legal necesaria para aceptar estos términos; el titular debe confirmar la política de edad antes de publicar."
+      "text": "Al descargar, crear una cuenta o usar la app, aceptas estos términos. Si no estás de acuerdo, no uses el servicio. Debes tener al menos 14 años. Si eres menor de 18 años, declaras contar con la autorización de tu representante legal para aceptar estos términos y usar la app."
     },
     {
       "kind": "heading",
@@ -41,7 +41,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La app se ofrece en la versión y con las funciones que estén publicadas en cada momento. El titular debe confirmar las condiciones económicas; este borrador no fija precio, suscripción ni compras dentro de la app. Podemos modificar, suspender o retirar funciones, avisando cuando sea razonable."
+      "text": "La app es gratuita en su versión 1.0. Podemos introducir en el futuro funciones de pago, suscripciones o publicidad; en ese caso actualizaremos estos términos y la política de privacidad antes de activarlas y lo comunicaremos en la app. También podemos modificar, suspender o retirar funciones, avisando cuando sea razonable."
     },
     {
       "kind": "heading",
@@ -55,7 +55,7 @@
         "Eres responsable de mantener la confidencialidad de tus credenciales y de toda la actividad realizada con tu cuenta. No compartas tu cuenta ni tus contraseñas.",
         "Debes usar una cuenta propia. No suplantes a otra persona ni crees cuentas para eludir una suspensión o una medida de seguridad.",
         "Debes verificar tu correo cuando la app lo solicite. Algunas funciones pueden quedar bloqueadas hasta que la verificación se complete.",
-        "Si detectas un acceso no autorizado, cambia la contraseña y contacta en [EMAIL DE CONTACTO PENDIENTE]."
+        "Si detectas un acceso no autorizado, cambia la contraseña y contacta en ifmcode@gmail.com."
       ]
     },
     {
@@ -197,7 +197,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Puedes dejar de usar el servicio y eliminar tu cuenta en cualquier momento desde Ajustes → Eliminar cuenta, siempre que se cumplan las condiciones de saldos saldados y de propiedad de grupos. También puedes solicitar la eliminación por correo a [EMAIL DE CONTACTO PENDIENTE]."
+      "text": "Puedes dejar de usar el servicio y eliminar tu cuenta en cualquier momento desde Ajustes → Eliminar cuenta, siempre que se cumplan las condiciones de saldos saldados y de propiedad de grupos. También puedes solicitar la eliminación por correo a ifmcode@gmail.com."
     },
     {
       "kind": "paragraph",
@@ -236,7 +236,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La legislación aplicable y la jurisdicción se indican a continuación: [JURISDICCIÓN PENDIENTE]. Para los consumidores, serán competentes los tribunales de su domicilio cuando la ley lo imponga, sin perjuicio de otros fueros legalmente aplicables. La asesoría legal debe confirmar esta cláusula antes de publicar."
+      "text": "Estos términos se rigen por la legislación española. Para cualquier controversia serán competentes los tribunales del domicilio del titular, salvo que la ley imponga otro fuero. Si actúas como consumidor, podrás acudir a los tribunales de tu domicilio cuando la ley te reconozca ese derecho."
     },
     {
       "kind": "heading",
@@ -245,7 +245,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para cualquier duda sobre estos términos, escribe a [EMAIL DE CONTACTO PENDIENTE]. El titular es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+      "text": "Para cualquier duda sobre estos términos, escribe a ifmcode@gmail.com. El titular es Isaac Fernández, con domicilio en Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España."
     },
     {
       "kind": "paragraph",

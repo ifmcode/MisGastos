@@ -3,19 +3,19 @@
   "blocks": [
     {
       "kind": "paragraph",
+      "text": "Android V1 · Versión 1.0"
+    },
+    {
+      "kind": "paragraph",
       "text": "Esta página explica cómo eliminar permanentemente tu cuenta de MisGastos, qué condiciones deben cumplirse, qué se borra y qué se conserva por afectar a otras personas."
     },
     {
       "kind": "paragraph",
-      "text": "Versión: borrador técnico · Última actualización: [FECHA PENDIENTE] · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
-      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español, salvo que la asesoría legal indique otra cosa."
-    },
-    {
-      "kind": "paragraph",
-      "text": "Borrador. Este texto describe el flujo previsto para la V1 de Android y debe confirmarse contra la app publicada y la revisión legal antes de su publicación. Los textos entre corchetes son marcadores de posición."
+      "text": "Idioma. La versión española es la vinculante. La versión inglesa es una traducción para los usuarios que usan la app en inglés. En caso de discrepancia, prevalece el español."
     },
     {
       "kind": "paragraph",
@@ -34,7 +34,7 @@
         "Si eres propietario de un grupo con otras personas, primero debes transferir la propiedad.",
         "Debes volver a autenticarte con contraseña o Google y tener conexión; el flujo no funciona sin conexión ni con cambios pendientes.",
         "Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes y fechas del libro compartido se conservan para los demás participantes y tu identidad se anonimiza como «Usuario eliminado».",
-        "Si no puedes usar la app, puedes solicitar la eliminación por correo a [EMAIL DE CONTACTO PENDIENTE]."
+        "Si no puedes usar la app, puedes solicitar la eliminación por correo a ifmcode@gmail.com."
       ]
     },
     {
@@ -161,12 +161,12 @@
         "Se conservan los importes, fechas y demás datos del libro compartido que necesitan los otros participantes para mantener sus saldos y su historial.",
         "Se eliminan o anonimizan tu perfil, tu perfil público, tu nombre visible y tu identidad descubrible. Aparecerás como «Usuario eliminado».",
         "Se revisan las instantáneas de nombre en la actividad de grupo y las referencias de amistad para que no expongan tu identidad.",
-        "Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. No siempre se pueden borrar de forma fiable sin alterar el registro que ven los demás; la asesoría legal debe confirmar este equilibrio."
+        "Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. No siempre se pueden borrar de forma fiable sin alterar el registro que ven los demás; por eso se conserva el libro compartido y se anonimiza tu identidad."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "La asesoría legal debe confirmar la ponderación entre el derecho de supresión y los derechos e intereses de los demás participantes. La política recomendada es conservar el libro y anonimizar tu identidad, no borrar los registros compartidos."
+      "text": "La ponderación entre el derecho de supresión y los derechos e intereses de los demás participantes se resuelve conservando el libro y anonimizando tu identidad, sin borrar los registros compartidos."
     },
     {
       "kind": "heading",
@@ -190,11 +190,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "Si no puedes acceder a la app o prefieres solicitar la eliminación por correo, escribe desde la dirección registrada en tu cuenta a [EMAIL DE CONTACTO PENDIENTE] con el asunto «Eliminar cuenta de MisGastos» e indica el correo de la cuenta."
+      "text": "Si no puedes acceder a la app o prefieres solicitar la eliminación por correo, escribe desde la dirección registrada en tu cuenta a ifmcode@gmail.com con el asunto «Eliminar cuenta de MisGastos» e indica el correo de la cuenta."
     },
     {
       "kind": "paragraph",
-      "text": "Podemos pedirte información adicional para verificar tu identidad. Se aplican las mismas condiciones de saldos saldados y de propiedad de grupos. No prometemos un plazo concreto en este borrador; la asesoría legal debe fijar el plazo de respuesta y el procedimiento interno."
+      "text": "Podemos pedirte información adicional para verificar tu identidad. Se aplican las mismas condiciones de saldos saldados y de propiedad de grupos. Responderemos en un plazo máximo de un mes desde la verificación de tu identidad, ampliable cuando la complejidad lo justifique."
     },
     {
       "kind": "heading",
@@ -207,7 +207,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Para cualquier duda, escribe a [EMAIL DE CONTACTO PENDIENTE]. El responsable del tratamiento es [TITULAR PENDIENTE], con domicilio en [DOMICILIO PENDIENTE]."
+      "text": "Para cualquier duda, escribe a ifmcode@gmail.com. El responsable del tratamiento es Isaac Fernández, con domicilio en Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España."
     }
   ]
 }
