@@ -1,18 +1,20 @@
 # Google Play Data safety — MisGastos (Android V1)
 
-**Status:** published with the legal pages on 08/12/2026 for **TICKET-083**. The Google
-Play Data safety form is **not submitted yet** and the legal review is still pending.
+**Status:** published with the legal pages on 08/12/2026 for **TICKET-083**. Legal review
+accepted on 09/12/2026. The Google Play Data safety form is **not submitted yet**; the
+declarations and submission are tracked in **TICKET-090**.
 **Source of truth:** `docs/project/tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
-`docs/project/tickets/TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
-`docs/project/development-notes/session-notes/2026-12-08-legal-publication.md`
+`docs/project/tickets/[DONE] TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
+`docs/project/tickets/TICKET-090-PLAY-CONSOLE-DECLARATIONS-AND-SUBMISSION.md`,
+`docs/project/development-notes/session-notes/2026-12-09-legal-review-signoff.md`
 and the privacy policy in this folder.
 **Privacy policy URL:** `https://ifmcode.github.io/MisGastos/legal/privacy-policy.es.html`
 **Account deletion URL:** `https://ifmcode.github.io/MisGastos/legal/account-deletion.es.html`
 
 > **Play Console still pending.** These answers describe the V1 release. Verify every
-> answer against the release build, complete the form and submit it only after the legal
-> review. The published pages already use the real controller data (Isaac Fernández,
-> NIF 44733503K) and the 14+ age policy.
+> answer against the final release build and complete the form in TICKET-090. The legal
+> review was accepted on 09/12/2026. The published pages already use the real controller
+> data (Isaac Fernández, NIF 44733503K) and the 14+ age policy.
 > Google Play changes the Data safety wording and categories from time to time; check the
 > current Console form before entering the values.
 

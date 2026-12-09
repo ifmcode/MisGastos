@@ -4,7 +4,7 @@
 > Status: TICKET-081 `✅ Done (02/12/2026)`; legal publication, owner data, counsel review
 > and Play declarations deferred to TICKET-083.
 > Related: `tickets/[DONE] TICKET-081-LEGAL-PRIVACY-AND-ACCOUNT-DELETION.md`,
-> `tickets/TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
+> `tickets/[DONE] TICKET-083-FUTURE-LEGAL-PUBLICATION-AND-REVIEW.md`,
 > [`2026-12-01-legal-privacy-and-account-deletion-implementation.md`](2026-12-01-legal-privacy-and-account-deletion-implementation.md),
 > [`2026-12-02-account-deletion-own-group-nets.md`](2026-12-02-account-deletion-own-group-nets.md).
 

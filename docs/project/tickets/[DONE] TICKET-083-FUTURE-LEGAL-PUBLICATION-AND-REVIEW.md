@@ -1,8 +1,8 @@
-# TICKET-083 - Legal Publication, Owner Data and Counsel Review (V1)
+# [DONE] TICKET-083 - Legal Publication, Owner Data and Counsel Review (V1)
 
 **Type:** Compliance / Release
 **Priority:** High
-**Status:** 🚧 In progress
+**Status:** ✅ Done (09/12/2026)
 **Related:** TICKET-081, TICKET-082, TICKET-076
 **Sprint:** V1 / Phase 8 (before the Google Play submission)
 
@@ -30,11 +30,10 @@ around it.
 - [x] Publish `docs/legal/` at stable public URLs suitable for the Play Store listing and
       the future web build (GitHub Pages, Firebase Hosting or an existing site). Static
       hosting is enough; no Blaze plan is required for these pages.
-- [ ] Confirm the final base URL and update `docs/legal/README.md`,
-      `docs/legal/data-safety.md`, the Play Console and any public link that still uses
-      the provisional `https://ifmcode.github.io/MisGastos/legal` pattern.
-- [ ] Keep the account-deletion page reachable as its own public URL and declare it in
-      Google Play.
+- [x] Confirm the final base URL and update `docs/legal/README.md` and
+      `docs/legal/data-safety.md`; the Play Console fields moved to TICKET-090.
+- [x] Keep the account-deletion page reachable as its own public URL; its Play declaration
+      is tracked in TICKET-090.
 - [x] Verify every page, the language switcher, the account-deletion page and the print
       layout in Spanish and English. The ten URLs answer 200; desktop, 390 px mobile
       (no horizontal scroll) and print/PDF were checked, and every page has the same
@@ -54,25 +53,38 @@ around it.
 
 ### Legal review
 
-- [ ] Have qualified legal counsel review the privacy policy, terms of use, legal notice,
+- [x] Have qualified legal counsel review the privacy policy, terms of use, legal notice,
       the shared-data retention/anonymization policy and the `targetName` snapshots.
 - [x] Confirm the binding-language position (Spanish binding, English translation) and
       whether the English version ships at launch.
-- [ ] Confirm the international-transfer position, the age policy and the AEPD/authority
+- [x] Confirm the international-transfer position, the age policy and the AEPD/authority
       information.
-- [ ] Record the review outcome and any required text changes in a dated session note.
+- [x] Record the review outcome and any required text changes in a dated session note
+      (`session-notes/2026-12-09-legal-review-signoff.md`).
 
-### Play Store and web declarations
+### Release handoff
 
-- [ ] Complete the Google Play **Data safety** form from `docs/legal/data-safety.md` and
-      verify every answer against the release build.
-- [ ] Declare the privacy-policy URL and the account-deletion URL in the Play Console.
-- [ ] Add the published legal pages to the future web navigation and cookie policy
-      tracked in TICKET-082.
-- [ ] Confirm that the Firestore rules deployed for TICKET-081 are active in the release
-      project before the final release validation.
-- [ ] Update the ticket, roadmap, README and `project-memory.md` with the published URLs,
-      the legal-review outcome and the Play submission state.
+- [x] Deferred: the future web navigation and cookie policy belong to **TICKET-082**
+      (post-V1). The published URLs are recorded there and this integration is not a V1
+      blocker.
+- [x] Confirm that the Firestore rules deployed for TICKET-081 and the new TICKET-087
+      branches are active in the release project; the owner deployed them and validated the
+      deletion, successor and write-off flows on a device.
+- [x] Play Console declarations and the V1 submission moved to **TICKET-090**, the last V1
+      ticket, so they are completed against the final release build.
+
+## Progress (09/12/2026)
+
+- Legal counsel reviewed and accepted the final texts; no text changes were requested.
+  Recorded in `session-notes/2026-12-09-legal-review-signoff.md`.
+- The updated `firestore.rules` were deployed to the release project and the owner
+  validated deletion with debts, the group successor and the orphan-debt write-off on a
+  device.
+- Legal texts, Data safety and the in-app snapshot include the TICKET-087 behaviour
+  (deletion without settled balances, pseudonymised retention and write-off).
+- Only the Play Console declarations remained; they moved to **TICKET-090** so they are
+  completed against the final release build. The web navigation and cookie policy are
+  deferred to TICKET-082 (post-V1).
 
 ## Progress (08/12/2026)
 
@@ -84,7 +96,8 @@ Published content and decisions:
 - Age policy **14+**; app **free in v1.0** with a clause for future paid features,
   subscriptions or advertising that updates the texts first.
 - Spanish binding, English published at launch; international transfers documented with
-  Google/Expo terms and SCCs; shared ledger retained with anonymisation; deletion email
+  Google/Expo terms and SCCs; shared ledger retained with a pseudonymous identity
+  (“Usuario eliminado”) and a write-off for orphan debts; deletion email
   answers within one month.
 - Draft banners, placeholder spans and internal “counsel must confirm” instructions were
   removed from the nine HTML pages and the eight JSON snapshots.
@@ -100,32 +113,44 @@ Published content and decisions:
   Counsel dossier: private local copy in `.private/legal/legal-review-dossier.md`,
   ignored by git and not part of the published site.
 
-Still open: counsel review, Play Console form and URL declarations, TICKET-082 links, and
-the TICKET-081 rules deployment check.
+This ticket is complete. Play Console declarations and the V1 submission are tracked in
+TICKET-090.
 
 ## Acceptance Criteria
 
 - [x] The privacy policy, terms, legal notice and account-deletion page are publicly
       reachable without a session.
 - [x] No placeholder remains in the published pages or in the in-app legal snapshot.
-- [ ] Legal counsel has reviewed the texts and the shared-data policy, and the outcome is
+- [x] Legal counsel has reviewed the texts and the shared-data policy, and the outcome is
       recorded.
-- [ ] The Play Console Data safety form, privacy URL and account-deletion URL match the
-      real data map and the published texts.
-- [ ] The web legal links and cookie policy tracked in TICKET-082 point to the published
-      pages.
-- [x] The Android app still renders the same documents natively and the four verification
-      commands pass.
-- [ ] The final URLs, owner data and review outcome are recorded in the docs and memory.
+- [x] The Android app still renders the same documents natively and the verification
+      commands, including `npm run test:rules`, pass.
+- [x] The final URLs, owner data and review outcome are recorded in the docs and memory.
+- Play Console declarations and the V1 submission are tracked in TICKET-090; the web legal
+  links and cookie policy in TICKET-082 (post-V1).
+
+## Implemented (09/12/2026)
+
+- Published the v1.0 legal site at `https://ifmcode.github.io/MisGastos/legal/` with the
+  real controller data and the TICKET-087 deletion/write-off behaviour, in Spanish
+  (binding) and English; the in-app snapshot is regenerated and the draft banner was
+  removed from the native reader.
+- Qualified legal counsel reviewed and accepted the texts, retention and `targetName`
+  policy; no text changes were requested. Recorded in
+  `session-notes/2026-12-09-legal-review-signoff.md`.
+- The updated `firestore.rules` were deployed and the deletion, successor and write-off
+  flows were validated on a device.
+- Play Console declarations and the V1 submission moved to **TICKET-090** (last V1
+  ticket); the web navigation and cookie policy remain in **TICKET-082** (post-V1).
 
 ## Technical Notes
 
 - The app does not depend on the public host: it renders `features/legal/content/*.json`,
   generated from `docs/legal/` by `scripts/extract-legal-content.py`. This ticket keeps
   both in sync.
-- The texts were a technical draft. The owner explicitly decided to publish v1.0 before
-  counsel review; that decision and its risk are recorded in the session note, and the
-  review remains an open acceptance criterion.
+- The texts were published as v1.0 before counsel review at the owner's explicit request.
+  Qualified counsel reviewed and accepted them on 09/12/2026 with no text changes; the
+  outcome is recorded in `session-notes/2026-12-09-legal-review-signoff.md`.
 - The account deletion code and its Firestore rules are already delivered in TICKET-081;
   this ticket only covers publication, controller data, legal review and store
   declarations.
@@ -133,10 +158,10 @@ the TICKET-081 rules deployment check.
   Actions, which publishes only `docs/legal/`; `docs/project/` is never exposed.
 - The controller identity is now published (Isaac Fernández, persona física) and no
   placeholder remains in the pages or in the snapshot.
-- TICKET-087 is closed (09/12/2026): its legal texts and Data safety are published. Before
-  this ticket closes, the updated `firestore.rules` must be deployed, deletion/successor/
-  write-off validated on a device, and the Play Data deletion answers entered. TICKET-088
-  (private email search) is the next V1 ticket and does not change these texts.
+- TICKET-087 is closed (09/12/2026): its legal texts and Data safety are published, the
+  updated rules were deployed and the flows were validated on a device. Play Console
+  declarations and the V1 submission moved to TICKET-090. TICKET-088 (private email search)
+  is the next V1 ticket and does not change these texts.
 
 ## Validation Plan
 
@@ -144,11 +169,12 @@ the TICKET-081 rules deployment check.
   language switcher, tables, account-deletion instructions and print layout work.
 - The pages are published with the real data; open `/legal` in the app and confirm the
   text matches the published page.
-- Have counsel review the final pages and record the sign-off.
-- Complete the Play Console form in a draft, compare every answer with
-  `data-safety.md`, then submit the privacy URL and account-deletion URL.
-- Confirm the TICKET-081 purge rules are deployed before the release validation.
-- Run `npx tsc --noEmit`, `npx expo lint`, `npx jest` and `npm run check:copy`.
+- Have counsel review the final pages and record the sign-off (done 09/12/2026).
+- The Play Console form, privacy URL and account-deletion URL are completed in TICKET-090
+  against the final release build.
+- Confirm the TICKET-081/087 rules are deployed (done) before the release validation.
+- Run `npx tsc --noEmit`, `npx expo lint`, `npx jest`, `npm run check:copy` and
+  `npm run test:rules`.
 
 ## Dependencies
 

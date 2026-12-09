@@ -5,14 +5,14 @@ Static legal site for MisGastos, prepared for **TICKET-081** and published under
 privacy policy, terms of use, legal notice and the public account-deletion page in
 Spanish and English, plus the Play **Data safety** mapping.
 
-> **Status: published as version 1.0 on 08/12/2026; legal review pending.**
-> The controller is **Isaac Fernández** (persona física, NIF 44733503K). The owner
-> explicitly decided to publish the v1.0 texts before qualified legal counsel reviews
-> them; that review is still open in **TICKET-083** and its outcome will be recorded in
-> a dated session note. The pages are live at `https://ifmcode.github.io/MisGastos/legal/`
-> after activating GitHub Pages with **Settings → Pages → Source: GitHub Actions**. The
-> app bundles the same texts as native readers and does **not** depend on this static
-> site being published to show the documents.
+> **Status: published as version 1.0; legal review accepted on 09/12/2026.**
+> The controller is **Isaac Fernández** (persona física, NIF 44733503K). Qualified legal
+> counsel reviewed and accepted the published texts, the shared-data retention and the
+> `targetName` policy, with no text changes requested. The pages are live at
+> `https://ifmcode.github.io/MisGastos/legal/` from GitHub Actions. The Google Play
+> declarations and the V1 submission are tracked in **TICKET-090**. The app bundles the
+> same texts as native readers and does **not** depend on this static site being published
+> to show the documents.
 
 ## Contents
 
@@ -231,7 +231,7 @@ the Play Console declarations are **not** done yet.
 2. Confirm the account-deletion declaration is saved.
 3. Review the store listing for claims that the app does not support (bank connection,
    real money movement, payments, analytics, ads, crash reporting).
-4. Submit only after the legal review.
+4. Submit after the final release build and the Play Console declarations (TICKET-090).
 
 ## Review checklist
 
@@ -242,10 +242,10 @@ Use this list before publishing or submitting to Play.
 - [x] Replaced `[TITULAR PENDIENTE]`, `[NIF/CIF PENDIENTE]`, `[DOMICILIO PENDIENTE]`,
       `[EMAIL DE CONTACTO PENDIENTE]` and `[JURISDICCIÓN PENDIENTE]` in every page.
 - [x] Replaced `[FECHA PENDIENTE]` with 08/12/2026 and keep it updated.
-- [ ] Qualified legal counsel has reviewed the privacy policy, terms, legal notice and
+- [x] Qualified legal counsel has reviewed the privacy policy, terms, legal notice and
       account-deletion page, including the shared-data retention and the international
-      transfer wording. The review dossier is kept as a private local copy, outside the
-      public repository.
+      transfer wording. Accepted on 09/12/2026 with no text changes; see
+      `docs/project/development-notes/session-notes/2026-12-09-legal-review-signoff.md`.
 - [x] The owner has confirmed the age policy: **14+**, with authorisation from a legal
       representative for users under 18.
 - [x] The owner has confirmed that v1.0 is free; paid features, subscriptions or
@@ -327,7 +327,7 @@ info.
 | Price / free / in-app purchases | Free in v1.0; future paid features require a prior text update |
 | Hosting choice | **GitHub Pages via GitHub Actions**, only `docs/legal/` |
 | Final public URLs and custom domain | GitHub Pages URLs; no custom domain |
-| Legal counsel review | **Pending** (published before review at the owner's explicit request) |
+| Legal counsel review | **Accepted 09/12/2026** (no text changes) |
 | Shared-ledger retention and `targetName` decision | Policy set: retain the ledger and anonymise the user; counsel to confirm |
 | Data protection officer | Not named in the texts; counsel to confirm |
 | English version at launch | **Published** |
@@ -355,7 +355,7 @@ info.
 - It does not modify application source, tests, Firestore rules or `firebase.json`.
 - It does not complete or submit the Google Play Console form; that remains a manual
   owner action.
-- It does not replace legal review. The texts were published before counsel review at
-  the owner's explicit request, and the review is still open in TICKET-083.
+- It does not replace legal review. The texts were reviewed and accepted by qualified
+  counsel on 09/12/2026; the Play declarations and submission are tracked in TICKET-090.
 - It does not switch the app, the deletion logic or the Firestore rules to a different
   controller identity.
