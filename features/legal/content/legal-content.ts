@@ -12,7 +12,7 @@ import termsEn from "./terms.en.json";
 import termsEs from "./terms.es.json";
 
 /**
- * Snapshot of the public drafts bundled with the app. The app never depends on
+ * Snapshot of the public documents bundled with the app. The app never depends on
  * the static site being published, so the documents are readable offline and
  * on a device without a browser.
  */

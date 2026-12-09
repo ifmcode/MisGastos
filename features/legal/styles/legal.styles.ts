@@ -115,12 +115,6 @@ export const legalStyles = StyleSheet.create({
   identityRow: {
     gap: 2,
   },
-  draftCard: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
-    gap: 4,
-  },
 
   hubLink: {
     flexDirection: "row",

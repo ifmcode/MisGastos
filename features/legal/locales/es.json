@@ -49,10 +49,6 @@
     "termsAccessibility": "Abrir los términos de uso en el navegador",
     "hint": "Muestra el documento dentro de la app."
   },
-  "draft": {
-    "title": "Borrador técnico",
-    "body": "Este documento no es asesoramiento jurídico y está pendiente de revisión por asesoría legal cualificada. Los datos entre corchetes son marcadores de posición."
-  },
   "documentNotFound": {
     "title": "Documento no encontrado",
     "body": "Este documento legal no está disponible en esta versión de la app."

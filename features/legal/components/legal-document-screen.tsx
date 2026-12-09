@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/themed-text";
@@ -23,7 +23,7 @@ function readDocumentId(value: string | string[] | undefined): LegalDocumentId |
   );
 }
 
-/** Native reader for one bundled legal draft; it needs no network. */
+/** Native reader for one bundled legal document; it needs no network. */
 export function LegalDocumentScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -50,26 +50,6 @@ export function LegalDocumentScreen() {
           title={document?.title ?? t("documentNotFound.title")}
           onBack={() => router.back()}
         />
-
-        <View
-          style={[
-            styles.draftCard,
-            {
-              borderColor: theme.warning,
-              backgroundColor: theme.warningSurface,
-            },
-          ]}
-        >
-          <ThemedText
-            type="defaultSemiBold"
-            style={{ color: theme.warningText }}
-          >
-            {t("draft.title")}
-          </ThemedText>
-          <ThemedText style={[styles.cardBody, { color: theme.warningText }]}>
-            {t("draft.body")}
-          </ThemedText>
-        </View>
 
         {document ? (
           <LegalDocumentBody blocks={document.blocks} />

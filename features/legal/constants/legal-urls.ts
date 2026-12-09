@@ -36,7 +36,7 @@ export function resolveLegalBaseUrl(value: string | undefined): string {
 
 /**
  * Public URL base for the Play Store listing and the static site. The in-app
- * reader renders the bundled drafts and does not depend on this host.
+ * reader renders the bundled documents and does not depend on this host.
  */
 export const LEGAL_BASE_URL = resolveLegalBaseUrl(
   process.env.EXPO_PUBLIC_LEGAL_BASE_URL,

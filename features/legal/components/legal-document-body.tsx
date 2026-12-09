@@ -10,7 +10,7 @@ export interface LegalDocumentBodyProps {
   blocks: readonly LegalBlock[];
 }
 
-/** Renders the structured legal draft with native text, lists and tables. */
+/** Renders the structured legal document with native text, lists and tables. */
 export function LegalDocumentBody({ blocks }: LegalDocumentBodyProps) {
   const theme = useFormTheme();
   const bodyColor = { color: theme.text };

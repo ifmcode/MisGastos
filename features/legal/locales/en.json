@@ -49,10 +49,6 @@
     "termsAccessibility": "Open the terms of use in the browser",
     "hint": "Shows the document inside the app."
   },
-  "draft": {
-    "title": "Technical draft",
-    "body": "This document is not legal advice and is pending review by qualified legal counsel. Text in brackets is a placeholder."
-  },
   "documentNotFound": {
     "title": "Document not found",
     "body": "This legal document is not available in this app version."
