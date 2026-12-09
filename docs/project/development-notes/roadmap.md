@@ -16,11 +16,12 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-083 - Legal publication, owner data, counsel review and Play declarations
+- **Current ticket:** TICKET-087 - Account deletion without settled balances
 - **Status:** 🚧 In progress
 - **Last completed:** TICKET-086 - Login password visibility toggle (06/12/2026)
-- **Queued:** TICKET-074, TICKET-040
-- **Next:** TICKET-083
+- **Open:** TICKET-083 - Legal publication (published; counsel review and Play Console pending)
+- **Queued:** TICKET-088, TICKET-074, TICKET-040
+- **Next:** TICKET-087
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -31,7 +32,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 | **M3 - Social and platform** | Architecture spike, friends, shared expenses, balances, groups and group history | 4-6 | ✅ Done |
 | **M4 - Offline and V1 closeout** | Offline-first implementation and V1 closeout: pull-to-refresh removal, wallet ordering, push notifications, data migration, legal publication, integral visual redesign and Storybook | 7-8 | 🚧 In progress |
 
-**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-086 (login password visibility) → TICKET-083 (legal publication and Play declarations) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
+**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-086 (login password visibility) → TICKET-083 (legal publication and Play declarations; pages published, counsel/Play open) → TICKET-087 (GDPR deletion without settled balances) → TICKET-088 (private email search) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook); V1 ships when TICKET-040 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
 
 ## Phase Overview
 | Phase | Theme | Status |
@@ -199,7 +200,9 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-013 data export as an XLSX workbook (plus a PDF only if the spike passes) and the shared migration layout ✅ 03/12/2026
 - [x] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`) ✅ 03/12/2026
 - [x] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083) ✅ 06/12/2026
-- [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations
+- [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations (pages published 08/12/2026; counsel and Play open)
+- [ ] TICKET-087 account deletion without settled balances, successor choice and orphan-debt closure
+- [ ] TICKET-088 private email search without bulk profile listing
 - [ ] TICKET-074 integral visual redesign and UX alignment
 - [ ] TICKET-040 Storybook component catalog (V1 ships when this closes)
 - These are the remaining V1 items, in this order. TICKET-074 is the penultimate and TICKET-040 the last.
@@ -216,6 +219,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [ ] TICKET-054 Google Drive backup and restore
 - [ ] TICKET-076 web offline mode
 - [ ] TICKET-082 web privacy, cookies and consent (after TICKET-076)
+- [ ] TICKET-089 friend code and email visibility preference (after V1)
 - [ ] TICKET-077 editable group-expense conflicts from the sync center
 - [ ] TICKET-078 FullStory session replay and product analytics (after the visual redesign and Storybook)
 - [ ] TICKET-079 Chromatic visual regression on every commit (after Storybook; needs Storybook v9+)

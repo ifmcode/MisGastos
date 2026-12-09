@@ -55,7 +55,8 @@ Available:
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "test:ci": "jest --coverage --watchAll=false --runInBand"
+    "test:ci": "jest --coverage --watchAll=false --runInBand",
+    "test:rules": "bash scripts/test-rules.sh"
   }
 }
 ```
@@ -101,12 +102,25 @@ Run `npm run check:copy` before finishing any UI change. The script parses TSX w
 
 Translation tests also enforce `es`/`en` key parity and the missing-key fallback; see `shared/i18n/__tests__/resources.test.ts`.
 
+## 8.2 Firestore Rules Tests
+
+`test/rules/**` runs against the Firestore emulator with `@firebase/rules-unit-testing`.
+Run `npm run test:rules`; `scripts/test-rules.sh` prefers Homebrew JDK 21 when the active
+Java is older (firebase-tools 15 requires 21+), starts the emulator, runs Jest with
+`jest.rules.config.js` and shuts it down. The plain `npm test` ignores `test/rules`, so
+unit tests never need an emulator.
+
+Cover the new branches whenever a rule changes: allowed and denied writes, ownership and
+membership, immutable fields and legacy documents. `firebase deploy --only
+firestore:rules --dry-run` only compiles the file; it does not test access.
+
 ## 9. Checklist
 - [ ] Critical logic covered
 - [ ] Edge cases (0, negative, insufficient balance)
 - [ ] Errors handled
 - [ ] Isolated mocks
 - [ ] Coverage >= 90%
+- [ ] Rules changed: `npm run test:rules` and the dry-run pass
 - [ ] Fast tests
 
 ## 10. Visual Checks

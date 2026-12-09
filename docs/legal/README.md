@@ -22,7 +22,7 @@ Spanish and English, plus the Play **Data safety** mapping.
 | `privacy-policy.es.html` / `.en.html` | Privacy policy: controller, purposes, legal bases, data map, recipients, transfers, retention, security, rights, age, cookies and contact. |
 | `terms.es.html` / `.en.html` | Terms of use: service, account, acceptable use, financial disclaimer, shared data, availability, liability, IP, termination, jurisdiction. |
 | `legal-notice.es.html` / `.en.html` | Legal notice: controller details, purpose, IP, liability, links, data protection, cookies, jurisdiction. |
-| `account-deletion.es.html` / `.en.html` | Public account-deletion page for the Play declaration: app path, settled-balance rule, ownership blocker, reauthentication, online-only, deletion order, shared-data policy and email fallback. |
+| `account-deletion.es.html` / `.en.html` | Public account-deletion page for the Play declaration: app path, deletion without settling debts, group successor, write-off, reauthentication, online-only, deletion order, shared-data policy and email fallback. |
 | `legal.css` | Self-contained responsive, accessible, print-friendly stylesheet. No external fonts, images, scripts or trackers. |
 | `data-safety.md` | Google Play Data safety answers mapped to the real data model, with the exact deletion and encryption answers. |
 | `README.md` | This file: publishing steps, URL patterns, review checklist, Play steps and published controller data. |
@@ -201,12 +201,13 @@ the Play Console declarations are **not** done yet.
    `https://ifmcode.github.io/MisGastos/legal/account-deletion.es.html`
    (or the Firebase Hosting equivalent).
 4. Describe the in-app path: **Ajustes → Eliminar cuenta**.
-5. State that deletion requires every 1:1 friend balance and the user's own net in
-   every group to be zero in every currency, that debts between other members do not
-   block it, that a group owner must transfer ownership first, that the flow requires
-   reauthentication and is online-only, and that shared ledger amounts and dates are
-   retained for the other participants while the deleted user is anonymised as
-   “Usuario eliminado”.
+5. State that deletion is available with pending 1:1 or group balances, that no
+   settled-balance condition applies, that a group owner chooses a successor and the
+   ownership is transferred before leaving, that the flow requires reauthentication and
+   is online-only, and that shared ledger amounts and dates are retained for the other
+   participants while the deleted user's identity is replaced with “Usuario eliminado”
+   (the free-text notes may remain as personal data). Mention that the affected
+   participant can close an orphan balance with a write-off.
 6. Provide the email fallback: `ifmcode@gmail.com`.
 7. Do not claim that all data is deleted immediately if the shared-ledger retention
    remains in the policy.
@@ -266,9 +267,9 @@ Use this list before publishing or submitting to Play.
       bank connections or real money movement.
 - [ ] The push section says notifications are transactional, optional, consent-based and
       that no marketing is sent in V1.
-- [ ] The deletion page states the exact path, the settled definition, the group-owner
-      blocker, reauthentication, online-only, the deletion order, the shared-data policy
-      and the email fallback.
+- [ ] The deletion page states the exact path, the no-settled-balance rule, the group
+      successor and write-off, the reauthentication, the online-only condition, the
+      deletion order, the shared-data policy and the email fallback.
 - [ ] The legal notice, privacy policy and terms link to each other and back to the
       index.
 
