@@ -46,7 +46,11 @@ export class CachedGroupsRepository
       return groups;
     } catch (error) {
       const cached = await readCachedGroups(memberId);
-      if (cached) return cached;
+      // An empty cached list is not evidence that the account has no groups: it
+      // is usually a cold or stale cache. Returning it would hide a remote
+      // failure and make existing groups look deleted, so only a non-empty
+      // cache is served offline and the error otherwise reaches the screen.
+      if (cached && cached.length > 0) return cached;
       throw error;
     }
   }

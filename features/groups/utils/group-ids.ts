@@ -25,6 +25,14 @@ export function createGroupDocumentId(
   return `${owner}${GROUP_ID_SEPARATOR}${random}`;
 }
 
+/** Original creator encoded in an owner-namespaced group id, or an empty string. */
+export function readGroupDocumentOwner(groupId: unknown): string {
+  const group = readIdPart(groupId);
+  const separator = group.indexOf(GROUP_ID_SEPARATOR);
+
+  return separator > 0 ? group.slice(0, separator) : "";
+}
+
 /** Mirrors `isOwnedGroupId` in `firestore.rules`, so a bad id is dropped. */
 export function groupIdBelongsToOwner(
   groupId: unknown,

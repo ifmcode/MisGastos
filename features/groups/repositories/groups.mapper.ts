@@ -7,7 +7,7 @@ import {
   type Group,
   type GroupInvitation,
 } from "../types/group.types";
-import { createGroupInvitationId, groupIdBelongsToOwner } from "../utils/group-ids";
+import { createGroupInvitationId, groupIdBelongsToOwner, readGroupDocumentOwner } from "../utils/group-ids";
 import {
   readDescription,
   readJoinCode,
@@ -36,9 +36,13 @@ export function mapGroupDocument(
   const groupId = readText(id);
   const ownerId = readText(data.ownerId);
   const storedCreatedBy = data.createdBy;
+  // A pre-TICKET-068 group has no stored creator. Its owner-namespaced id keeps
+  // the original creator, so reconstruct it from the prefix instead of falling
+  // back to `ownerId`: after a transfer the two legitimately differ and using
+  // the new owner would drop the whole record.
   const createdBy =
     storedCreatedBy === null || storedCreatedBy === undefined
-      ? ownerId
+      ? readGroupDocumentOwner(groupId)
       : readText(storedCreatedBy);
   const memberIds = readStringList(data.memberIds);
   const name = readText(data.name);

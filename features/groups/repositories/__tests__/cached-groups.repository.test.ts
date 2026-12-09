@@ -139,6 +139,16 @@ describe("groups social cache", () => {
     ]);
   });
 
+  it("does not hide a remote failure behind an empty cached list", async () => {
+    const getGroups = jest.fn<() => Promise<unknown>>();
+    getGroups.mockResolvedValueOnce([]);
+    getGroups.mockRejectedValueOnce(new Error("offline"));
+    const repository = new CachedGroupsRepository(remote({ getGroups }));
+
+    await expect(repository.getGroups(OWNER)).resolves.toEqual([]);
+    await expect(repository.getGroups(OWNER)).rejects.toThrow("offline");
+  });
+
   it("returns empty invitations offline when nothing was cached", async () => {
     const repository = new CachedGroupsRepository(
       remote({

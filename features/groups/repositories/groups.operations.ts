@@ -1,4 +1,12 @@
-import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  getDocsFromServer,
+  query,
+  where,
+} from "firebase/firestore";
 
 import { db } from "@/lib/firebase";
 import { assertServerSnapshot } from "@/shared/lib/local-db/offline-read";
@@ -51,7 +59,7 @@ export async function getGroupOperation(
 export async function getGroupsOperation(
   memberId: string,
 ): Promise<Group[]> {
-  const snapshot = await getDocs(
+  const snapshot = await getDocsFromServer(
     query(
       collection(db, GROUPS_COLLECTION),
       where("memberIds", "array-contains", memberId),
@@ -68,6 +76,7 @@ export async function getGroupsOperation(
     );
     if (group) groups.push(group);
   }
+
 
   return groups;
 }

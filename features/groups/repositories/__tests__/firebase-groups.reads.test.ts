@@ -42,6 +42,33 @@ describe("FirebaseGroupsRepository group reads", () => {
     expect(groups.map((group) => group.id)).toEqual([GROUP_ID]);
   });
 
+  it("keeps a transferred legacy group without createdBy", async () => {
+    const legacyId = "user-a__group-2";
+    const legacy = {
+      ...GROUP_DOCUMENT,
+      ownerId: "user-b",
+      memberIds: ["user-b", "user-a"],
+    } as Record<string, unknown>;
+    delete legacy.createdBy;
+
+    mockGetDocs.mockResolvedValue(
+      querySnapshot([
+        { id: GROUP_ID, data: () => GROUP_DOCUMENT },
+        { id: legacyId, data: () => legacy },
+      ]),
+    );
+
+    const groups = await repository().getGroups("user-a");
+
+    expect(groups.map((group) => group.id)).toEqual([GROUP_ID, legacyId]);
+    expect(groups[1]).toMatchObject({
+      id: legacyId,
+      ownerId: "user-b",
+      createdBy: "user-a",
+      memberIds: ["user-b", "user-a"],
+    });
+  });
+
   it("reads one group and maps a missing document to null", async () => {
     mockGetDoc.mockResolvedValue(documentSnapshot(GROUP_ID, GROUP_DOCUMENT));
 

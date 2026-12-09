@@ -128,8 +128,11 @@ describe("mapGroupDocument", () => {
     expect(group?.joinCode).toBeNull();
   });
 
-  it("drops a group whose id is not owner-namespaced", () => {    expect(mapGroupDocument("group-1", groupData)).toBeNull();
-    expect(mapGroupDocument("user-b__group-1", groupData)).toBeNull();
+  it("drops a group whose id does not belong to the stored creator", () => {
+    expect(mapGroupDocument("group-1", groupData)).toBeNull();
+    expect(
+      mapGroupDocument("user-b__group-1", { ...groupData, createdBy: "user-a" }),
+    ).toBeNull();
     expect(mapGroupDocument("user-a_group-1", groupData)).toBeNull();
     expect(mapGroupDocument("user-a__", groupData)).toBeNull();
   });
@@ -161,7 +164,7 @@ describe("mapGroupDocument", () => {
     ).toBeNull();
   });
 
-  it("falls back to ownerId only when createdBy is absent", () => {
+  it("reconstructs the original creator from the id prefix when createdBy is absent", () => {
     const legacy = { ...groupData };
     delete legacy.createdBy;
 
@@ -169,6 +172,19 @@ describe("mapGroupDocument", () => {
     expect(
       mapGroupDocument(GROUP_ID, { ...groupData, createdBy: null })?.createdBy,
     ).toBe("user-a");
+
+    // A legacy group transferred before it ever stored `createdBy` must survive:
+    // the owner moved to user-b, but the id prefix still names the creator.
+    const transferredLegacy = {
+      ...legacy,
+      ownerId: "user-b",
+      memberIds: ["user-b", "user-a"],
+    };
+    expect(mapGroupDocument(GROUP_ID, transferredLegacy)).toMatchObject({
+      ownerId: "user-b",
+      createdBy: "user-a",
+      memberIds: ["user-b", "user-a"],
+    });
   });
 
   it("drops a document the rules would not accept", () => {

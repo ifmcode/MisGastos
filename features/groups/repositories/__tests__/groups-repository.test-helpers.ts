@@ -33,6 +33,7 @@ export const mockTransactionSet = jest.fn((..._args: unknown[]) => undefined);
 jest.mock("firebase/firestore", () => ({
   getDoc: (...args: unknown[]) => mockGetDoc(...args),
   getDocs: (...args: unknown[]) => mockGetDocs(...args),
+  getDocsFromServer: (...args: unknown[]) => mockGetDocs(...args),
   setDoc: (...args: unknown[]) => mockSetDoc(...args),
   updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
   doc: (...args: unknown[]) => mockDoc(...args),
