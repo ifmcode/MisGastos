@@ -97,6 +97,7 @@ export function groupSettlementDocument(overrides: Record<string, unknown> = {})
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     ...overrides,
   };
 }

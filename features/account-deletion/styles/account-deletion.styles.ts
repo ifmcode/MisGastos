@@ -59,34 +59,9 @@ export const accountDeletionStyles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 24,
   },
-  blockerRow: {
-    gap: 10,
-  },
-  blockerMain: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 12,
-  },
-  blockerContent: {
-    flex: 1,
-    gap: 2,
-  },
-  actionColumn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  blockerName: {
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  blockerMeta: {
+  fieldLabel: {
     fontSize: 13,
     lineHeight: 18,
-  },
-  actionText: {
-    fontSize: 14,
-    fontWeight: "600",
   },
   readyCard: {
     flexDirection: "row",

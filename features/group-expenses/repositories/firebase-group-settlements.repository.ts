@@ -31,7 +31,7 @@ export class FirebaseGroupSettlementsRepository
 
   createGroupSettlement(
     dto: CreateGroupSettlementDto,
-    notification: GroupSettlementNotificationBuilder,
+    notification?: GroupSettlementNotificationBuilder,
   ): Promise<GroupSettlement> {
     return createGroupSettlementOperation(dto, notification);
   }

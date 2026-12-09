@@ -11,6 +11,9 @@
   "debtSettle": "Settle",
   "debtSettleAccessibility": "Settle the debt: {{from}} owes {{amount}} to {{to}}",
   "debtSettleHint": "Opens the form to settle all or part of this debt.",
+  "debtWriteOff": "Close balance",
+  "debtWriteOffAccessibility": "Close the pending balance: {{from}} owes {{amount}} to {{to}} with a deleted account",
+  "debtWriteOffHint": "No money moves; it closes the debt with an account that no longer exists.",
   "balances": {
     "settle": "Settle debts",
     "settleAccessibility": "Settle the group debts",
@@ -22,6 +25,9 @@
     "listAccessibility": "Group debts",
     "direct": "Direct debts",
     "simplified": "Simplified debts",
+    "orphanTitle": "Balances with deleted accounts",
+    "orphanMessage": "These direct debts cannot be settled because the other person no longer has an account. You can close them without moving money.",
+    "orphanListAccessibility": "Debts with deleted accounts",
     "empty": "There are no pending debts in this group."
   },
   "youAreOwed": "You are owed {{amount}}",

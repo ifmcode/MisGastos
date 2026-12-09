@@ -20,6 +20,9 @@ describe("getGroupSettlementErrorCopyKey", () => {
 
   it("keeps the settlement and shared codes unchanged", () => {
     expect(getGroupSettlementErrorCopyKey("NO_DEBT")).toBe("NO_DEBT");
+    expect(getGroupSettlementErrorCopyKey("WRITE_OFF_NOT_ALLOWED")).toBe(
+      "WRITE_OFF_NOT_ALLOWED",
+    );
     expect(getGroupSettlementErrorCopyKey("AMOUNT_LOCKED")).toBe(
       "AMOUNT_LOCKED",
     );

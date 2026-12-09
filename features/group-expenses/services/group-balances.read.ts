@@ -18,10 +18,11 @@ import {
 import { toGroupSettlementLedgerEntry } from "./group-settlement-debt";
 
 /**
- * Member-only balances of one group: the raw nets plus the transfer view chosen
- * by `group.simplifyDebts`. Soft-deleted expenses and settlements are filtered
- * by the engine; the settlement rows are mapped to the structural ledger entry
- * so the Phase A engine never imports the settlement module.
+ * Member-only balances of one group: the raw nets plus both transfer views —
+ * `debts` follows `group.simplifyDebts` and `directDebts` is always the stored
+ * pair ledger. Soft-deleted expenses and settlements are filtered by the
+ * engine; the settlement rows are mapped to the structural ledger entry so the
+ * Phase A engine never imports the settlement module.
  */
 export async function loadGroupBalances(
   repository: IGroupExpensesRepository,

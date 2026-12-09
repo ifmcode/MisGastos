@@ -1,8 +1,12 @@
 import type { Friend } from "@/features/friends/types/friend.types";
-import type { FriendDetailHeader } from "@/features/friends/utils/friend-detail";
+import type {
+  FriendDetailBalanceLine,
+  FriendDetailHeader,
+} from "@/features/friends/utils/friend-detail";
 import type { SharedExpenseEditorController } from "@/features/shared-expenses/hooks/use-shared-expense-editor";
 
 import type { FriendRemovalController } from "../hooks/use-friend-removal";
+import type { FriendWriteOffController } from "../hooks/use-friend-write-off";
 import type { FriendTimelineEntry } from "../utils/friend-timeline";
 
 export type FriendDetailStatus = "loading" | "error" | "missing" | "ready";
@@ -38,4 +42,8 @@ export interface FriendDetailScreenController {
   removalError: string | null;
   editor: SharedExpenseEditorController;
   removal: FriendRemovalController;
+  /** Pending orphan debts of a deleted counterparty, one line per currency. */
+  orphanDebts: FriendDetailBalanceLine[];
+  /** Close-balance action of the orphan section. */
+  writeOff: FriendWriteOffController;
 }

@@ -343,6 +343,7 @@ service cloud.firestore {
           'receiverWalletId',
           'receiverCategoryId',
           'receiverTransactionId',
+          'writeOff',
           'createdBy',
           'createdAt',
           'updatedAt',
@@ -350,6 +351,32 @@ service cloud.firestore {
           'revision'
         ]
       );
+    }
+
+    // TICKET-087: `writeOff` is optional on legacy documents and, when present,
+    // must be a real boolean.
+    function hasSettlementWriteOff(data) {
+      return !('writeOff' in data) || data.writeOff is bool;
+    }
+
+    // The other side of the sorted pair; `hasSettlementPair` proves the caller
+    // is one of the two.
+    function settlementCounterpartyUid(data) {
+      return data.participantIds[0] == request.auth.uid
+        ? data.participantIds[1]
+        : data.participantIds[0];
+    }
+
+    // A write-off closes an orphan debt: the caller writes it, no money moves
+    // (empty receiver link) and the counterparty has no profile because the
+    // account was deleted. A live counterparty cannot be written off.
+    function isSettlementWriteOffTarget(data) {
+      return data.createdBy == request.auth.uid
+        && isReceiverLinkEmpty(data)
+        && request.auth.uid in data.participantIds
+        && !exists(
+             /databases/$(database)/documents/publicProfiles/$(settlementCounterpartyUid(data))
+           );
     }
 
     // The creditor owns the linked income, so only they may clear the link and
@@ -1703,6 +1730,7 @@ service cloud.firestore {
         && hasSettlementPair(request.resource.data)
         && hasSettlementMoney(request.resource.data)
         && hasSettlementFields(request.resource.data)
+        && hasSettlementWriteOff(request.resource.data)
         && hasSettlementLinkShape(request.resource.data)
         && request.resource.data.createdAt is string
         && request.resource.data.updatedAt is string
@@ -1713,6 +1741,12 @@ service cloud.firestore {
         && (
           request.resource.data.createdBy == request.resource.data.toUserId
           || isReceiverLinkEmpty(request.resource.data)
+        )
+        // TICKET-087: a write-off is an explicit orphan-debt branch; a normal
+        // create keeps the same shape and never carries the marker.
+        && (
+          request.resource.data.get('writeOff', false) == false
+          || isSettlementWriteOffTarget(request.resource.data)
         )
         && exists(
              /databases/$(database)/documents/friendships/$(request.resource.data.pairId)
@@ -1730,6 +1764,8 @@ service cloud.firestore {
         && hasSettlementPair(request.resource.data)
         && hasSettlementMoney(request.resource.data)
         && hasSettlementFields(request.resource.data)
+        && hasSettlementWriteOff(request.resource.data)
+        && request.resource.data.get('writeOff', false) == resource.data.get('writeOff', false)
         && hasSettlementLinkShape(request.resource.data)
         && request.resource.data.updatedAt is string
         && isRevisionBump(resource.data, request.resource.data)
@@ -2082,6 +2118,7 @@ service cloud.firestore {
                'receiverWalletId',
                'receiverCategoryId',
                'receiverTransactionId',
+               'writeOff',
                'createdBy',
                'createdAt',
                'updatedAt',
@@ -2089,6 +2126,12 @@ service cloud.firestore {
                'revision'
              ]
            );
+    }
+
+    // TICKET-087: `writeOff` is optional on legacy documents and, when present,
+    // must be a real boolean.
+    function hasGroupSettlementWriteOff(data) {
+      return !('writeOff' in data) || data.writeOff is bool;
     }
 
     // Read: any active member of the group, exactly like a group expense.
@@ -2110,6 +2153,29 @@ service cloud.firestore {
         && request.auth.uid in group.memberIds
         && data.fromUserId in group.memberIds
         && data.toUserId in group.memberIds;
+    }
+
+    // The other side of the sorted pair; the pair helper proves the caller is one.
+    function groupSettlementCounterpartyUid(data) {
+      return data.participantIds[0] == request.auth.uid
+        ? data.participantIds[1]
+        : data.participantIds[0];
+    }
+
+    // TICKET-087 write-off target: the caller is an active member and one side of
+    // the pair, the counterparty is no longer in `memberIds` and has no
+    // `publicProfiles` document (deleted account, not a live member who simply
+    // left), and no money moved because the receiver link is empty.
+    function isGroupSettlementWriteOffTarget(data, group) {
+      return data.get('writeOff', false) == true
+        && data.createdBy == request.auth.uid
+        && request.auth.uid in group.memberIds
+        && request.auth.uid in data.participantIds
+        && !(groupSettlementCounterpartyUid(data) in group.memberIds)
+        && !exists(
+             /databases/$(database)/documents/publicProfiles/$(groupSettlementCounterpartyUid(data))
+           )
+        && isGroupSettlementLinkEmpty(data);
     }
 
     // The creditor owns the linked income, so only they may clear the link and
@@ -2236,13 +2302,23 @@ service cloud.firestore {
 
       allow create: if isSignedIn()
         && request.resource.data.createdBy == request.auth.uid
-        && isGroupSettlementCreateTarget(
-             request.resource.data,
-             groupSettlementGroup(request.resource.data.groupId)
+        && (
+             (
+               request.resource.data.get('writeOff', false) == false
+               && isGroupSettlementCreateTarget(
+                    request.resource.data,
+                    groupSettlementGroup(request.resource.data.groupId)
+                  )
+             )
+             || isGroupSettlementWriteOffTarget(
+                  request.resource.data,
+                  groupSettlementGroup(request.resource.data.groupId)
+                )
            )
         && hasGroupSettlementPair(request.resource.data)
         && hasGroupSettlementMoney(request.resource.data)
         && hasGroupSettlementFields(request.resource.data)
+        && hasGroupSettlementWriteOff(request.resource.data)
         && hasGroupSettlementLinkShape(request.resource.data)
         && request.resource.data.deletedAt == null
         && isInitialRevision(request.resource.data)
@@ -2266,6 +2342,8 @@ service cloud.firestore {
         && hasGroupSettlementPair(request.resource.data)
         && hasGroupSettlementMoney(request.resource.data)
         && hasGroupSettlementFields(request.resource.data)
+        && hasGroupSettlementWriteOff(request.resource.data)
+        && request.resource.data.get('writeOff', false) == resource.data.get('writeOff', false)
         && hasGroupSettlementLinkShape(request.resource.data)
         && request.resource.data.updatedAt is string
         && isRevisionBump(resource.data, request.resource.data)
@@ -2292,6 +2370,8 @@ service cloud.firestore {
         && hasGroupSettlementPair(request.resource.data)
         && hasGroupSettlementMoney(request.resource.data)
         && hasGroupSettlementFields(request.resource.data)
+        && hasGroupSettlementWriteOff(request.resource.data)
+        && request.resource.data.get('writeOff', false) == resource.data.get('writeOff', false)
         && hasGroupSettlementLinkShape(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
              [

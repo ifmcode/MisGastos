@@ -76,4 +76,7 @@ export const groupBalancesStyles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
   },
+  debtActionDisabled: {
+    opacity: 0.5,
+  },
 });

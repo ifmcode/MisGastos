@@ -56,15 +56,19 @@ export async function removeGroupMemberRecord(
  * Optional override of the `member-left` name snapshot. `undefined` keeps the
  * profile read; `null` writes no name, which the account purge uses so the
  * deleted identity is never stored in another member's history.
+ * `skipBalanceGuard` is reserved for the account purge: the RGPD erasure cannot
+ * depend on a settled ledger, so the debt stays in the retained ledger.
  */
 export interface LeaveGroupRecordOptions {
   targetName?: string | null;
+  skipBalanceGuard?: boolean;
 }
 
 /**
  * A non-owner leaves by themselves. The owner must transfer ownership first,
  * which reuses `CANNOT_REMOVE_OWNER`: its copy already explains that the owner
- * cannot leave. A non-zero net in any currency blocks the leave.
+ * cannot leave. A non-zero net in any currency blocks the leave unless the
+ * caller is the account purge.
  */
 export async function leaveGroupRecord(
   deps: GroupWriteDeps,
@@ -78,7 +82,9 @@ export async function leaveGroupRecord(
     throw new GroupOperationError("CANNOT_REMOVE_OWNER");
   }
 
-  await assertGroupMemberSettled(deps.balances, group.id, viewerUid);
+  if (!options.skipBalanceGuard) {
+    await assertGroupMemberSettled(deps.balances, group.id, viewerUid);
+  }
 
   const targetName =
     options.targetName === undefined

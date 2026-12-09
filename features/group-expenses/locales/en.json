@@ -3,6 +3,13 @@
   "retryAccessibility": "Retry loading the group expenses",
   "viewerName": "You",
   "memberFallback": "Member",
+  "deletedMember": "Deleted user",
+  "writeOff": {
+    "dialogTitle": "Close pending balance",
+    "dialogMessage": "No money will move. The {{amount}} debt with {{name}} will be closed because that account no longer exists.",
+    "dialogConfirm": "Close balance",
+    "dialogCancel": "Cancel"
+  },
   "row": {
     "youPaid": "You paid",
     "memberPaid": "{{name}} paid",
@@ -13,6 +20,8 @@
     "youPaidTo": "You paid {{amount}} to {{name}}",
     "paidYou": "{{name}} paid you {{amount}}",
     "memberPaid": "{{from}} paid {{amount}} to {{to}}",
+    "writeOff": "Balance closed between {{from}} and {{to}} ({{amount}})",
+    "writeOffMeta": "No money moved",
     "openSettlementHint": "Opens the details of this group settlement."
   },
   "badge": {
@@ -288,6 +297,7 @@
     "SETTLEMENT_NOT_FOUND": "This settlement no longer exists.",
     "NOT_SETTLEMENT_PARTICIPANT": "You do not take part in this settlement.",
     "NO_DEBT": "There is no outstanding debt between those two members in that currency.",
+    "WRITE_OFF_NOT_ALLOWED": "That person is still in the group. Reload and use Settle for that debt.",
     "DIRECTION_MISMATCH": "The debt changed direction. Go back to the group and choose the debt again.",
     "AMOUNT_EXCEEDS_DEBT": "The amount exceeds the outstanding debt between both members.",
     "AMOUNT_LOCKED": "The amount is locked because the creditor already linked their wallet.",

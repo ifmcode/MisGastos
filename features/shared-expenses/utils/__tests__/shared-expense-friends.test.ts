@@ -40,4 +40,21 @@ describe("getSharedExpenseParticipantName", () => {
       getSharedExpenseParticipantName([buildFriend()], "user-z", "Amigo"),
     ).toBe("Amigo");
   });
+
+  it("uses the deleted label for a retained friend without a public profile", () => {
+    const deleted = buildFriend({ displayName: null, email: "" });
+
+    expect(
+      getSharedExpenseParticipantName(
+        [deleted],
+        "user-b",
+        "Amigo",
+        "Usuario eliminado",
+      ),
+    ).toBe("Usuario eliminado");
+    // Without an explicit label it keeps the previous uid fallback.
+    expect(
+      getSharedExpenseParticipantName([deleted], "user-b", "Amigo"),
+    ).toBe("user-b");
+  });
 });

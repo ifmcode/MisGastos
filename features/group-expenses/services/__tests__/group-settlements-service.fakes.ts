@@ -29,6 +29,7 @@ export function buildGroupSettlement(
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     revision: 0,
     ...overrides,
   };
@@ -41,7 +42,7 @@ export class FakeGroupSettlementsRepository
   readonly settlements = new Map<string, GroupSettlement>();
   readonly createCalls: Array<{
     dto: CreateGroupSettlementDto;
-    notification: NotificationWrite;
+    notification: NotificationWrite | undefined;
   }> = [];
   readonly updateCalls: Array<{
     viewerUid: string;
@@ -73,7 +74,7 @@ export class FakeGroupSettlementsRepository
 
   async createGroupSettlement(
     dto: CreateGroupSettlementDto,
-    notification: (settlement: GroupSettlement) => NotificationWrite,
+    notification?: (settlement: GroupSettlement) => NotificationWrite,
   ): Promise<GroupSettlement> {
     const settlement = buildGroupSettlement({
       ...dto,
@@ -81,7 +82,10 @@ export class FakeGroupSettlementsRepository
       receiverTransactionId: dto.receiverWalletId ? "movement-1" : null,
     });
 
-    this.createCalls.push({ dto, notification: notification(settlement) });
+    this.createCalls.push({
+      dto,
+      notification: notification ? notification(settlement) : undefined,
+    });
     this.settlements.set(settlement.id, settlement);
 
     return settlement;

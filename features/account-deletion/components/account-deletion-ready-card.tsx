@@ -10,7 +10,7 @@ import {
   accountDeletionStyles as styles,
 } from "../styles/account-deletion.styles";
 
-/** Success check shown once every friend and group balance is settled. */
+/** Success check shown when no owned shared group needs a successor. */
 export function AccountDeletionReadyCard() {
   const theme = useFormTheme();
   const { t } = useScopedTranslation("account");

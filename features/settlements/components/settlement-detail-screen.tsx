@@ -91,11 +91,12 @@ export function SettlementDetailScreen({
           fields={view.fields}
           missing={!detail || !settlement}
           disabled={screen.pending}
+          showEdit={!settlement?.writeOff}
           labels={view.labels}
           missingLabels={view.missingLabels}
           errorContent={<ErrorBanner message={screen.mutationError} />}
           highlightContent={
-            detail ? (
+            detail && !settlement?.writeOff ? (
               <SettlementDetailWallet
                 detail={detail}
                 walletName={screen.walletInfo.name}

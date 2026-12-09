@@ -1,22 +1,19 @@
-import type { GroupBalances } from "@/features/group-expenses/types/group-balance.types";
-import type { FriendsOverview } from "@/features/friends/types/friend.types";
 import type { Group } from "@/features/groups/types/group.types";
 
-/** Friends read used to derive the 1:1 blockers. */
-export interface AccountDeletionFriendsPort {
-  getOverview(uid: string): Promise<FriendsOverview>;
-}
-
-/** Groups read plus the deletion leave (activity anonymized by the repo). */
+/**
+ * Groups read plus the deletion writes. The purge re-reads every group, promotes
+ * the chosen successor and leaves without the settled-balance guard.
+ */
 export interface AccountDeletionGroupsPort {
   getGroups(uid: string): Promise<Group[]>;
-  /** Non-owner leave that writes no `targetName` snapshot. */
+  /** Promotes the chosen successor before the leave (skipped when already done). */
+  transferOwnershipForDeletion(
+    uid: string,
+    groupId: string,
+    newOwnerId: string,
+  ): Promise<Group>;
+  /** Non-owner leave that writes no `targetName` and skips the balance guard. */
   leaveGroupForDeletion(uid: string, groupId: string): Promise<Group>;
-}
-
-/** Group ledger read, owned by the group-expenses feature. */
-export interface AccountDeletionGroupExpensesPort {
-  getGroupBalances(uid: string, groupId: string): Promise<GroupBalances>;
 }
 
 export interface AccountDeletionConnectivityPort {

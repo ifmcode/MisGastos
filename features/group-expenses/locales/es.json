@@ -3,6 +3,13 @@
   "retryAccessibility": "Reintentar la carga de los gastos del grupo",
   "viewerName": "Tú",
   "memberFallback": "Miembro",
+  "deletedMember": "Usuario eliminado",
+  "writeOff": {
+    "dialogTitle": "Cerrar saldo pendiente",
+    "dialogMessage": "No se moverá dinero. La deuda de {{amount}} con {{name}} quedará cerrada porque esa cuenta ya no existe.",
+    "dialogConfirm": "Cerrar saldo",
+    "dialogCancel": "Cancelar"
+  },
   "row": {
     "youPaid": "Pagaste tú",
     "memberPaid": "Pagó {{name}}",
@@ -13,6 +20,8 @@
     "youPaidTo": "Pagaste {{amount}} a {{name}}",
     "paidYou": "{{name}} te pagó {{amount}}",
     "memberPaid": "{{from}} pagó {{amount}} a {{to}}",
+    "writeOff": "Saldo cerrado entre {{from}} y {{to}} ({{amount}})",
+    "writeOffMeta": "Sin movimiento de dinero",
     "openSettlementHint": "Abre el detalle de esta liquidación del grupo."
   },
   "badge": {
@@ -288,6 +297,7 @@
     "SETTLEMENT_NOT_FOUND": "Esta liquidación ya no existe.",
     "NOT_SETTLEMENT_PARTICIPANT": "No participas en esta liquidación.",
     "NO_DEBT": "No hay deuda pendiente entre esos dos miembros en esa moneda.",
+    "WRITE_OFF_NOT_ALLOWED": "Esa persona sigue en el grupo. Recarga y usa Liquidar para esa deuda.",
     "DIRECTION_MISMATCH": "La deuda cambió de dirección. Vuelve al grupo y elige la deuda de nuevo.",
     "AMOUNT_EXCEEDS_DEBT": "El importe supera la deuda pendiente entre los dos miembros.",
     "AMOUNT_LOCKED": "El importe está bloqueado porque el acreedor ya vinculó su cartera.",

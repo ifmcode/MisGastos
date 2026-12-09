@@ -1,6 +1,6 @@
 import type { CurrencyCode } from "@/shared/constants/currencies";
 
-import type { Friend } from "../types/friend.types";
+import type { Friend, FriendBalance } from "../types/friend.types";
 import { centsToAmount, getFriendBalanceDirection } from "./friend-balance";
 import { getFriendDisplayName, isMissingFriendProfile } from "./friend-display";
 
@@ -10,6 +10,22 @@ export interface FriendDetailBalanceLine {
   /** Positive decimal amount; the direction carries the sign. */
   amount: number;
   direction: "friend-owes-viewer" | "viewer-owes-friend";
+}
+
+/** Decimal, direction-bearing line of one stored net; zero never reaches it. */
+export function toFriendDetailBalanceLine(
+  balance: FriendBalance,
+): FriendDetailBalanceLine {
+  const direction = getFriendBalanceDirection(balance.netBalanceCents);
+
+  return {
+    currency: balance.currency,
+    amount: Math.abs(centsToAmount(balance.netBalanceCents)),
+    direction:
+      direction === "friend-owes-viewer"
+        ? "friend-owes-viewer"
+        : "viewer-owes-friend",
+  };
 }
 
 /** Everything the friend detail header renders, derived from the overview. */
@@ -48,18 +64,7 @@ export function findFriendByUid(
 export function getFriendDetailHeader(friend: Friend): FriendDetailHeader {
   const balances = friend.balances
     .filter((balance) => balance.netBalanceCents !== 0)
-    .map<FriendDetailBalanceLine>((balance) => {
-      const direction = getFriendBalanceDirection(balance.netBalanceCents);
-
-      return {
-        currency: balance.currency,
-        amount: Math.abs(centsToAmount(balance.netBalanceCents)),
-        direction:
-          direction === "friend-owes-viewer"
-            ? "friend-owes-viewer"
-            : "viewer-owes-friend",
-      };
-    });
+    .map(toFriendDetailBalanceLine);
 
   return {
     uid: friend.uid,

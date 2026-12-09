@@ -29,7 +29,7 @@
         "The app does not move real money, does not connect to banks and does not execute payments. Balances are a record of the information entered by you and, where applicable, by the other participants.",
         "Push notifications are optional, require the operating-system permission and are transactional. We do not send marketing in V1.",
         "When you use social or group features, other users can see your display name and normalised email in the public profile, and participants can see the amounts, dates and descriptions of shared records.",
-        "You can delete your account from Settings → Delete account when all your friend and group balances are settled. Deletion is permanent.",
+        "You can delete your account from Settings → Delete account at any time; you do not need to settle your debts first. If you own a group with other members, you choose a successor for ownership. Deletion is permanent.",
         "We do not sell data, do not use advertising or product analytics, do not build advertising profiles and do not use crash reporting or session replay in V1."
       ]
     },
@@ -271,9 +271,9 @@
     {
       "kind": "list",
       "items": [
-        "Account and personal data: while the account exists. When you delete it, data is deleted or anonymised as explained in this policy and on the account deletion page.",
+        "Account and personal data: while the account exists. When you delete it, data is deleted or the identity is replaced with “Usuario eliminado” as explained in this policy and on the account deletion page; free-text notes may be retained as personal data.",
         "Personal financial data: while the account exists; deleted with the account.",
-        "Shared and group ledger: amounts, dates and other ledger data may be retained so that the other participants do not lose their history and balances. The deleted user's identity is removed or anonymised as “Usuario eliminado”. This balance between the right to erasure and the rights and interests of the other participants is the basis of the policy described on the account deletion page.",
+        "Shared and group ledger: amounts, dates and other ledger data are retained so that the other participants do not lose their history and balances. The deleted user's identity is replaced with “Usuario eliminado” and the retained uid is a pseudonymous reference that does not resolve to their profile. Free-text descriptions and notes may still identify the user: they are retained as personal data, not as anonymous data, and are not automatically rewritten, so the economic record is not altered. Retention is limited to that purpose and to formulating, exercising or defending claims; the affected participant can close the orphan balance with “Cerrar saldo”.",
         "In-app notices: while the account exists or until deletion. Read and seen stamps are kept with the notice.",
         "Push tokens: until revoked, sign-out or account deletion. A revoked token may be kept as history to avoid resends and is not used to send notices.",
         "Delivery metadata: for the time needed to prevent duplicates, diagnose failures and maintain security; the exact periods depend on Firebase and Expo.",

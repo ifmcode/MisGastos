@@ -78,8 +78,10 @@ export function calculateGroupNetBalances(
 }
 
 /**
- * Raw nets plus the transfer view. The toggle only picks the suggestion:
+ * Raw nets plus the transfer views. The toggle only picks the suggestion:
  * `true` renders the simplified transfers, `false` the direct expense debts.
+ * `directDebts` is always computed so the write-off path can close the stored
+ * pair without a second ledger read.
  */
 export function calculateGroupBalances(
   expenses: readonly GroupExpense[],
@@ -87,12 +89,12 @@ export function calculateGroupBalances(
   simplifyDebts: boolean,
 ): GroupBalances {
   const currencies = calculateGroupNetBalances(expenses, settlements);
+  const directDebts = buildDirectGroupDebts(expenses, settlements);
 
   return {
     currencies,
-    debts: simplifyDebts
-      ? simplifyGroupDebts(currencies)
-      : buildDirectGroupDebts(expenses, settlements),
+    debts: simplifyDebts ? simplifyGroupDebts(currencies) : directDebts,
+    directDebts,
     simplifyDebts,
   };
 }

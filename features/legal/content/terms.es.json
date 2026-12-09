@@ -125,7 +125,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "La eliminación de la cuenta exige que todas tus deudas con amigos y grupos estén saldadas en todas las monedas; no se exige que los demás miembros estén en paz entre ellos. Es una regla del producto para no alterar los saldos de los demás; no es un mecanismo de cobro de deudas ni sustituye los acuerdos entre las partes."
+      "text": "La eliminación de la cuenta no exige que tus deudas con amigos y grupos estén saldadas. Es una decisión del producto para no impedir el derecho de supresión; las obligaciones económicas entre las partes no desaparecen por eliminar la cuenta y los demás participantes conservan su historial. Si posees un grupo con más miembros, eliges un sucesor antes de borrar."
     },
     {
       "kind": "heading",
@@ -197,7 +197,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Puedes dejar de usar el servicio y eliminar tu cuenta en cualquier momento desde Ajustes → Eliminar cuenta, siempre que se cumplan las condiciones de saldos saldados y de propiedad de grupos. También puedes solicitar la eliminación por correo a ifmcode@gmail.com."
+      "text": "Puedes dejar de usar el servicio y eliminar tu cuenta en cualquier momento desde Ajustes → Eliminar cuenta, sin necesidad de liquidar tus deudas. Si posees un grupo con más miembros, eliges un sucesor. También puedes solicitar la eliminación por correo a ifmcode@gmail.com."
     },
     {
       "kind": "paragraph",
@@ -214,11 +214,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "La eliminación es permanente y se explica en detalle en la página de eliminación de cuenta. Requiere que todas tus deudas con amigos y grupos estén saldadas en todas las monedas (las deudas entre otros miembros no cuentan), que no seas propietario de un grupo con otras personas y que vuelvas a autenticarte. El flujo es online y puede fallar parcialmente; está diseñado para poder reintentarse sin dejar la cuenta a medias."
+      "text": "La eliminación es permanente y se explica en detalle en la página de eliminación de cuenta. No exige saldar deudas; si posees un grupo con otras personas, debes elegir un sucesor y se transfiere la propiedad antes de salir. Debes volver a autenticarte. El flujo es online y puede fallar parcialmente; está diseñado para poder reintentarse sin dejar la cuenta a medias."
     },
     {
       "kind": "paragraph",
-      "text": "Los datos compartidos se conservan y se anonimizan según la política de privacidad. Una vez completada la eliminación, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores."
+      "text": "Los datos compartidos se conservan con tu identidad sustituida por «Usuario eliminado»; las notas libres pueden conservarse como dato personal, según la política de privacidad. Una vez completada la eliminación, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores."
     },
     {
       "kind": "heading",

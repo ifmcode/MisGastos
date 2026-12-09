@@ -3,19 +3,18 @@ import type { IAccountDeletionRepository } from "../repositories/account-deletio
 import type {
   AccountDeletionCredentials,
   AccountDeletionIdentity,
+  AccountDeletionOptions,
   AccountDeletionStatus,
+  AccountDeletionSuccessors,
 } from "../types/account-deletion.types";
 import type {
   AccountDeletionConnectivityPort,
-  AccountDeletionFriendsPort,
-  AccountDeletionGroupExpensesPort,
   AccountDeletionGroupsPort,
   AccountDeletionLocalStatePort,
   AccountDeletionPushTokensPort,
 } from "./account-deletion.deps";
 import { AccountDeletionError } from "./account-deletion.errors";
 import {
-  assertAccountDeletionSettled,
   requireAccountDeletionUid,
   runAccountDeletionStep,
 } from "./account-deletion.guards";
@@ -26,19 +25,19 @@ import {
 } from "./account-deletion.purge";
 import { reauthenticateForDeletion } from "./account-deletion.reauth";
 import { loadAccountDeletionStatus } from "./account-deletion.status";
+import { assertAccountDeletionSuccessors } from "./account-deletion.successors";
 
 /**
- * Account deletion use cases (TICKET-081). The service validates, derives the
- * settled status from live data and orchestrates the idempotent purge; the
- * repositories and ports own the I/O and the UI translates the stable codes.
+ * Account deletion use cases (TICKET-081, TICKET-087). The service validates the
+ * technical preconditions and the chosen successors, then orchestrates the
+ * idempotent purge; the repositories and ports own the I/O and the UI
+ * translates the stable codes. A settled ledger is no longer a precondition.
  */
 export class AccountDeletionService {
   constructor(
     private readonly repository: IAccountDeletionRepository,
     private readonly auth: IAccountDeletionAuthPort,
-    private readonly friends: AccountDeletionFriendsPort,
     private readonly groups: AccountDeletionGroupsPort,
-    private readonly groupExpenses: AccountDeletionGroupExpensesPort,
     private readonly connectivity: AccountDeletionConnectivityPort,
     private readonly localState: AccountDeletionLocalStatePort,
     private readonly pushTokens: AccountDeletionPushTokensPort,
@@ -49,19 +48,20 @@ export class AccountDeletionService {
     return this.auth.getIdentity();
   }
 
-  /** Live settled status; call again on focus and before the destructive step. */
+  /** Legacy always-ready status; call again on focus before the destructive step. */
   async loadStatus(uid: string): Promise<AccountDeletionStatus> {
-    return loadAccountDeletionStatus(
-      {
-        friends: this.friends,
-        groups: this.groups,
-        groupExpenses: this.groupExpenses,
-      },
-      requireAccountDeletionUid(uid),
-    );
+    requireAccountDeletionUid(uid);
+    return loadAccountDeletionStatus();
   }
 
-  async deleteAccount(credentials: AccountDeletionCredentials): Promise<void> {
+  /**
+   * Destructive use case. `options.successors` maps each owned shared group to
+   * the member that receives the ownership before the account leaves.
+   */
+  async deleteAccount(
+    credentials: AccountDeletionCredentials,
+    options: AccountDeletionOptions = {},
+  ): Promise<void> {
     const identity = this.auth.getIdentity();
     if (!identity) throw new AccountDeletionError("SIGN_IN_REQUIRED");
 
@@ -79,14 +79,15 @@ export class AccountDeletionService {
 
     await reauthenticateForDeletion(this.auth, credentials);
 
-    // Recomputed from live data immediately before deleting, never cached.
-    const status = await runAccountDeletionStep("status", () =>
-      this.loadStatus(uid),
-    );
-    assertAccountDeletionSettled(status);
+    const successors: AccountDeletionSuccessors = options.successors ?? {};
+    // Re-read the owned groups right before the purge, never a cached choice.
+    await runAccountDeletionStep("successors", async () => {
+      const groups = await this.groups.getGroups(uid);
+      assertAccountDeletionSuccessors(groups, uid, successors);
+    });
 
     const deps = this.purgeDeps();
-    await purgeAccountData(deps, uid);
+    await purgeAccountData(deps, uid, successors);
     await finishAccountDeletion(deps, uid);
   }
 

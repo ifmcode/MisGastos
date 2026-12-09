@@ -20,6 +20,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:ci": "jest --coverage --watchAll=false --runInBand",
+    "test:rules": "bash scripts/test-rules.sh",
     "check:copy": "node scripts/check-copy.js",
     "firestore-update-rules": "npm run firebase-login && npm run firebase-deploy:rules",
     "firebase-login": "firebase login",
@@ -71,6 +72,7 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.25.0",

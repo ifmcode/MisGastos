@@ -5,6 +5,7 @@ import {
   findFriendByUid,
   getFriendDetailHeader,
 } from "@/features/friends/utils/friend-detail";
+import { getFriendOrphanDebtLines } from "@/features/friends/utils/friend-orphan-debt";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { useAuth } from "@/hooks/use-auth";
 import { DEFAULT_CURRENCY } from "@/shared/constants/currencies";
@@ -18,6 +19,7 @@ import { buildFriendTimelineGroups } from "../utils/friend-timeline-settled";
 import { useFriendDetailExpenses } from "./use-friend-detail-expenses";
 import { useFriendDetailSettlements } from "./use-friend-detail-settlements";
 import { useFriendRemoval } from "./use-friend-removal";
+import { useFriendWriteOff } from "./use-friend-write-off";
 
 /**
  * Composition root of the friend detail. Both lists are already loaded by the
@@ -57,6 +59,22 @@ export function useFriendDetailScreen({
   });
 
   const settlements = useFriendDetailSettlements({ viewerUid, friend });
+
+  const orphanDebts = useMemo(
+    () => (friend ? getFriendOrphanDebtLines(friend) : []),
+    [friend],
+  );
+
+  const reloadAfterWriteOff = useCallback(() => {
+    void overview.refresh();
+    settlements.reload();
+  }, [overview.refresh, settlements.reload]);
+
+  const writeOff = useFriendWriteOff({
+    viewerUid,
+    friendUid: friend?.uid ?? "",
+    onChanged: reloadAfterWriteOff,
+  });
 
   // No new query: both pair lists are already loaded, so the split is pure.
   const groups = useMemo(
@@ -123,5 +141,7 @@ export function useFriendDetailScreen({
     removalError: removal.error,
     editor: expenses.editor,
     removal,
+    orphanDebts,
+    writeOff,
   };
 }

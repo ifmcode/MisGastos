@@ -47,11 +47,12 @@ export interface SettlementMutationOptions {
  * invalid wallet writes nothing at all.
  *
  * The notification arrives as a builder because its deterministic `dedupeKey`
- * needs the generated settlement id.
+ * needs the generated settlement id. A write-off (TICKET-087) passes none: no
+ * money moved and the counterparty account may be deleted.
  */
 export async function createSettlementOperation(
   dto: CreateSettlementDto,
-  notification: SettlementNotificationBuilder,
+  notification?: SettlementNotificationBuilder,
   port: ISettlementMovementPort = new FirebaseSettlementMovementPort(),
   options: SettlementMutationOptions = {},
 ): Promise<Settlement> {
@@ -71,10 +72,10 @@ export async function createSettlementOperation(
     receiverTransactionId: movementDocument ? movementDocument.id : null,
     revision: 0,
   };
-  const event = notification(settlement);
-  const notificationDocument = notificationRef(
-    createNotificationDocumentId(event.dedupeKey),
-  );
+  const event = notification ? notification(settlement) : null;
+  const notificationDocument = event
+    ? notificationRef(createNotificationDocumentId(event.dedupeKey))
+    : null;
 
   let created: Settlement | null = null;
 
@@ -98,7 +99,10 @@ export async function createSettlementOperation(
       }
     }
 
-    const notificationSnapshot = await transaction.get(notificationDocument);
+    const notificationSnapshot =
+      notificationDocument === null
+        ? null
+        : await transaction.get(notificationDocument);
     const walletSnapshot =
       walletId === null
         ? null
@@ -135,7 +139,12 @@ export async function createSettlementOperation(
       });
     }
 
-    if (!notificationSnapshot.exists()) {
+    if (
+      notificationDocument !== null &&
+      notificationSnapshot !== null &&
+      !notificationSnapshot.exists() &&
+      event !== null
+    ) {
       transaction.set(notificationDocument, toNotificationData(event));
     }
 

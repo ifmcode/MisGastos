@@ -20,7 +20,6 @@ export async function executeGroupSettlementMutation(
 ): Promise<RemoteMutationOutcome> {
   const sync = toSocialContext(mutation);
   const settlementId = mutation.entityId;
-  const notification = readNotification(mutation.localSnapshot);
 
   if (mutation.operation === "delete") {
     const deletedAt =
@@ -32,7 +31,7 @@ export async function executeGroupSettlementMutation(
       viewerUid: mutation.ownerId,
       settlementId,
       deletedAt,
-      notification,
+      notification: readNotification(mutation.localSnapshot),
       sync,
     });
 
@@ -48,7 +47,7 @@ export async function executeGroupSettlementMutation(
       viewerUid: mutation.ownerId,
       settlementId,
       update: readGroupSettlementUpdateDto(mutation.localSnapshot),
-      notification,
+      notification: readNotification(mutation.localSnapshot),
       sync,
     });
 
@@ -63,12 +62,18 @@ export async function executeGroupSettlementMutation(
     throw new SyncMutationError("INVALID", "SYNC_OPERATION_INVALID");
   }
 
-  const result = await createGroupSettlementOperation(
-    readGroupSettlementCreateDto(mutation.localSnapshot),
-    () => notification as NotificationWrite,
-    undefined,
-    { id: settlementId, sync },
-  );
+  const dto = readGroupSettlementCreateDto(mutation.localSnapshot);
+  const result = dto.writeOff
+    ? await createGroupSettlementOperation(dto, undefined, undefined, {
+        id: settlementId,
+        sync,
+      })
+    : await createGroupSettlementOperation(
+        dto,
+        () => readNotification(mutation.localSnapshot) as NotificationWrite,
+        undefined,
+        { id: settlementId, sync },
+      );
 
   return {
     status: "applied",

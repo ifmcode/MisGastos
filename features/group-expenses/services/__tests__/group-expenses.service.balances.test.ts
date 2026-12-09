@@ -149,6 +149,11 @@ describe("GroupExpensesService.getGroupBalances", () => {
     expect(balances.debts).toEqual([
       { currency: "EUR", fromUserId: "user-a", toUserId: "user-c", amountCents: 1000 },
     ]);
+    // The stored pair view is exposed alongside the suggestion.
+    expect(balances.directDebts).toEqual([
+      { currency: "EUR", fromUserId: "user-a", toUserId: "user-b", amountCents: 1000 },
+      { currency: "EUR", fromUserId: "user-b", toUserId: "user-c", amountCents: 1000 },
+    ]);
   });
 
   it("rejects a non-member and an unknown group", async () => {

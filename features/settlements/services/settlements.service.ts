@@ -1,5 +1,6 @@
 import type { IFriendLedgerRepository } from "@/features/friends/repositories/friend-ledger.repository";
 import type { IFriendsRepository } from "@/features/friends/repositories/friends.repository";
+import type { CurrencyCode } from "@/shared/constants/currencies";
 
 import type { ISettlementsRepository } from "../repositories/settlements.repository";
 import type { Settlement, SettlementInput } from "../types/settlement.types";
@@ -17,6 +18,7 @@ import {
 } from "./settlement-guards";
 import { updateSettlementWithRepository } from "./settlement-update";
 import type { SettlementWriteDeps } from "./settlement-write-deps";
+import { writeOffSettlementWithRepository } from "./settlement-write-off";
 
 /**
  * 1:1 debt settlements. The service owns the participant, friendship and debt
@@ -76,6 +78,26 @@ export class SettlementsService {
     const viewer = requireSettlementViewer(viewerUid);
 
     return createSettlementWithRepository(this.writeDeps, viewer, input);
+  }
+
+  /**
+   * TICKET-087: closes an orphan 1:1 debt whose counterparty was deleted. The
+   * full outstanding balance is written off with `writeOff: true`, without a
+   * wallet and without notifying the deleted account.
+   */
+  async writeOffSettlement(
+    viewerUid: string,
+    friendUid: string,
+    currency: CurrencyCode,
+  ): Promise<Settlement> {
+    const viewer = requireSettlementViewer(viewerUid);
+
+    return writeOffSettlementWithRepository(
+      this.writeDeps,
+      viewer,
+      friendUid,
+      currency,
+    );
   }
 
   async updateSettlement(

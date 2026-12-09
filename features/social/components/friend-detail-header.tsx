@@ -46,6 +46,9 @@ export function FriendDetailHeader({
   const displayName = header.deleted
     ? t("friends:friends.deletedUser")
     : header.name;
+  // Removing the friendship would hide the only place to close an orphan debt,
+  // so it stays until the deleted counterparty's balances are written off.
+  const orphanDebt = header.deleted && header.balances.length > 0;
 
   return (
     <View style={styles.header}>
@@ -89,38 +92,41 @@ export function FriendDetailHeader({
           ) : null}
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("friends:friends.removeAccessibility", {
-            name: displayName,
-          })}
-          accessibilityHint={removeHint}
-          accessibilityState={{ busy: removing, disabled: busy }}
-          disabled={busy}
-          onPress={onRemove}
-          style={({ pressed }) => [
-            styles.removeButton,
-            { backgroundColor: theme.dangerSurface },
-            busy && !removing && styles.actionDisabled,
-            pressed && styles.pressed,
-          ]}
-        >
-          {removing ? (
-            <ActivityIndicator size="small" color={theme.danger} />
-          ) : (
-            <Ionicons
-              name="person-remove-outline"
-              size={20}
-              color={theme.danger}
-              accessible={false}
-            />
-          )}
-        </Pressable>
+        {orphanDebt ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("friends:friends.removeAccessibility", {
+              name: displayName,
+            })}
+            accessibilityHint={removeHint}
+            accessibilityState={{ busy: removing, disabled: busy }}
+            disabled={busy}
+            onPress={onRemove}
+            style={({ pressed }) => [
+              styles.removeButton,
+              { backgroundColor: theme.dangerSurface },
+              busy && !removing && styles.actionDisabled,
+              pressed && styles.pressed,
+            ]}
+          >
+            {removing ? (
+              <ActivityIndicator size="small" color={theme.danger} />
+            ) : (
+              <Ionicons
+                name="person-remove-outline"
+                size={20}
+                color={theme.danger}
+                accessible={false}
+              />
+            )}
+          </Pressable>
+        )}
       </View>
 
       <FriendDetailBalances
         balances={header.balances}
         name={displayName}
+        deleted={header.deleted}
         onSettle={onSettle}
       />
     </View>

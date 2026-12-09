@@ -108,7 +108,7 @@ export function AccountDeletionReauth({
 
       {method === "password" ? (
         <View style={styles.section}>
-          <ThemedText style={[styles.blockerMeta, { color: theme.muted }]}>
+          <ThemedText style={[styles.fieldLabel, { color: theme.muted }]}>
             {t("reauth.passwordLabel")}
           </ThemedText>
           <TextInput
@@ -135,7 +135,7 @@ export function AccountDeletionReauth({
       ) : null}
 
       {method === "google" ? (
-        <ThemedText style={[styles.blockerMeta, { color: theme.muted }]}>
+        <ThemedText style={[styles.fieldLabel, { color: theme.muted }]}>
           {t("reauth.googleHint")}
         </ThemedText>
       ) : null}

@@ -46,11 +46,14 @@ export function buildCreateGroupSettlementDto({
   participantIds,
   viewerUid,
   now,
+  writeOff = false,
 }: {
   value: ValidatedGroupSettlement;
   participantIds: string[];
   viewerUid: string;
   now: string;
+  /** TICKET-087: explicit orphan-debt write-off; normal creates keep `false`. */
+  writeOff?: boolean;
 }): CreateGroupSettlementDto {
   const viewerIsCreditor = value.toUserId === viewerUid;
   const walletId = viewerIsCreditor ? value.walletId : null;
@@ -72,6 +75,7 @@ export function buildCreateGroupSettlementDto({
     receiverWalletId: walletId,
     receiverCategoryId: walletId === null ? null : value.categoryId,
     receiverTransactionId: null,
+    writeOff,
   };
 }
 

@@ -1,39 +1,45 @@
 {
   "title": "Delete account",
-  "subtitle": "Review your balances before deleting the account.",
+  "subtitle": "Review your groups and notices before deleting the account.",
   "backHint": "Goes back to the previous screen",
-  "loading": "Checking your balances…",
+  "loading": "Checking your account…",
   "loadErrorTitle": "The account could not be checked",
   "retry": "Try again",
   "retryAccessibility": "Retry the account check",
   "explanation": {
     "title": "What deleting your account means",
     "permanent": "Deletion is permanent: it cannot be undone and you will lose access to the account.",
-    "settled": "You can only delete the account when every debt with your friends and groups is settled, in every currency.",
-    "groupSettled": "In a group, only debts you are part of count: if another member owes a third party, that does not block your deletion.",
+    "settled": "You can delete the account even with pending debts to friends or groups; you do not need to settle them first.",
+    "groupSettled": "If you own a group with more members, you will choose who becomes the new owner before deleting the account.",
     "online": "You need a connection and there can be no changes waiting to upload from this device.",
-    "sharedData": "Expenses and settlements you share stay so the balances of the other members do not change; your profile and identity are removed or anonymised.",
+    "sharedData": "Expenses and settlements you share stay so the balances of the other members do not change; your profile is removed and your identifier is kept only as the key of those records.",
     "legal": "You can read the details in the privacy policy and the terms of use."
   },
   "ready": {
-    "title": "All balances are settled",
-    "body": "You can now continue with the account deletion."
+    "title": "Everything is ready",
+    "body": "You have no groups with more members. You can continue with the account deletion."
   },
-  "blockers": {
-    "title": "Outstanding balances",
-    "hint": "Settle these amounts before deleting the account.",
-    "friendOwesYou": "{{name}} owes you {{amount}}",
-    "youOweFriend": "You owe {{name}} {{amount}}",
-    "youAreOwed": "You are owed {{amount}}",
-    "youOwe": "You owe {{amount}}",
-    "settle": "Settle",
-    "settleHint": "Opens the screen to settle this debt.",
-    "settleFriendAccessibility": "Open {{name}}'s account to settle the debt",
-    "settleGroupAccessibility": "Open the settlement of the group {{name}}",
-    "transfer": "Transfer ownership",
-    "transferHint": "Opens the group to choose another owner.",
-    "transferAccessibility": "Open the group {{name}} to transfer the ownership",
-    "ownedGroupBody": "You are the owner and the group has more members. Transfer the ownership before deleting the account."
+  "successors": {
+    "title": "Groups that continue",
+    "body": "You own these groups. Choose an active member as the new owner before deleting the account.",
+    "owner": "Current owner",
+    "choose": "Choose successor",
+    "noSuccessor": "No successor",
+    "rowAccessibility": "Choose a successor for the group {{group}}",
+    "rowHint": "Opens the list of active members to choose the new owner.",
+    "rowSelectedAccessibility": "Change the successor for the group {{group}}; it is now {{name}}",
+    "rowSelectedHint": "Opens the list of active members to choose another owner.",
+    "pickerTitle": "Choose a successor for {{group}}",
+    "pickerHint": "Choose an active member other than you.",
+    "pickerClose": "Close the successor picker",
+    "optionAccessibility": "Choose {{name}} as the new owner of {{group}}",
+    "optionHint": "When the account is deleted, the group ownership goes to this member.",
+    "missingMember": "Deleted user",
+    "loading": "Loading your groups…",
+    "loadErrorTitle": "Your groups could not be loaded",
+    "loadError": "We could not check the groups that continue. Try again.",
+    "retry": "Try again",
+    "retryAccessibility": "Retry loading your groups"
   },
   "warnings": {
     "offline": "There is no connection. Reconnect to delete the account.",
@@ -61,7 +67,7 @@
     "delete": "Delete account",
     "deleteHint": "Permanently deletes the account and your personal data.",
     "busy": "Deleting the account…",
-    "disabledHint": "Settle every balance and resolve the notices to enable the deletion."
+    "disabledHint": "Resolve the notices and choose a successor for every group to enable the deletion."
   },
   "confirm": {
     "title": "Delete the account",
@@ -77,8 +83,8 @@
     "SIGN_IN_REQUIRED": "Your session expired. Sign in again to delete the account.",
     "OFFLINE": "There is no connection. Reconnect to delete the account.",
     "PENDING_CHANGES": "There are changes waiting to upload. Sync before deleting the account.",
-    "BALANCE_NOT_SETTLED": "You still have outstanding balances. Settle every account before deleting it.",
-    "OWNED_GROUP": "You own a group with more members. Transfer the ownership before deleting the account.",
+    "SUCCESSOR_REQUIRED": "Choose a successor for every owned group before deleting the account.",
+    "INVALID_SUCCESSOR": "The group or the chosen member changed. Review the groups and choose a successor again.",
     "REAUTH_REQUIRED": "We need to confirm your identity before wiping the account.",
     "REAUTH_CANCELLED": "The confirmation was cancelled. The account has not been deleted.",
     "INVALID_PASSWORD": "The password is not correct. Try again.",

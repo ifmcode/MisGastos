@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AccountDeletionError } from "@/features/account-deletion/services/account-deletion.errors";
 import { getAccountDeletionService } from "@/features/account-deletion/services/account-deletion.factory";
+import type { AccountDeletionSuccessors } from "@/features/account-deletion/types/account-deletion.types";
 import {
   useConfirmDialog,
   type UseConfirmDialogResult,
@@ -18,6 +19,9 @@ export const SUCCESS_REDIRECT_MS = 1_500;
 export interface AccountDeletionSubmitInput {
   /** Fresh identity, live status and counters; it re-runs before deleting. */
   reload: () => Promise<AccountDeletionSnapshot>;
+  /** Re-reads the owned groups after a stale successor is rejected. */
+  reloadGroups: () => Promise<void>;
+  successors: AccountDeletionSuccessors;
   isOffline: boolean;
   method: ReauthMethod | null;
   password: string;
@@ -35,12 +39,14 @@ export interface AccountDeletionSubmitController {
 }
 
 /**
- * The destructive part of the screen. It recomputes the settled state right
- * before the call, refuses to run offline or with pending changes, and stays
- * on the screen on every failure so the user keeps the full context.
+ * The destructive part of the screen. It re-reads the preconditions right
+ * before the call, passes the chosen successors and stays on the screen on
+ * every failure so the user keeps the full context.
  */
 export function useAccountDeletionSubmit({
   reload,
+  reloadGroups,
+  successors,
   isOffline,
   method,
   password,
@@ -87,10 +93,6 @@ export function useAccountDeletionSubmit({
           setErrorMessage(t("errors.LOAD_FAILED"));
           return;
         }
-        if (!latest.status.settled) {
-          setErrorMessage(t("errors.BALANCE_NOT_SETTLED"));
-          return;
-        }
         if (latest.pendingCount > 0 || latest.conflictCount > 0) {
           setErrorMessage(t("errors.PENDING_CHANGES"));
           return;
@@ -102,7 +104,9 @@ export function useAccountDeletionSubmit({
           return;
         }
 
-        await getAccountDeletionService().deleteAccount(credentials);
+        await getAccountDeletionService().deleteAccount(credentials, {
+          successors,
+        });
         setSuccess(true);
         redirectTimer.current = setTimeout(() => {
           router.replace("/login" as Href);
@@ -110,13 +114,18 @@ export function useAccountDeletionSubmit({
       } catch (error) {
         const code =
           error instanceof AccountDeletionError ? error.code : "DELETE_FAILED";
+
+        if (code === "INVALID_SUCCESSOR") {
+          await reloadGroups().catch(() => undefined);
+        }
+
         setErrorMessage(tr(`errors.${code}`));
       } finally {
         busyRef.current = false;
         setDeleting(false);
       }
     })();
-  }, [isOffline, method, password, reload, router, t, tr]);
+  }, [isOffline, method, password, reload, reloadGroups, router, successors, t, tr]);
 
   const requestDelete = useCallback(() => {
     open({

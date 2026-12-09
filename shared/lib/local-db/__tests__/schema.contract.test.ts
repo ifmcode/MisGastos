@@ -79,7 +79,7 @@ const REQUIRED_COLUMNS: Record<LocalTableName, readonly string[]> = {
     "id", "ownerId", "participantIds", "pairId", "fromUserId", "toUserId",
     "amountCents", "currency", "date", "note", "createdBy", "createdAt",
     "updatedAt", "deletedAt", "receiverWalletId", "receiverCategoryId",
-    "receiverTransactionId", "revision", "syncStatus",
+    "receiverTransactionId", "writeOff", "revision", "syncStatus",
   ],
   groupExpenses: [
     "id", "ownerId", "groupId", "payerId", "amountCents", "currency",
@@ -91,7 +91,8 @@ const REQUIRED_COLUMNS: Record<LocalTableName, readonly string[]> = {
     "id", "ownerId", "groupId", "participantIds", "pairId", "fromUserId",
     "toUserId", "amountCents", "currency", "date", "note", "createdBy",
     "createdAt", "updatedAt", "deletedAt", "receiverWalletId",
-    "receiverCategoryId", "receiverTransactionId", "revision", "syncStatus",
+    "receiverCategoryId", "receiverTransactionId", "writeOff", "revision",
+    "syncStatus",
   ],
 };
 

@@ -10,6 +10,9 @@ module.exports = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/$1",
   },
+  // The emulator rules suite needs the Firestore emulator; run it with
+  // `npm run test:rules`, never in the plain unit run.
+  testPathIgnorePatterns: ["/node_modules/", "/test/rules/"],
   // The 90% gate measures business logic only. Screens, components, hooks,
   // styles, routes, types, constants, providers and contexts are excluded on
   // purpose; see docs/project/testing/test-guide.md.

@@ -33,6 +33,7 @@ export function toGroupSettlementLocalRow(
     receiverWalletId: settlement.receiverWalletId,
     receiverCategoryId: settlement.receiverCategoryId,
     receiverTransactionId: settlement.receiverTransactionId,
+    writeOff: settlement.writeOff ? 1 : 0,
     revision: settlement.revision,
     syncStatus,
   };
@@ -61,6 +62,7 @@ export function fromGroupSettlementLocalRow(
     receiverWalletId: row.receiverWalletId,
     receiverCategoryId: row.receiverCategoryId,
     receiverTransactionId: row.receiverTransactionId,
+    writeOff: row.writeOff === 1,
     revision: row.revision,
   });
 }

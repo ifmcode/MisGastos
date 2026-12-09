@@ -7,7 +7,7 @@ import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
 import { accountDeletionStyles as styles } from "../styles/account-deletion.styles";
 
-/** Permanent deletion, settled rule, online-only rule and shared-data policy. */
+/** Permanent deletion, shared-data policy and the online-only rule. */
 export function AccountDeletionExplanation() {
   const theme = useFormTheme();
   const { t } = useScopedTranslation("account");

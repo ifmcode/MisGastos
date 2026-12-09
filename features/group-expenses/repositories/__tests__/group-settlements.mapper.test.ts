@@ -29,6 +29,7 @@ describe("mapGroupSettlementDocument", () => {
       receiverWalletId: null,
       receiverCategoryId: null,
       receiverTransactionId: null,
+      writeOff: false,
       revision: 0,
     });
   });
@@ -59,6 +60,21 @@ describe("mapGroupSettlementDocument", () => {
         groupSettlementDocument({ pairId: "" }),
       )?.pairId,
     ).toBe("user-b__user-c");
+  });
+
+  it("defaults a legacy document without writeOff to false", () => {
+    const legacy: Record<string, unknown> = groupSettlementDocument();
+    delete legacy.writeOff;
+
+    expect(mapGroupSettlementDocument("settlement-1", legacy)?.writeOff).toBe(
+      false,
+    );
+    expect(
+      mapGroupSettlementDocument(
+        "settlement-1",
+        groupSettlementDocument({ writeOff: true }),
+      )?.writeOff,
+    ).toBe(true);
   });
 
   it.each([
@@ -157,6 +173,7 @@ describe("group settlement document data", () => {
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
   };
 
   it("writes every key of a new settlement, nulls included", () => {
@@ -164,6 +181,10 @@ describe("group settlement document data", () => {
       ...dto,
       revision: 0,
     });
+  });
+
+  it("persists the writeOff marker of a new settlement", () => {
+    expect(toGroupSettlementData({ ...dto, writeOff: true }).writeOff).toBe(true);
   });
 
   it("writes only the mutable slice on update", () => {

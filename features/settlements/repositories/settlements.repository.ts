@@ -25,7 +25,7 @@ export interface ISettlementsRepository {
   /** Settlement + optional creditor income + notification in one transaction. */
   createSettlement(
     dto: CreateSettlementDto,
-    notification: SettlementNotificationBuilder,
+    notification?: SettlementNotificationBuilder,
   ): Promise<Settlement>;
 
   /** Only mutable fields; the pair, direction and `createdAt` never change. */

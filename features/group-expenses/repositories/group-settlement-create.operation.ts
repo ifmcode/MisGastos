@@ -46,10 +46,13 @@ export interface GroupSettlementMutationOptions {
  * balance in one transaction; the wallet is validated inside it, so an invalid
  * wallet writes nothing at all. The counterpart notification is written after
  * the commit and is best effort on purpose (see `writeGroupSettlementNotification`).
+ *
+ * A write-off (TICKET-087) passes no notification builder: the counterparty
+ * account may be deleted and no money moved.
  */
 export async function createGroupSettlementOperation(
   dto: CreateGroupSettlementDto,
-  notification: GroupSettlementNotificationBuilder,
+  notification?: GroupSettlementNotificationBuilder,
   port: ISettlementMovementPort = new FirebaseSettlementMovementPort(),
   options: GroupSettlementMutationOptions = {},
 ): Promise<GroupSettlement> {
@@ -69,7 +72,7 @@ export async function createGroupSettlementOperation(
     receiverTransactionId: movementDocument ? movementDocument.id : null,
     revision: 0,
   };
-  const event = notification(settlement);
+  const event = notification ? notification(settlement) : null;
   let replayed = false;
 
   await runTransaction(db, async (transaction) => {
@@ -145,7 +148,7 @@ export async function createGroupSettlementOperation(
     }
   });
 
-  if (!replayed) await writeGroupSettlementNotification(event);
+  if (!replayed && event) await writeGroupSettlementNotification(event);
 
   const created = mapGroupSettlementDocument(settlement.id, {
     ...toGroupSettlementData(settlement),

@@ -76,16 +76,16 @@ describe("AccountDeletionService.deleteAccount preconditions", () => {
     });
   });
 
-  it("recomputes the status after reauthentication", async () => {
+  it("re-reads the owned groups for the successors after reauthentication", async () => {
     const harness = createAccountDeletionHarness();
 
     await harness.service.deleteAccount(CREDENTIALS);
 
     const reauth = harness.calls.indexOf("auth.reauthenticateWithPassword");
-    const status = harness.calls.findIndex((call) =>
-      call.startsWith("friends.getOverview:"),
+    const groups = harness.calls.findIndex((call) =>
+      call.startsWith("groups.getGroups:"),
     );
     expect(reauth).toBeGreaterThanOrEqual(0);
-    expect(status).toBeGreaterThan(reauth);
+    expect(groups).toBeGreaterThan(reauth);
   });
 });

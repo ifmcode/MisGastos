@@ -1,7 +1,6 @@
-import type { Group } from "@/features/groups/types/group.types";
-
 import type { IAccountDeletionAuthPort } from "../repositories/account-deletion-auth.port";
 import type { IAccountDeletionRepository } from "../repositories/account-deletion.repository";
+import type { AccountDeletionSuccessors } from "../types/account-deletion.types";
 import type {
   AccountDeletionGroupsPort,
   AccountDeletionLocalStatePort,
@@ -9,8 +8,10 @@ import type {
 } from "./account-deletion.deps";
 import { AccountDeletionError } from "./account-deletion.errors";
 import { runAccountDeletionStep } from "./account-deletion.guards";
+import { purgeGroupMembership } from "./account-deletion.purge-groups";
 import { purgePushToken, restoreLocalWrites } from "./account-deletion.purge.helpers";
 import { isRequiresRecentLoginError } from "./account-deletion.reauth";
+import { assertAccountDeletionSuccessors } from "./account-deletion.successors";
 
 export interface AccountDeletionPurgeDeps {
   repository: IAccountDeletionRepository;
@@ -23,11 +24,13 @@ export interface AccountDeletionPurgeDeps {
 /**
  * Purge stages: push token, pending requests, settlement links, groups and
  * personal collections. Each stage reports `DELETE_FAILED` with the stage to
- * retry; every operation is idempotent.
+ * retry; every operation is idempotent. A group with other members is handed
+ * over to its chosen successor before the account leaves it.
  */
 export async function purgeAccountData(
   deps: AccountDeletionPurgeDeps,
   uid: string,
+  successors: AccountDeletionSuccessors,
 ): Promise<void> {
   await purgePushToken(deps.pushTokens, uid);
 
@@ -39,14 +42,8 @@ export async function purgeAccountData(
 
   await runAccountDeletionStep("groups", async () => {
     const groups = await deps.groups.getGroups(uid);
-    // Defensive re-check before touching any retained row.
-    if (
-      groups.some(
-        (group) => group.ownerId === uid && group.memberIds.length > 1,
-      )
-    ) {
-      throw new AccountDeletionError("OWNED_GROUP", "groups");
-    }
+    // Defensive re-read: a group or member may have changed since selection.
+    assertAccountDeletionSuccessors(groups, uid, successors);
 
     // Clear the receiver link of every retained settlement before the linked
     // incomes are deleted. The query is participant-scoped, so it also covers
@@ -54,7 +51,7 @@ export async function purgeAccountData(
     await deps.repository.unlinkRetainedSettlements(uid);
 
     for (const group of groups) {
-      await purgeGroupMembership(deps, uid, group);
+      await purgeGroupMembership(deps, uid, group, successors);
     }
   });
 
@@ -68,28 +65,6 @@ export async function purgeAccountData(
     await deps.repository.deleteNotifications(uid);
     await deps.repository.deleteAppliedMutations(uid);
   });
-}
-
-async function purgeGroupMembership(
-  deps: AccountDeletionPurgeDeps,
-  uid: string,
-  group: Group,
-): Promise<void> {
-  const isOwner = group.ownerId === uid;
-
-  if (isOwner) {
-    await runAccountDeletionStep("purge-group", () =>
-      deps.repository.purgeSoleMemberGroup(group, uid),
-    );
-    return;
-  }
-
-  await runAccountDeletionStep("anonymize-activity", () =>
-    deps.repository.anonymizeGroupActivity(group.id, uid),
-  );
-  await runAccountDeletionStep("leave-group", () =>
-    deps.groups.leaveGroupForDeletion(uid, group.id),
-  );
 }
 
 /**

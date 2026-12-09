@@ -15,6 +15,7 @@
     "SETTLEMENT_NOT_FOUND": "Esta liquidación ya no existe.",
     "NOT_PARTICIPANT": "No participas en esta liquidación.",
     "NO_DEBT": "No hay deuda pendiente en esa moneda.",
+    "WRITE_OFF_NOT_ALLOWED": "Esa cuenta sigue activa. Recarga la pantalla y usa Liquidar deudas.",
     "AMOUNT_EXCEEDS_DEBT": "El importe supera la deuda pendiente.",
     "CURRENCY_MISMATCH": "La deuda no tiene ese importe en esa moneda.",
     "AMOUNT_REQUIRED": "Introduce el importe.",
@@ -102,6 +103,17 @@
     "settle": "Liquidar deudas",
     "settleAccessibility": "Liquidar la deuda con {{name}}",
     "settleHint": "Abre el formulario para liquidar total o parcialmente la deuda."
+  },
+  "writeOff": {
+    "action": "Cerrar saldo",
+    "actionAccessibility": "Cerrar el saldo pendiente de {{amount}} con {{name}}",
+    "actionHint": "No mueve dinero; cierra la deuda de una cuenta eliminada.",
+    "dialogTitle": "Cerrar saldo pendiente",
+    "dialogMessage": "No se moverá dinero. La deuda de {{amount}} con {{name}} quedará cerrada porque esa cuenta ya no existe.",
+    "dialogConfirm": "Cerrar saldo",
+    "dialogCancel": "Cancelar",
+    "stateTitle": "Saldo cerrado con {{name}} ({{amount}})",
+    "stateMeta": "No se movió dinero"
   },
   "message": {
     "youPaid": "Pagaste {{amount}} a {{name}}",

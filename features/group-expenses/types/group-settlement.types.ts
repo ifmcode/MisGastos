@@ -69,6 +69,12 @@ export interface GroupSettlement {
   receiverWalletId: string | null;
   receiverCategoryId: string | null;
   receiverTransactionId: string | null;
+  /**
+   * TICKET-087: an explicit write-off closes an orphan debt whose counterparty
+   * was deleted and is no longer a member. No money moves (empty receiver link).
+   * Legacy documents without the field map to `false`.
+   */
+  writeOff: boolean;
   /** Optimistic-concurrency counter; legacy documents map to 0. */
   revision: number;
 }

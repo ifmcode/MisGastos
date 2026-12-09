@@ -168,6 +168,7 @@ describe("calculateGroupNetBalances", () => {
     expect(calculateGroupBalances([dinner], settlements, true)).toEqual({
       currencies: [],
       debts: [],
+      directDebts: [],
       simplifyDebts: true,
     });
   });
@@ -397,6 +398,39 @@ describe("calculateGroupBalances", () => {
       { currency: "EUR", fromUserId: "user-a", toUserId: "user-b", amountCents: 1000 },
       { currency: "EUR", fromUserId: "user-b", toUserId: "user-c", amountCents: 1000 },
     ]);
+    // Both toggle states expose the same direct ledger view.
+    expect(simplified.directDebts).toEqual(direct.debts);
+    expect(direct.directDebts).toEqual(direct.debts);
+  });
+
+  it("keeps the orphan direct pair in directDebts when the simplification reroutes it", () => {
+    // b paid for c (c owes b) and c paid for a (a owes c), so c nets zero. The
+    // simplified view drops c and says a owes b, hiding the c->b pair whose
+    // counterparty (b) was deleted; the write-off must still see it.
+    const cOwesDeletedB = buildGroupExpense({
+      id: "c-owes-b",
+      payerId: "user-b",
+      amountCents: 1000,
+      participants: [{ userId: "user-c", shareCents: 1000 }],
+    });
+    const aOwesC = buildGroupExpense({
+      id: "a-owes-c",
+      payerId: "user-c",
+      amountCents: 1000,
+      participants: [{ userId: "user-a", shareCents: 1000 }],
+    });
+
+    const balances = calculateGroupBalances([cOwesDeletedB, aOwesC], [], true);
+
+    expect(balances.simplifyDebts).toBe(true);
+    expect(balances.debts).toEqual([
+      { currency: "EUR", fromUserId: "user-a", toUserId: "user-b", amountCents: 1000 },
+    ]);
+    expect(balances.directDebts).toEqual([
+      { currency: "EUR", fromUserId: "user-a", toUserId: "user-c", amountCents: 1000 },
+      { currency: "EUR", fromUserId: "user-c", toUserId: "user-b", amountCents: 1000 },
+    ]);
+    expect(balances.directDebts).not.toEqual(balances.debts);
   });
 });
 
@@ -421,6 +455,7 @@ describe("getViewerGroupBalance", () => {
         },
       ],
       debts: [],
+      directDebts: [],
       simplifyDebts: true,
     };
 

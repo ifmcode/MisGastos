@@ -11,6 +11,9 @@
   "debtSettle": "Liquidar",
   "debtSettleAccessibility": "Liquidar la deuda: {{from}} debe {{amount}} a {{to}}",
   "debtSettleHint": "Abre el formulario para liquidar total o parcialmente esta deuda.",
+  "debtWriteOff": "Cerrar saldo",
+  "debtWriteOffAccessibility": "Cerrar el saldo pendiente: {{from}} debe {{amount}} a {{to}} con una cuenta eliminada",
+  "debtWriteOffHint": "No mueve dinero; cierra la deuda con una cuenta que ya no existe.",
   "balances": {
     "settle": "Liquidar deudas",
     "settleAccessibility": "Liquidar las deudas del grupo",
@@ -22,6 +25,9 @@
     "listAccessibility": "Deudas del grupo",
     "direct": "Deudas directas",
     "simplified": "Deudas simplificadas",
+    "orphanTitle": "Saldos con cuentas eliminadas",
+    "orphanMessage": "Estas deudas directas no se pueden liquidar porque la otra persona ya no tiene cuenta. Puedes cerrarlas sin mover dinero.",
+    "orphanListAccessibility": "Deudas con cuentas eliminadas",
     "empty": "No hay deudas pendientes en este grupo."
   },
   "youAreOwed": "Te deben {{amount}}",

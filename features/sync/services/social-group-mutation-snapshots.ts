@@ -38,6 +38,14 @@ function readInt(snapshot: Record<string, unknown>, key: string): number {
   return value;
 }
 
+/** Missing marker means a normal (legacy) settlement. */
+function readBoolean(snapshot: Record<string, unknown>, key: string): boolean {
+  const value = snapshot[key];
+  if (value === undefined || value === null) return false;
+  if (typeof value !== "boolean") invalid();
+  return value;
+}
+
 function readArray(snapshot: Record<string, unknown>, key: string): unknown[] {
   const value = snapshot[key];
   if (!Array.isArray(value)) invalid();
@@ -136,6 +144,7 @@ export function readGroupSettlementCreateDto(
     receiverWalletId: readOptional(snapshot, "receiverWalletId"),
     receiverCategoryId: readOptional(snapshot, "receiverCategoryId"),
     receiverTransactionId: readOptional(snapshot, "receiverTransactionId"),
+    writeOff: readBoolean(snapshot, "writeOff"),
   };
 }
 

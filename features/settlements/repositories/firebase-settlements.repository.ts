@@ -28,7 +28,7 @@ export class FirebaseSettlementsRepository implements ISettlementsRepository {
 
   createSettlement(
     dto: CreateSettlementDto,
-    notification: SettlementNotificationBuilder,
+    notification?: SettlementNotificationBuilder,
   ): Promise<Settlement> {
     return createSettlementOperation(dto, notification);
   }

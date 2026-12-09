@@ -12,6 +12,11 @@ jest.mock("@/features/groups/repositories/firebase-groups.repository", () => ({
   FirebaseGroupsRepository: jest.fn(() => ({ kind: "groups" })),
 }));
 
+jest.mock("@/features/friends/repositories/firebase-friends.repository", () => ({
+  FirebaseFriendsRepository: jest.fn(() => ({ kind: "friends" })),
+}));
+
+import { FirebaseFriendsRepository } from "@/features/friends/repositories/firebase-friends.repository";
 import { FirebaseGroupsRepository } from "@/features/groups/repositories/firebase-groups.repository";
 
 import { FirebaseGroupExpensesRepository } from "../../repositories/firebase-group-expenses.repository";
@@ -26,5 +31,6 @@ describe("getGroupSettlementsService", () => {
     expect(FirebaseGroupSettlementsRepository).toHaveBeenCalledTimes(1);
     expect(FirebaseGroupExpensesRepository).toHaveBeenCalledTimes(1);
     expect(FirebaseGroupsRepository).toHaveBeenCalledTimes(1);
+    expect(FirebaseFriendsRepository).toHaveBeenCalledTimes(1);
   });
 });

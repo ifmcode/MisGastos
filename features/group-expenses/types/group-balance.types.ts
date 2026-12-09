@@ -44,13 +44,19 @@ export interface GroupSettlementLedgerEntry {
 }
 
 /**
- * Raw nets plus the suggested transfers. `currencies` is the same in both
- * toggle states; `debts` is the simplified suggestion when `simplifyDebts` is
- * `true` and the direct expense-level debts when it is `false`.
+ * Raw nets plus the two transfer views. `currencies` is the same in both toggle
+ * states; `debts` is the simplified suggestion when `simplifyDebts` is `true`
+ * and the direct expense-level debts when it is `false`.
+ *
+ * `directDebts` is always the pair-level ledger view, so a caller that must
+ * close a stored debt (TICKET-087 write-off) never uses the simplification,
+ * which may route the same money through unrelated members. Exposing both
+ * avoids a second read of the ledger.
  */
 export interface GroupBalances {
   currencies: GroupCurrencyBalances[];
   debts: GroupDebt[];
+  directDebts: GroupDebt[];
   simplifyDebts: boolean;
 }
 

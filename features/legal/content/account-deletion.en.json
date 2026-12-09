@@ -7,7 +7,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "This page explains how to permanently delete your MisGastos account, which conditions must be met, what is deleted and what is retained because it affects other people."
+      "text": "This page explains how to permanently delete your MisGastos account, what is deleted, what is retained because it affects other people and how to close a debt whose counterparty no longer exists."
     },
     {
       "kind": "paragraph",
@@ -30,10 +30,11 @@
       "kind": "list",
       "items": [
         "App path: Settings → Delete account (Ajustes → Eliminar cuenta in the Spanish UI). The action is at the bottom of Settings, separate from Sign out, and opens a confirmation screen.",
-        "It is enabled only when all your friend and group debts are settled in every currency.",
-        "If you own a group with other people, you must transfer ownership first.",
+        "You do not need to settle your debts to delete the account. Financial obligations with other participants do not disappear because you delete your account.",
+        "If you own a group with other members, you choose a successor before deleting; ownership is transferred and then you leave the group.",
         "You must reauthenticate with your password or Google and be online; the flow does not work offline or with pending changes.",
-        "Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is anonymised as “Usuario eliminado”.",
+        "Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is replaced with “Usuario eliminado”.",
+        "The affected participant can close the outstanding balance with Cerrar saldo, which records the write-off without moving money.",
         "If you cannot use the app, you can request deletion by email at ifmcode@gmail.com."
       ]
     },
@@ -49,8 +50,8 @@
         "Open the Settings tab.",
         "Scroll to the danger zone at the bottom of the screen.",
         "Tap Delete account. This action is different from Sign out.",
-        "The confirmation screen /account-deletion opens. It explains that deletion is permanent, shows the state of your balances and asks for a second confirmation.",
-        "If everything is settled, a success check appears and the final Delete account button is enabled.",
+        "The confirmation screen /account-deletion opens. It explains that deletion is permanent, shows the groups that will continue to exist and asks for a second confirmation.",
+        "If you own groups with other members, choose a successor for each one. The final Delete account button is enabled when no successor is missing and there are no pending changes.",
         "Reauthenticate when the app asks. If you cancel reauthentication, nothing is deleted."
       ]
     },
@@ -61,26 +62,19 @@
     {
       "kind": "heading",
       "level": 2,
-      "text": "2. Requirement: all balances settled"
+      "text": "2. You can delete with outstanding debts"
     },
     {
       "kind": "paragraph",
-      "text": "Account deletion requires all balances to be settled. This means exactly:"
-    },
-    {
-      "kind": "list",
-      "items": [
-        "every 1:1 balance with every friend is zero in every currency; and",
-        "your net balance in every group is zero in every currency, for every group you belong to. Debts between other members do not block your deletion: you are not a party to them and leaving does not change their balances."
-      ]
+      "text": "You can request deletion at any time from Settings → Delete account or through the external procedure on this page. Deletion is not conditioned on your friend or group balances being settled."
     },
     {
       "kind": "paragraph",
-      "text": "Currencies are not converted and one currency is not offset against another. An outstanding balance in any currency, with any friend or in any group blocks deletion."
+      "text": "Financial obligations you may have with other participants do not disappear because you delete your account. Amounts and dates remain in the shared ledger and your identity is replaced with “Usuario eliminado”; the affected participant can close that balance with Cerrar saldo, which records the write-off without moving money."
     },
     {
       "kind": "paragraph",
-      "text": "When debts are outstanding, the screen does not show the success check, the button stays disabled and the app lists the blocking debts per friend or group and per currency, with a way to settle them. The check uses current data and is repeated immediately before the destructive operation."
+      "text": "Currencies are not converted and one currency is not offset against another. Each outstanding debt keeps its currency and amount."
     },
     {
       "kind": "heading",
@@ -89,11 +83,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "If you own a group with other people, you cannot delete the account until you transfer ownership to another member. This prevents leaving a group without an owner and without anyone able to manage it."
+      "text": "If you own a group with other members, the app asks you to choose a successor before deleting. Ownership is transferred to that person and then you leave the group, so no group is left without an owner."
     },
     {
       "kind": "paragraph",
-      "text": "A group where you are the only member is deleted as part of the account deletion. Groups you do not own are not deleted: your shared records are retained and anonymised under the shared-data policy."
+      "text": "A group where you are the only member is deleted as part of the account deletion. In groups you do not own, your shared records are retained and your identity is replaced with “Usuario eliminado”."
     },
     {
       "kind": "heading",
@@ -135,8 +129,8 @@
       "items": [
         "Revoke the device's push token so notices stop.",
         "Cancel or delete pending friend requests, group invitations and join requests.",
-        "Leave groups, transfer ownership where required or delete groups where you are the only member.",
-        "Retain and anonymise the shared-ledger entries that also belong to other people, under the shared-data policy.",
+        "Transfer ownership to the chosen successor, leave the groups or delete the groups where you are the only member.",
+        "Retain the shared-ledger entries that also belong to other people and replace your identity with “Usuario eliminado”; free-text notes may still contain personal data and are retained as personal data.",
         "Delete your personal collections: wallets, movements, transfers, categories, profile, public profile, notifications and device tokens.",
         "Delete the Firebase Authentication user.",
         "Delete the local SQLite database, queue, conflicts and AsyncStorage preferences, and return to the sign-in screen."
@@ -159,14 +153,14 @@
       "kind": "list",
       "items": [
         "Amounts, dates and other shared-ledger data are retained because the other participants need them to keep their balances and history.",
-        "Your profile, public profile, display name and discoverable identity are removed or anonymised. You will appear as “Usuario eliminado”.",
+        "Your profile, public profile, display name and discoverable identity are deleted. You will appear as “Usuario eliminado”.",
         "Name snapshots in group activity and friend references are reviewed so they do not expose your identity.",
-        "Free-text descriptions and notes you entered may contain your name or other personal data. They cannot always be reliably erased without altering the record other people see, so the shared ledger is retained and your identity is anonymised."
+        "Free-text descriptions and notes you entered may contain your name or other personal data. They are retained as personal data, are not presented as anonymous and are not automatically rewritten, so the economic record other people see is not altered."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "The balance between the right to erasure and the rights and interests of the other participants is resolved by retaining the ledger and anonymising your identity, without deleting shared records."
+      "text": "The identifier kept in the shared ledger is a pseudonymous reference: it does not resolve to your profile or your account. Retention is limited to keeping the other participants' history and balances and to formulating, exercising or defending claims; we review its necessity and keep it limited to that purpose. The affected participant can close the outstanding balance with Cerrar saldo, without moving money."
     },
     {
       "kind": "heading",
@@ -194,7 +188,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "We may ask for additional information to verify your identity. The same settled-balance and group-ownership conditions apply. We will respond within one month of verifying your identity, extendable where complexity justifies it."
+      "text": "We may ask for additional information to verify your identity. If you own a group with other members, we will ask you to name a successor before completing the request. You are not required to settle debts and the same shared-ledger retention policy applies. We will respond within one month of verifying your identity, extendable where complexity justifies it."
     },
     {
       "kind": "heading",

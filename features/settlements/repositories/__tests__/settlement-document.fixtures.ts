@@ -24,6 +24,7 @@ export function buildSettlementDocument(
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     ...overrides,
   };
 }
@@ -46,6 +47,7 @@ export function buildSettlement(overrides: Partial<Settlement> = {}): Settlement
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     revision: 0,
     ...overrides,
   };
@@ -70,6 +72,7 @@ export function buildCreateSettlementDto(
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     ...overrides,
   };
 }

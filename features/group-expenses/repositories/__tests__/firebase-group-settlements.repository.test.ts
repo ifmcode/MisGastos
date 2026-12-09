@@ -44,6 +44,7 @@ const dto = {
   receiverWalletId: null,
   receiverCategoryId: null,
   receiverTransactionId: null,
+  writeOff: false,
 };
 
 const update = {

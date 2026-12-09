@@ -1,9 +1,9 @@
 import { useCallback } from "react";
 
 import type {
-  AccountDeletionBlocker,
   AccountDeletionIdentity,
-  AccountDeletionStatus,
+  AccountDeletionOwnedGroup,
+  AccountDeletionSuccessors,
 } from "@/features/account-deletion/types/account-deletion.types";
 import type { UseConfirmDialogResult } from "@/shared/hooks/use-confirm-dialog";
 import { useNetworkStatus } from "@/shared/hooks/use-network-status";
@@ -17,6 +17,7 @@ import {
   type ReauthMethod,
 } from "./use-account-deletion-reauth";
 import { useAccountDeletionSubmit } from "./use-account-deletion-submit";
+import { useAccountDeletionSuccessors } from "./use-account-deletion-successors";
 
 export type { ReauthMethod };
 
@@ -25,8 +26,13 @@ export interface AccountDeletionController {
   /** Already translated; a delete failure wins over a load failure. */
   errorMessage: string | null;
   identity: AccountDeletionIdentity | null;
-  deletionStatus: AccountDeletionStatus | null;
-  blockers: AccountDeletionBlocker[];
+  ownedGroups: AccountDeletionOwnedGroup[];
+  successors: AccountDeletionSuccessors;
+  setSuccessor: (groupId: string, uid: string) => void;
+  groupsLoading: boolean;
+  groupsError: string | null;
+  retryGroups: () => void;
+  allSuccessorsChosen: boolean;
   pendingCount: number;
   conflictCount: number;
   isOffline: boolean;
@@ -45,16 +51,19 @@ export interface AccountDeletionController {
 }
 
 /**
- * Everything the account-deletion screen needs: the live check, the offline
- * flag, the reauthentication choice and the destructive call. Navigation only
- * happens on success; failures stay on this screen.
+ * Everything the account-deletion screen needs: the live check, the owned
+ * groups and successors, the offline flag, the reauthentication choice and the
+ * destructive call. Navigation only happens on success; failures stay here.
  */
 export function useAccountDeletionScreen(): AccountDeletionController {
   const check = useAccountDeletionStatus();
   const { isOffline } = useNetworkStatus();
+  const groups = useAccountDeletionSuccessors(check.identity?.uid);
   const reauth = useAccountDeletionReauth(check.identity?.providerIds ?? []);
   const submit = useAccountDeletionSubmit({
     reload: check.reload,
+    reloadGroups: groups.reload,
+    successors: groups.successors,
     isOffline,
     method: reauth.method,
     password: reauth.password,
@@ -65,21 +74,28 @@ export function useAccountDeletionScreen(): AccountDeletionController {
     check.retry();
   }, [check, submit]);
 
+  const groupsReady = !groups.loading && groups.error === null;
   const canDelete =
     !submit.deleting &&
     !submit.success &&
-    check.deletionStatus?.settled === true &&
     reauth.methods.length > 0 &&
     !isOffline &&
     check.pendingCount === 0 &&
-    check.conflictCount === 0;
+    check.conflictCount === 0 &&
+    groupsReady &&
+    groups.allSuccessorsChosen;
 
   return {
     status: check.status,
     errorMessage: submit.errorMessage ?? check.errorMessage,
     identity: check.identity,
-    deletionStatus: check.deletionStatus,
-    blockers: check.blockers,
+    ownedGroups: groups.ownedGroups,
+    successors: groups.successors,
+    setSuccessor: groups.setSuccessor,
+    groupsLoading: groups.loading,
+    groupsError: groups.error,
+    retryGroups: groups.reload,
+    allSuccessorsChosen: groups.allSuccessorsChosen,
     pendingCount: check.pendingCount,
     conflictCount: check.conflictCount,
     isOffline,

@@ -53,6 +53,12 @@ export interface Settlement {
   receiverWalletId: string | null;
   receiverCategoryId: string | null;
   receiverTransactionId: string | null;
+  /**
+   * TICKET-087: an explicit write-off closes an orphan debt whose counterparty
+   * was deleted. No money moves (the receiver link is empty). Legacy documents
+   * without the field map to `false`; normal settlements always send `false`.
+   */
+  writeOff: boolean;
   /** Optimistic-concurrency counter; legacy documents map to 0. */
   revision: number;
 }

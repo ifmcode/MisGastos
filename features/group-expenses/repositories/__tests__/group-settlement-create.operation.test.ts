@@ -55,6 +55,7 @@ function buildDto(
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     ...overrides,
   };
 }

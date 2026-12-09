@@ -58,6 +58,34 @@ export const friendDetailStyles = StyleSheet.create({
     fontWeight: "600",
   },
 
+  // Orphan debt (TICKET-087)
+  orphanCard: {
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    gap: 8,
+  },
+  orphanRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    minHeight: 44,
+  },
+  orphanAction: {
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    minHeight: 44,
+    minWidth: 44,
+  },
+  orphanActionText: {
+    fontSize: 13,
+    fontWeight: "700",
+  },
+
   // Shared interaction states
   actionDisabled: {
     opacity: 0.5,

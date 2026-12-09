@@ -49,6 +49,10 @@
     "youOwe": "Le debes {{amount}}",
     "settled": "En paz"
   },
+  "orphanDebt": {
+    "title": "Saldo con una cuenta eliminada",
+    "message": "Esta cuenta ya no existe. Puedes cerrar el saldo pendiente para dejar la deuda a cero; no se moverá dinero."
+  },
   "removeDialog": {
     "title": "Eliminar amigo",
     "message": "{{name}} dejará de estar en tu lista de amigos. Podréis volver a enviaros solicitudes cuando queráis.",

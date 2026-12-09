@@ -70,6 +70,34 @@ export function assertPairMembers(
 }
 
 /**
+ * TICKET-087 write-off path: only the current member writes it and the
+ * counterparty must have left the group (deleted account), so a live member is
+ * never written off. The normal create keeps `assertPairMembers`.
+ */
+export function assertWriteOffCounterparty(
+  group: Group,
+  counterpartyUid: string,
+): void {
+  if (
+    counterpartyUid.length === 0 ||
+    counterpartyUid === group.ownerId ||
+    isGroupMember(group.memberIds, counterpartyUid)
+  ) {
+    throw new GroupExpenseOperationError("WRITE_OFF_NOT_ALLOWED");
+  }
+}
+
+/**
+ * TICKET-087: a live account still has its `publicProfiles` document, so a
+ * member who was removed from `memberIds` would pass the membership check. The
+ * profile is the authoritative "account gone" proof and mirrors the rules; the
+ * membership guard stays separate.
+ */
+export function assertWriteOffCounterpartyProfile(hasProfile: boolean): void {
+  if (hasProfile) throw new GroupExpenseOperationError("WRITE_OFF_NOT_ALLOWED");
+}
+
+/**
  * Only the creditor owns the income movement, so a wallet sent by the debtor is
  * a field failure of that input; the rules enforce the same invariant.
  */

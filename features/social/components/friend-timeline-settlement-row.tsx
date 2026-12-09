@@ -30,7 +30,7 @@ export function FriendTimelineSettlementRow({
 }: FriendTimelineSettlementRowProps) {
   const theme = useFormTheme();
   const locale = useAppLocale();
-  const { t } = useTranslation("settlements");
+  const { t } = useTranslation(["settlements", "friends"]);
   const { t: tShared } = useTranslation("sharedExpenses");
   const { settlement } = entry;
 
@@ -40,27 +40,30 @@ export function FriendTimelineSettlementRow({
     friends,
     friendUid,
     tShared("friendFallback"),
+    t("friends:friends.deletedUser"),
   );
   const amount = locale.formatCurrency(
     centsToAmount(settlement.amountCents),
     settlement.currency,
   );
-  const title =
-    settlement.fromUserId === viewerUid
+  const title = settlement.writeOff
+    ? t("writeOff.stateTitle", { name: friendName, amount })
+    : settlement.fromUserId === viewerUid
       ? t("message.youPaid", { amount, name: friendName })
       : t("message.youReceived", { amount, name: friendName });
-  const note = settlement.note.trim();
+  const note = settlement.writeOff ? "" : settlement.note.trim();
+  const meta = settlement.writeOff ? t("writeOff.stateMeta") : note;
   const date = locale.formatDate(settlement.date);
-  const accessibilityLabel = joinMetaParts([date, title, note]);
+  const accessibilityLabel = joinMetaParts([date, title, meta]);
 
   return (
     <TimelineRow
       date={settlement.date}
-      icon="cash-outline"
+      icon={settlement.writeOff ? "checkmark-done-outline" : "cash-outline"}
       iconColor={theme.success}
       iconBackground={theme.successSurface}
       title={title}
-      meta={note.length > 0 ? note : undefined}
+      meta={meta.length > 0 ? meta : undefined}
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={t("message.openHint")}
       onPress={() => onOpen(settlement)}

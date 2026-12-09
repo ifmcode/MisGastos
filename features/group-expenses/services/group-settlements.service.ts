@@ -1,4 +1,5 @@
 import type { IGroupsRepository } from "@/features/groups/repositories/groups.repository";
+import type { CurrencyCode } from "@/shared/constants/currencies";
 
 import type { IGroupExpensesRepository } from "../repositories/group-expenses.repository";
 import type { IGroupSettlementsRepository } from "../repositories/group-settlements.repository";
@@ -11,6 +12,7 @@ import { createGroupSettlementRecord } from "./group-settlement-create";
 import { deleteGroupSettlementRecord } from "./group-settlement-delete";
 import { GroupExpenseOperationError } from "./group-expense.errors";
 import { assertGroupExpenseMember } from "./group-expense-guards";
+import type { IGroupSettlementProfilePort } from "./group-settlement-profile.port";
 import {
   assertGroupSettlementParticipant,
   requireGroupForSettlement,
@@ -19,6 +21,7 @@ import {
 } from "./group-settlement-guards";
 import { updateGroupSettlementRecord } from "./group-settlement-update";
 import type { GroupSettlementWriteDeps } from "./group-settlement-write-deps";
+import { writeOffGroupSettlementRecord } from "./group-settlement-write-off";
 
 /**
  * Group debt settlements (TICKET-010 Phase B). The service owns the membership,
@@ -35,8 +38,14 @@ export class GroupSettlementsService {
     repository: IGroupSettlementsRepository,
     groupsRepository: IGroupsRepository,
     expensesRepository: IGroupExpensesRepository,
+    profiles: IGroupSettlementProfilePort,
   ) {
-    this.writeDeps = { repository, groupsRepository, expensesRepository };
+    this.writeDeps = {
+      repository,
+      groupsRepository,
+      expensesRepository,
+      profiles,
+    };
   }
 
   /** Every settlement of the group, soft-deleted included, newest first. */
@@ -81,6 +90,29 @@ export class GroupSettlementsService {
     const viewer = requireGroupSettlementViewer(viewerUid);
 
     return createGroupSettlementRecord(this.writeDeps, viewer, input);
+  }
+
+  /**
+   * TICKET-087: closes an orphan group debt whose counterparty is no longer a
+   * member. The full outstanding pair balance is written off with
+   * `writeOff: true`, without a wallet and without notifying the deleted
+   * account.
+   */
+  async writeOffGroupSettlement(
+    viewerUid: string,
+    groupId: string,
+    counterpartyUid: string,
+    currency: CurrencyCode,
+  ): Promise<GroupSettlement> {
+    const viewer = requireGroupSettlementViewer(viewerUid);
+
+    return writeOffGroupSettlementRecord(
+      this.writeDeps,
+      viewer,
+      groupId,
+      counterpartyUid,
+      currency,
+    );
   }
 
   async updateGroupSettlement(

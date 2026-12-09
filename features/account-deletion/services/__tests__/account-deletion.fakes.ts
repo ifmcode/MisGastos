@@ -1,13 +1,9 @@
-import type { FriendsOverview } from "@/features/friends/types/friend.types";
-import type { GroupBalances } from "@/features/group-expenses/types/group-balance.types";
 import type { Group } from "@/features/groups/types/group.types";
 
 import type { IAccountDeletionAuthPort } from "../../repositories/account-deletion-auth.port";
 import type { IAccountDeletionRepository } from "../../repositories/account-deletion.repository";
 import type {
   AccountDeletionConnectivityPort,
-  AccountDeletionFriendsPort,
-  AccountDeletionGroupExpensesPort,
   AccountDeletionGroupsPort,
   AccountDeletionLocalStatePort,
   AccountDeletionPendingState,
@@ -16,12 +12,6 @@ import type {
 import type { AccountDeletionIdentity } from "../../types/account-deletion.types";
 
 export type CallLog = string[];
-
-const EMPTY_OVERVIEW: FriendsOverview = {
-  friends: [],
-  incoming: [],
-  outgoing: [],
-};
 
 export class FakeAccountDeletionRepository
   implements IAccountDeletionRepository
@@ -132,66 +122,72 @@ function mayFail(failures: Map<string, unknown>, key: string): void {
   if (failure) throw failure;
 }
 
-export class FakeAccountDeletionFriendsPort
-  implements AccountDeletionFriendsPort
-{
-  overview: FriendsOverview = EMPTY_OVERVIEW;
-  failure: Error | null = null;
-
-  constructor(private readonly calls: CallLog) {}
-
-  async getOverview(uid: string): Promise<FriendsOverview> {
-    this.calls.push(`friends.getOverview:${uid}`);
-    if (this.failure) throw this.failure;
-    return this.overview;
-  }
-}
-
 export class FakeAccountDeletionGroupsPort implements AccountDeletionGroupsPort {
   groups: Group[] = [];
   sequence: Group[][] = [];
   leaveFailure: Error | null = null;
+  transferFailure: Error | null = null;
 
   constructor(private readonly calls: CallLog) {}
 
   async getGroups(uid: string): Promise<Group[]> {
     this.calls.push(`groups.getGroups:${uid}`);
     const next = this.sequence.shift();
-    return next ?? this.groups;
+    if (next) return next;
+
+    return this.groups.filter((group) => group.memberIds.includes(uid));
+  }
+
+  async transferOwnershipForDeletion(
+    uid: string,
+    groupId: string,
+    newOwnerId: string,
+  ): Promise<Group> {
+    this.calls.push(
+      `groups.transferOwnershipForDeletion:${uid}:${groupId}:${newOwnerId}`,
+    );
+    if (this.transferFailure) throw this.transferFailure;
+
+    const group = this.find(groupId);
+    if (group.ownerId !== uid) throw new Error("not the owner");
+
+    const updated: Group = {
+      ...group,
+      ownerId: newOwnerId,
+      memberIds: [
+        newOwnerId,
+        ...group.memberIds.filter((memberId) => memberId !== newOwnerId),
+      ],
+    };
+    this.replace(updated);
+
+    return updated;
   }
 
   async leaveGroupForDeletion(uid: string, groupId: string): Promise<Group> {
     this.calls.push(`groups.leaveGroupForDeletion:${uid}:${groupId}`);
     if (this.leaveFailure) throw this.leaveFailure;
 
-    const group = this.groups.find((item) => item.id === groupId);
-    if (!group) throw new Error("group not found");
-
-    return {
+    const group = this.find(groupId);
+    const updated: Group = {
       ...group,
       memberIds: group.memberIds.filter((memberId) => memberId !== uid),
     };
+    this.replace(updated);
+
+    return updated;
   }
-}
 
-export class FakeAccountDeletionGroupExpensesPort
-  implements AccountDeletionGroupExpensesPort
-{
-  readonly balances = new Map<string, GroupBalances>();
+  private find(groupId: string): Group {
+    const group = this.groups.find((item) => item.id === groupId);
+    if (!group) throw new Error("group not found");
 
-  constructor(private readonly calls: CallLog) {}
+    return group;
+  }
 
-  async getGroupBalances(
-    uid: string,
-    groupId: string,
-  ): Promise<GroupBalances> {
-    this.calls.push(`groupExpenses.getGroupBalances:${uid}:${groupId}`);
-    return (
-      this.balances.get(groupId) ?? {
-        currencies: [],
-        debts: [],
-        simplifyDebts: true,
-      }
+  private replace(group: Group): void {
+    this.groups = this.groups.map((item) =>
+      item.id === group.id ? group : item,
     );
   }
 }

@@ -103,7 +103,7 @@ export function GroupSettlementDetailScreen({
           fields={view.fields}
           missing={!settlement}
           disabled={screen.pending}
-          showEdit={screen.isParticipant}
+          showEdit={screen.isParticipant && !settlement?.writeOff}
           showDelete={screen.isParticipant}
           labels={view.labels}
           missingLabels={view.missingLabels}

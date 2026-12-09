@@ -8,13 +8,15 @@ export interface FriendDetailModalsProps {
   editor: SharedExpenseEditorController;
   friends: readonly Friend[];
   removeConfirm: UseConfirmDialogResult;
+  writeOffConfirm: UseConfirmDialogResult;
 }
 
-/** Create/edit sheet and the remove-friend confirmation. */
+/** Create/edit sheet, the remove-friend confirmation and the orphan write-off. */
 export function FriendDetailModals({
   editor,
   friends,
   removeConfirm,
+  writeOffConfirm,
 }: FriendDetailModalsProps) {
   return (
     <>
@@ -28,6 +30,16 @@ export function FriendDetailModals({
         cancelLabel={removeConfirm.cancelLabel}
         onConfirm={removeConfirm.confirm}
         onCancel={removeConfirm.close}
+      />
+
+      <ConfirmDialog
+        visible={writeOffConfirm.visible}
+        title={writeOffConfirm.title}
+        message={writeOffConfirm.message}
+        confirmLabel={writeOffConfirm.confirmLabel}
+        cancelLabel={writeOffConfirm.cancelLabel}
+        onConfirm={writeOffConfirm.confirm}
+        onCancel={writeOffConfirm.close}
       />
     </>
   );

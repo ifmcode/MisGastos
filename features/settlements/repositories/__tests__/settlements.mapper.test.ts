@@ -1,7 +1,11 @@
 import { describe, expect, it } from "@jest/globals";
 
 import { mapSettlementDocument } from "../settlements.mapper";
-import { buildSettlementDocument } from "./settlement-document.fixtures";
+import { toSettlementData } from "../settlements.data";
+import {
+  buildCreateSettlementDto,
+  buildSettlementDocument,
+} from "./settlement-document.fixtures";
 
 describe("mapSettlementDocument", () => {
   it("maps a valid document and trims its strings", () => {
@@ -47,6 +51,25 @@ describe("mapSettlementDocument", () => {
         buildSettlementDocument({ pairId: "" }),
       )?.pairId,
     ).toBe("user-a__user-b");
+  });
+
+  it("defaults a legacy document without writeOff to false", () => {
+    const legacy = buildSettlementDocument();
+    delete legacy.writeOff;
+
+    expect(mapSettlementDocument("settlement-1", legacy)?.writeOff).toBe(false);
+    expect(
+      mapSettlementDocument(
+        "settlement-1",
+        buildSettlementDocument({ writeOff: true }),
+      )?.writeOff,
+    ).toBe(true);
+  });
+
+  it("persists the writeOff marker of a new settlement", () => {
+    expect(
+      toSettlementData(buildCreateSettlementDto({ writeOff: true })).writeOff,
+    ).toBe(true);
   });
 
   it("drops malformed documents", () => {

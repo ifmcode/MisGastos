@@ -19,7 +19,7 @@ import { createGroupWithFriends } from "./group-create";
 import { loadGroupActivity } from "./group-activity.read";
 import type { IGroupBalancePort } from "./group-balance.port";
 import { assertGroupMember, requireGroupViewer } from "./group-guards";
-import { GroupsJoinUseCases } from "./groups-join.usecases";
+import { GroupsDeletionUseCases } from "./groups-deletion.usecases";
 import {
   leaveGroupRecord,
   removeGroupMemberRecord,
@@ -42,7 +42,7 @@ import {
 } from "./group-write";
 
 /** Groups use cases; guards, validation and persistence live in helpers. */
-export class GroupsService extends GroupsJoinUseCases {
+export class GroupsService extends GroupsDeletionUseCases {
   constructor(
     repository: IGroupsRepository,
     friendsRepository: IFriendsRepository,
@@ -94,22 +94,6 @@ export class GroupsService extends GroupsJoinUseCases {
   /** A non-owner leaves; blocked by the owner check and the zero-balance guard. */
   async leaveGroup(viewerUid: string, groupId: string): Promise<Group> {
     return leaveGroupRecord(this.writeDeps, requireGroupViewer(viewerUid), groupId);
-  }
-
-  /**
-   * Account-purge leave (TICKET-081): same guards as `leaveGroup`, but the
-   * `member-left` event never stores the deleted account's display name.
-   */
-  async leaveGroupForDeletion(
-    viewerUid: string,
-    groupId: string,
-  ): Promise<Group> {
-    return leaveGroupRecord(
-      this.writeDeps,
-      requireGroupViewer(viewerUid),
-      groupId,
-      { targetName: null },
-    );
   }
 
   /** Owner-only; the target must be an active member and not the current owner. */

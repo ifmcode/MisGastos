@@ -64,14 +64,16 @@ export async function executeSettlementMutation(
     throw new SyncMutationError("INVALID", "SYNC_OPERATION_INVALID");
   }
 
-  const notification = readNotification(mutation.localSnapshot);
+  const dto = readSettlementCreateDto(mutation.localSnapshot);
   const options: SettlementMutationOptions = { id: settlementId, sync };
-  const result = await createSettlementOperation(
-    readSettlementCreateDto(mutation.localSnapshot),
-    () => notification,
-    undefined,
-    options,
-  );
+  const result = dto.writeOff
+    ? await createSettlementOperation(dto, undefined, undefined, options)
+    : await createSettlementOperation(
+        dto,
+        () => readNotification(mutation.localSnapshot),
+        undefined,
+        options,
+      );
 
   return {
     status: "applied",

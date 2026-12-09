@@ -32,13 +32,14 @@ export function FriendTimelineExpenseRow({
 }: FriendTimelineExpenseRowProps) {
   const theme = useFormTheme();
   const locale = useAppLocale();
-  const { t } = useTranslation("sharedExpenses");
+  const { t } = useTranslation(["sharedExpenses", "friends"]);
   const { expense } = entry;
 
   const payerName = getSharedExpenseParticipantName(
     friends,
     expense.payerId,
     t("friendFallback"),
+    t("friends:friends.deletedUser"),
   );
   const payerLabel =
     expense.payerId === viewerUid

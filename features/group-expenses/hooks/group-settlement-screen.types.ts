@@ -12,6 +12,7 @@ import type {
   GroupSettlementDirection,
   GroupSettlementFormValues,
 } from "../utils/group-settlement-form.types";
+import type { GroupDebtWriteOffController } from "./use-group-debt-write-off";
 import type { GroupSettlementLoadStatus } from "./use-group-settlement-load";
 
 export type GroupSettlementScreenStatus =
@@ -46,10 +47,14 @@ export interface GroupSettlementScreenController {
   initialValues: GroupSettlementFormValues | null;
   /** Debts listed by the select step; empty means nothing to settle. */
   debts: GroupDebt[];
+  /** Direct orphan edges whose counterparty left, with their write-off action. */
+  orphanDebts: GroupDebt[];
   /** Group setting behind the direct/simplified caption of the select step. */
   simplifyDebts: boolean;
   /** Opens the form of the chosen pair on the same route. */
   selectDebt: (debt: GroupDebt) => void;
+  /** Confirmation and close-balance action for orphan debts of the list. */
+  writeOff: GroupDebtWriteOffController;
   wallets: Wallet[];
   categories: Category[];
   fieldErrors: GroupSettlementFieldErrors;

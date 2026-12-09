@@ -10,6 +10,7 @@ import {
 import { MIGRATION_002 } from "../migrations/migration-002";
 import { MIGRATION_003 } from "../migrations/migration-003";
 import { MIGRATION_004 } from "../migrations/migration-004";
+import { MIGRATION_005 } from "../migrations/migration-005";
 
 import { buildRow } from "./db.fixtures";
 
@@ -64,6 +65,7 @@ describe("migrateLocalDatabase", () => {
       ...MIGRATION_002.statements,
       ...MIGRATION_003.statements,
       ...MIGRATION_004.statements,
+      ...MIGRATION_005.statements,
     ]);
   });
 

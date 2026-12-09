@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import { AccountDeletionError } from "@/features/account-deletion/services/account-deletion.errors";
 import { getAccountDeletionService } from "@/features/account-deletion/services/account-deletion.factory";
 import type {
-  AccountDeletionBlocker,
   AccountDeletionIdentity,
   AccountDeletionStatus,
 } from "@/features/account-deletion/types/account-deletion.types";
@@ -28,7 +27,6 @@ export interface AccountDeletionStatusController {
   errorMessage: string | null;
   identity: AccountDeletionIdentity | null;
   deletionStatus: AccountDeletionStatus | null;
-  blockers: AccountDeletionBlocker[];
   pendingCount: number;
   conflictCount: number;
   retry: () => void;
@@ -37,9 +35,9 @@ export interface AccountDeletionStatusController {
 }
 
 /**
- * Live settled-balance check: identity + friend/group ledgers from the service
- * and the fresh local counters from the sync overview. It runs on focus and
- * again before the destructive call, never from a cached flag.
+ * Live account check: identity, the always-ready status from the service and
+ * the fresh local counters from the sync overview. It runs on focus and again
+ * before the destructive call, never from a cached flag.
  */
 export function useAccountDeletionStatus(): AccountDeletionStatusController {
   const { t, tr } = useScopedTranslation("account");
@@ -128,7 +126,6 @@ export function useAccountDeletionStatus(): AccountDeletionStatusController {
     errorMessage,
     identity,
     deletionStatus,
-    blockers: deletionStatus?.blockers ?? [],
     pendingCount,
     conflictCount,
     retry,

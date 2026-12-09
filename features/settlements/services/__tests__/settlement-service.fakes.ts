@@ -14,7 +14,7 @@ import { buildSettlement } from "../../repositories/__tests__/settlement-documen
 export interface CreatedSettlement {
   dto: CreateSettlementDto;
   settlement: Settlement;
-  notification: NotificationWrite;
+  notification: NotificationWrite | undefined;
 }
 
 /** In-memory settlements repository; the service is tested without Firestore. */
@@ -49,13 +49,13 @@ export class FakeSettlementsRepository implements ISettlementsRepository {
 
   async createSettlement(
     dto: CreateSettlementDto,
-    notification: (settlement: Settlement) => NotificationWrite,
+    notification?: (settlement: Settlement) => NotificationWrite,
   ): Promise<Settlement> {
     const settlement = buildSettlement({
       ...dto,
       id: `created-${this.created.length + 1}`,
     });
-    const event = notification(settlement);
+    const event = notification ? notification(settlement) : undefined;
 
     this.created.push({ dto, settlement, notification: event });
     this.settlements.push(settlement);
@@ -84,12 +84,14 @@ export class FakeSettlementsRepository implements ISettlementsRepository {
   }
 }
 
-/** Only `getFriendship` is needed; every other method is unused here. */
+/** Only the friendship helpers are needed; every other method is unused here. */
 export function fakeFriendsRepository(
   isFriend: boolean,
+  profile: unknown = null,
 ): IFriendsRepository {
   return {
     getFriendship: async () => (isFriend ? { id: "pair" } : null),
+    getPublicProfile: async () => profile,
   } as unknown as IFriendsRepository;
 }
 

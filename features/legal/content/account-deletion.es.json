@@ -7,7 +7,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Esta página explica cómo eliminar permanentemente tu cuenta de MisGastos, qué condiciones deben cumplirse, qué se borra y qué se conserva por afectar a otras personas."
+      "text": "Esta página explica cómo eliminar permanentemente tu cuenta de MisGastos, qué se borra, qué se conserva por afectar a otras personas y cómo cerrar una deuda cuya contraparte ya no existe."
     },
     {
       "kind": "paragraph",
@@ -30,10 +30,11 @@
       "kind": "list",
       "items": [
         "Ruta en la app: Ajustes → Eliminar cuenta. La acción está al final de Ajustes, separada de Cerrar sesión, y abre una pantalla de confirmación.",
-        "Solo se habilita cuando todas tus deudas con amigos y grupos están saldadas en todas las monedas.",
-        "Si eres propietario de un grupo con otras personas, primero debes transferir la propiedad.",
+        "No necesitas liquidar tus deudas para eliminar la cuenta. Las obligaciones económicas con otros participantes no desaparecen por borrar tu cuenta.",
+        "Si eres propietario de un grupo con más miembros, eliges un sucesor antes de borrar; la propiedad se transfiere y después sales del grupo.",
         "Debes volver a autenticarte con contraseña o Google y tener conexión; el flujo no funciona sin conexión ni con cambios pendientes.",
-        "Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes y fechas del libro compartido se conservan para los demás participantes y tu identidad se anonimiza como «Usuario eliminado».",
+        "Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes y fechas del libro compartido se conservan para los demás participantes y tu identidad se sustituye por «Usuario eliminado».",
+        "El participante afectado puede cerrar el saldo pendiente con Cerrar saldo, que registra la condonación sin mover dinero.",
         "Si no puedes usar la app, puedes solicitar la eliminación por correo a ifmcode@gmail.com."
       ]
     },
@@ -49,8 +50,8 @@
         "Entra en la pestaña Ajustes.",
         "Desplázate hasta la zona de acciones peligrosas, al final de la pantalla.",
         "Pulsa Eliminar cuenta. Esta acción es distinta de Cerrar sesión.",
-        "Se abre la pantalla de confirmación /account-deletion, que explica que la eliminación es permanente, muestra el estado de tus saldos y te pide una confirmación adicional.",
-        "Si todo está saldado, aparecerá una marca de confirmación y se habilitará el botón final Eliminar cuenta.",
+        "Se abre la pantalla de confirmación /account-deletion, que explica que la eliminación es permanente, muestra los grupos que seguirán existiendo y te pide una confirmación adicional.",
+        "Si eres propietario de grupos con más miembros, elige un sucesor para cada uno. El botón final Eliminar cuenta se habilita cuando no falta ningún sucesor y no hay cambios pendientes.",
         "Vuelve a autenticarte cuando la app lo solicite. Si cancelas la reautenticación, no se borra nada."
       ]
     },
@@ -61,26 +62,19 @@
     {
       "kind": "heading",
       "level": 2,
-      "text": "2. Requisito: todas las cuentas saldadas"
+      "text": "2. Puedes borrar con deudas pendientes"
     },
     {
       "kind": "paragraph",
-      "text": "Para eliminar la cuenta, se exige que todas las cuentas estén saldadas. Esto significa exactamente:"
-    },
-    {
-      "kind": "list",
-      "items": [
-        "cada saldo 1:1 con cada amigo es cero en cada moneda; y",
-        "tu saldo neto en cada grupo es cero en cada moneda, para todos los grupos a los que perteneces. Las deudas entre otros miembros no bloquean tu baja: no participas en ellas y salir no altera sus saldos."
-      ]
+      "text": "Puedes solicitar la eliminación de tu cuenta en cualquier momento, desde Ajustes → Eliminar cuenta o mediante el procedimiento externo indicado en esta página. La eliminación no está condicionada a que tus saldos con amigos o grupos estén liquidados."
     },
     {
       "kind": "paragraph",
-      "text": "No se convierte entre monedas ni se compensa una moneda con otra. Un saldo pendiente en cualquier moneda, con cualquier amigo o en cualquier grupo, bloquea la eliminación."
+      "text": "Las obligaciones económicas que puedas tener con otros participantes no desaparecen por eliminar tu cuenta. Los importes y fechas se conservan en el libro compartido y tu identidad se sustituye por «Usuario eliminado»; el participante afectado puede cerrar ese saldo con Cerrar saldo, que registra la condonación sin mover dinero."
     },
     {
       "kind": "paragraph",
-      "text": "Cuando hay deudas pendientes, la pantalla no muestra la marca de confirmación, el botón permanece deshabilitado y la app enumera las deudas que bloquean el borrado por amigo o grupo y por moneda, con un acceso para liquidarlas. La comprobación se hace con los datos actuales y se vuelve a hacer justo antes de la operación destructiva."
+      "text": "No se convierte entre monedas ni se compensa una moneda con otra. Cada deuda pendiente conserva su moneda y su importe."
     },
     {
       "kind": "heading",
@@ -89,11 +83,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "Si eres propietario de un grupo con otras personas, no puedes eliminar la cuenta hasta transferir la propiedad a otro miembro. Así se evita dejar un grupo sin propietario y sin nadie que pueda gestionarlo."
+      "text": "Si eres propietario de un grupo con más miembros, la app te pide elegir un sucesor antes de borrar. La propiedad se transfiere a esa persona y después sales del grupo, para no dejar un grupo sin propietario."
     },
     {
       "kind": "paragraph",
-      "text": "Un grupo del que eres el único miembro se elimina como parte del borrado de la cuenta. Los grupos de los que no eres propietario no se eliminan: tus registros compartidos se conservan y se anonimizan según la política de datos compartidos."
+      "text": "Un grupo del que eres el único miembro se elimina como parte del borrado de la cuenta. En los grupos de los que no eres propietario, tus registros compartidos se conservan y tu identidad se sustituye por «Usuario eliminado»."
     },
     {
       "kind": "heading",
@@ -135,8 +129,8 @@
       "items": [
         "Revocar el token push del dispositivo para dejar de recibir avisos.",
         "Cancelar o eliminar las solicitudes de amistad, invitaciones de grupo y solicitudes para unirse que estén pendientes.",
-        "Salir de los grupos, transferir la propiedad cuando corresponda o eliminar los grupos en los que eres el único miembro.",
-        "Conservar y anonimizar las entradas del libro compartido que también pertenecen a otras personas, según la política de datos compartidos.",
+        "Transferir la propiedad al sucesor elegido, salir de los grupos o eliminar los grupos en los que eres el único miembro.",
+        "Conservar las entradas del libro compartido que también pertenecen a otras personas y sustituir tu identidad por «Usuario eliminado»; las notas libres pueden seguir conteniendo datos personales y se conservan como dato personal retenido.",
         "Borrar tus colecciones personales: carteras, movimientos, transferencias, categorías, perfil, perfil público, notificaciones y tokens de dispositivo.",
         "Borrar el usuario de Firebase Authentication.",
         "Borrar la base de datos local SQLite, la cola, los conflictos y las preferencias de AsyncStorage, y volver a la pantalla de inicio de sesión."
@@ -159,14 +153,14 @@
       "kind": "list",
       "items": [
         "Se conservan los importes, fechas y demás datos del libro compartido que necesitan los otros participantes para mantener sus saldos y su historial.",
-        "Se eliminan o anonimizan tu perfil, tu perfil público, tu nombre visible y tu identidad descubrible. Aparecerás como «Usuario eliminado».",
+        "Se eliminan tu perfil, tu perfil público, tu nombre visible y tu identidad descubrible. Aparecerás como «Usuario eliminado».",
         "Se revisan las instantáneas de nombre en la actividad de grupo y las referencias de amistad para que no expongan tu identidad.",
-        "Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. No siempre se pueden borrar de forma fiable sin alterar el registro que ven los demás; por eso se conserva el libro compartido y se anonimiza tu identidad."
+        "Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. Se conservan como dato personal retenido, no se presentan como anónimas y no se reescriben automáticamente para no alterar el registro económico que ven los demás."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "La ponderación entre el derecho de supresión y los derechos e intereses de los demás participantes se resuelve conservando el libro y anonimizando tu identidad, sin borrar los registros compartidos."
+      "text": "El identificador que queda en el libro compartido es una referencia seudónima: no resuelve a tu perfil ni a tu cuenta. La conservación se limita a mantener el historial y los saldos de los demás participantes y a formular, ejercer o defender reclamaciones; revisamos su necesidad y la limitamos a esa finalidad. El participante afectado puede cerrar el saldo pendiente con Cerrar saldo, sin mover dinero."
     },
     {
       "kind": "heading",
@@ -194,7 +188,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Podemos pedirte información adicional para verificar tu identidad. Se aplican las mismas condiciones de saldos saldados y de propiedad de grupos. Responderemos en un plazo máximo de un mes desde la verificación de tu identidad, ampliable cuando la complejidad lo justifique."
+      "text": "Podemos pedirte información adicional para verificar tu identidad. Si eres propietario de un grupo con más miembros, te pediremos que indiques un sucesor antes de completar la solicitud. No se exige liquidar deudas y se aplica la misma política de conservación del libro compartido. Responderemos en un plazo máximo de un mes desde la verificación de tu identidad, ampliable cuando la complejidad lo justifique."
     },
     {
       "kind": "heading",

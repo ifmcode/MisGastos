@@ -78,7 +78,7 @@ export class OfflineSettlementsRepository implements ISettlementsRepository {
       ...dto,
       revision: INITIAL_REVISION,
     };
-    const event = notification(entity);
+    const event = notification ? notification(entity) : undefined;
 
     return writeSocialCreate({
       port,
@@ -89,7 +89,7 @@ export class OfflineSettlementsRepository implements ISettlementsRepository {
       toRow: toSettlementLocalRow,
       fromRow: fromSettlementLocalRow,
       snapshot: (value) => ({ ...value }),
-      extraSnapshot: { notification: event },
+      extraSnapshot: event ? { notification: event } : undefined,
       createId: this.createId,
       now: this.now(),
     });

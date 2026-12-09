@@ -1,39 +1,45 @@
 {
   "title": "Eliminar cuenta",
-  "subtitle": "Revisa tus saldos antes de borrar la cuenta.",
+  "subtitle": "Revisa tus grupos y avisos antes de borrar la cuenta.",
   "backHint": "Vuelve a la pantalla anterior",
-  "loading": "Comprobando tus saldos…",
+  "loading": "Comprobando tu cuenta…",
   "loadErrorTitle": "No se pudo comprobar la cuenta",
   "retry": "Reintentar",
   "retryAccessibility": "Reintentar la comprobación de la cuenta",
   "explanation": {
     "title": "Qué implica eliminar tu cuenta",
     "permanent": "La eliminación es permanente: no se puede deshacer y perderás el acceso a la cuenta.",
-    "settled": "Solo puedes eliminar la cuenta cuando todas tus deudas con amigos y grupos están saldadas, en todas las monedas.",
-    "groupSettled": "En un grupo solo cuentan las deudas en las que participas: si otro miembro debe a un tercero, eso no bloquea tu baja.",
+    "settled": "Puedes eliminar la cuenta aunque tengas deudas pendientes con amigos o grupos; no necesitas saldarlas antes.",
+    "groupSettled": "Si eres propietario de un grupo con más miembros, elegirás quién será el nuevo propietario antes de eliminar la cuenta.",
     "online": "Necesitas conexión y no puede haber cambios pendientes de subir desde este dispositivo.",
-    "sharedData": "Los gastos y liquidaciones que compartes se mantienen para no alterar los saldos de los demás; tu perfil y tu identidad se borran o se anonimizan.",
+    "sharedData": "Los gastos y liquidaciones que compartes se mantienen para no alterar los saldos de los demás; tu perfil se borra y tu identificador solo se conserva como clave de esos registros.",
     "legal": "Puedes leer el detalle en la política de privacidad y los términos de uso."
   },
   "ready": {
-    "title": "Todas las cuentas están saldadas",
-    "body": "Ya puedes continuar con la eliminación de la cuenta."
+    "title": "Todo listo",
+    "body": "No tienes grupos con más miembros. Puedes continuar con la eliminación de la cuenta."
   },
-  "blockers": {
-    "title": "Saldos pendientes",
-    "hint": "Salda estos importes antes de eliminar la cuenta.",
-    "friendOwesYou": "{{name}} te debe {{amount}}",
-    "youOweFriend": "Le debes {{amount}} a {{name}}",
-    "youAreOwed": "Te deben {{amount}}",
-    "youOwe": "Debes {{amount}}",
-    "settle": "Liquidar",
-    "settleHint": "Abre la pantalla para saldar esta deuda.",
-    "settleFriendAccessibility": "Abrir la cuenta de {{name}} para liquidar la deuda",
-    "settleGroupAccessibility": "Abrir la liquidación del grupo {{name}}",
-    "transfer": "Transferir propiedad",
-    "transferHint": "Abre el grupo para elegir otro propietario.",
-    "transferAccessibility": "Abrir el grupo {{name}} para transferir la propiedad",
-    "ownedGroupBody": "Eres el propietario y el grupo tiene más miembros. Transfiere la propiedad antes de eliminar la cuenta."
+  "successors": {
+    "title": "Grupos que continúan",
+    "body": "Eres propietario de estos grupos. Elige un miembro activo como nuevo propietario antes de eliminar la cuenta.",
+    "owner": "Propietario actual",
+    "choose": "Elegir sucesor",
+    "noSuccessor": "Sin sucesor",
+    "rowAccessibility": "Elegir sucesor del grupo {{group}}",
+    "rowHint": "Abre la lista de miembros activos para elegir el nuevo propietario.",
+    "rowSelectedAccessibility": "Cambiar el sucesor del grupo {{group}}; ahora es {{name}}",
+    "rowSelectedHint": "Abre la lista de miembros activos para elegir otro propietario.",
+    "pickerTitle": "Elegir sucesor para {{group}}",
+    "pickerHint": "Elige un miembro activo distinto de ti.",
+    "pickerClose": "Cerrar el selector de sucesor",
+    "optionAccessibility": "Elegir a {{name}} como nuevo propietario de {{group}}",
+    "optionHint": "Al eliminar la cuenta, la propiedad del grupo pasará a este miembro.",
+    "missingMember": "Usuario eliminado",
+    "loading": "Cargando tus grupos…",
+    "loadErrorTitle": "No se pudieron cargar tus grupos",
+    "loadError": "No pudimos comprobar los grupos que continúan. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "retryAccessibility": "Reintentar la carga de tus grupos"
   },
   "warnings": {
     "offline": "No hay conexión. Vuelve a conectarte para poder eliminar la cuenta.",
@@ -61,7 +67,7 @@
     "delete": "Eliminar cuenta",
     "deleteHint": "Borra la cuenta y tus datos personales de forma permanente.",
     "busy": "Eliminando la cuenta…",
-    "disabledHint": "Salda todas las cuentas y resuelve los avisos para activar la eliminación."
+    "disabledHint": "Resuelve los avisos y elige un sucesor para cada grupo para activar la eliminación."
   },
   "confirm": {
     "title": "Eliminar la cuenta",
@@ -77,8 +83,8 @@
     "SIGN_IN_REQUIRED": "Tu sesión ha caducado. Inicia sesión de nuevo para eliminar la cuenta.",
     "OFFLINE": "No hay conexión. Vuelve a conectarte para eliminar la cuenta.",
     "PENDING_CHANGES": "Hay cambios pendientes de subir. Sincroniza antes de eliminar la cuenta.",
-    "BALANCE_NOT_SETTLED": "Todavía tienes saldos pendientes. Salda todas las cuentas antes de eliminar la cuenta.",
-    "OWNED_GROUP": "Eres propietario de un grupo con más miembros. Transfiere la propiedad antes de eliminar la cuenta.",
+    "SUCCESSOR_REQUIRED": "Elige un sucesor para cada grupo propio antes de eliminar la cuenta.",
+    "INVALID_SUCCESSOR": "El grupo o el miembro elegido cambió. Revisa los grupos y elige un sucesor de nuevo.",
     "REAUTH_REQUIRED": "Necesitamos confirmar tu identidad antes de borrar la cuenta.",
     "REAUTH_CANCELLED": "Se canceló la confirmación. La cuenta no se ha eliminado.",
     "INVALID_PASSWORD": "La contraseña no es correcta. Inténtalo de nuevo.",

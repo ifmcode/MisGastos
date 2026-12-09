@@ -36,7 +36,7 @@ export function GroupTimelineSettlementRow({
   const nameOptions = {
     viewerUid,
     viewerLabel: t("viewerName"),
-    fallback: t("memberFallback"),
+    fallback: t("deletedMember"),
   };
   const from = getGroupMemberName(members, settlement.fromUserId, nameOptions);
   const to = getGroupMemberName(members, settlement.toUserId, nameOptions);
@@ -44,8 +44,9 @@ export function GroupTimelineSettlementRow({
     centsToAmount(settlement.amountCents),
     settlement.currency,
   );
-  const title =
-    settlement.fromUserId === viewerUid
+  const title = settlement.writeOff
+    ? t("timeline.writeOff", { from, to, amount })
+    : settlement.fromUserId === viewerUid
       ? t("timeline.youPaidTo", { amount, name: to })
       : settlement.toUserId === viewerUid
         ? t("timeline.paidYou", { amount, name: from })
@@ -58,7 +59,11 @@ export function GroupTimelineSettlementRow({
       : locale.formatDate(settlement.date);
   const meta = joinMetaParts([
     businessDate,
-    note.length > 0 ? note : settlement.currency,
+    settlement.writeOff
+      ? t("timeline.writeOffMeta")
+      : note.length > 0
+        ? note
+        : settlement.currency,
   ]);
   const accessibilityLabel = joinMetaParts([
     locale.formatDate(activityDay),

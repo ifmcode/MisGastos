@@ -18,6 +18,11 @@ function readInteger(value: unknown): number | null {
   return typeof value === "number" && Number.isInteger(value) ? value : null;
 }
 
+/** Legacy documents written before TICKET-087 have no marker; they are normal. */
+function readBoolean(value: unknown): boolean {
+  return value === true;
+}
+
 /** Exactly two unique ids, ascending, so `pairId` is deterministic. */
 function readParticipantIds(value: unknown): string[] | null {
   if (!Array.isArray(value) || value.length !== 2) return null;
@@ -131,6 +136,7 @@ export function mapGroupSettlementDocument(
     receiverWalletId,
     receiverCategoryId,
     receiverTransactionId,
+    writeOff: readBoolean(data.writeOff),
     revision: readStoredRevision(data),
   };
 }

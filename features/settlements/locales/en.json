@@ -15,6 +15,7 @@
     "SETTLEMENT_NOT_FOUND": "This settlement no longer exists.",
     "NOT_PARTICIPANT": "You do not take part in this settlement.",
     "NO_DEBT": "There is no outstanding debt in that currency.",
+    "WRITE_OFF_NOT_ALLOWED": "That account is still active. Reload the screen and use Settle debts.",
     "AMOUNT_EXCEEDS_DEBT": "The amount exceeds the outstanding debt.",
     "CURRENCY_MISMATCH": "The debt has no such amount in that currency.",
     "AMOUNT_REQUIRED": "Enter the amount.",
@@ -102,6 +103,17 @@
     "settle": "Settle debts",
     "settleAccessibility": "Settle the debt with {{name}}",
     "settleHint": "Opens the form to settle all or part of the debt."
+  },
+  "writeOff": {
+    "action": "Close balance",
+    "actionAccessibility": "Close the pending balance of {{amount}} with {{name}}",
+    "actionHint": "No money moves; it closes the debt with a deleted account.",
+    "dialogTitle": "Close pending balance",
+    "dialogMessage": "No money will move. The {{amount}} debt with {{name}} will be closed because that account no longer exists.",
+    "dialogConfirm": "Close balance",
+    "dialogCancel": "Cancel",
+    "stateTitle": "Balance closed with {{name}} ({{amount}})",
+    "stateMeta": "No money moved"
   },
   "message": {
     "youPaid": "You paid {{amount}} to {{name}}",

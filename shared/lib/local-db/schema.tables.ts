@@ -1,6 +1,7 @@
 /**
- * Local schema version 4 (ADR 2026-11-14 §4 plus the phase-3 read cache, the
- * phase-6 social cache and the wallet position column). ISO dates are TEXT,
+ * Local schema version 5 (ADR 2026-11-14 §4 plus the phase-3 read cache, the
+ * phase-6 social cache, the wallet position column and the TICKET-087 write-off
+ * marker). ISO dates are TEXT,
  * booleans and counters are INTEGER, money is REAL only as a storage type: every
  * calculation still goes through `roundMoney` and the signed balance helpers.
  * `wallets.sortOrder` is nullable on purpose: legacy rows keep their previous
@@ -188,6 +189,7 @@ export const SCHEMA_TABLE_STATEMENTS: readonly string[] = [
     receiverWalletId TEXT,
     receiverCategoryId TEXT,
     receiverTransactionId TEXT,
+    writeOff INTEGER NOT NULL DEFAULT 0,
     revision INTEGER NOT NULL DEFAULT 0,
     syncStatus TEXT NOT NULL DEFAULT 'synced',
     PRIMARY KEY (ownerId, id)
@@ -233,6 +235,7 @@ export const SCHEMA_TABLE_STATEMENTS: readonly string[] = [
     receiverWalletId TEXT,
     receiverCategoryId TEXT,
     receiverTransactionId TEXT,
+    writeOff INTEGER NOT NULL DEFAULT 0,
     revision INTEGER NOT NULL DEFAULT 0,
     syncStatus TEXT NOT NULL DEFAULT 'synced',
     PRIMARY KEY (ownerId, id)

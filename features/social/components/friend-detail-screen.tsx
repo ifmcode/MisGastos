@@ -18,6 +18,7 @@ import { FriendDetailHeader } from "./friend-detail-header";
 import { FriendDetailMissingState } from "./friend-detail-missing-state";
 import { FriendDetailModals } from "./friend-detail-modals";
 import { FriendDetailTimeline } from "./friend-detail-timeline";
+import { FriendOrphanDebtSection } from "./friend-orphan-debt-section";
 import { SocialRouteHeader } from "./social-route-header";
 
 function readUid(value: string | string[] | undefined): string {
@@ -33,11 +34,9 @@ export function FriendDetailScreen() {
   const { t } = useTranslation(["social", "common"]);
   const params = useLocalSearchParams<{ uid?: string | string[] }>();
   const screen = useFriendDetailScreen({ uid: readUid(params.uid) });
-  const { editor, removal, header } = screen;
-  // Loading and full errors have no friend header yet, so they keep a back action.
+  const { editor, removal, header, writeOff } = screen;
   const showRouteHeader =
     screen.status === "loading" || screen.status === "error";
-
   const leave = useCallback(() => {
     if (router.canGoBack()) {
       router.back();
@@ -101,6 +100,17 @@ export function FriendDetailScreen() {
 
           <ErrorBanner message={screen.removalError} />
 
+          {screen.orphanDebts.length > 0 ? (
+            <>
+              <ErrorBanner message={writeOff.error} />
+              <FriendOrphanDebtSection
+                lines={screen.orphanDebts}
+                busyCurrency={writeOff.busyCurrency}
+                onWriteOff={writeOff.request}
+              />
+            </>
+          ) : null}
+
           <FriendDetailTimeline
             currentEntries={screen.timelineCurrent}
             settledEntries={screen.timelineSettled}
@@ -132,6 +142,7 @@ export function FriendDetailScreen() {
         editor={editor}
         friends={screen.friends}
         removeConfirm={removal.confirm}
+        writeOffConfirm={writeOff.confirm}
       />
     </ThemedView>
   );

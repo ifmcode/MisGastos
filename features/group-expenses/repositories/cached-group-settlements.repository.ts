@@ -77,7 +77,7 @@ export class CachedGroupSettlementsRepository
 
   async createGroupSettlement(
     dto: CreateGroupSettlementDto,
-    notification: GroupSettlementNotificationBuilder,
+    notification?: GroupSettlementNotificationBuilder,
   ): Promise<GroupSettlement> {
     return this.mirror(
       await this.remote.createGroupSettlement(dto, notification),

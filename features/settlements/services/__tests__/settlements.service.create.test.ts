@@ -84,7 +84,7 @@ describe("createSettlement - debtor pays", () => {
 
     await service.createSettlement("user-a", { ...input, amount: "12,50" });
 
-    expect(repository.created[0].notification.payload.isFull).toBe(false);
+    expect(repository.created[0].notification?.payload.isFull).toBe(false);
     expect(repository.created[0].dto.amountCents).toBe(1250);
   });
 });
@@ -190,6 +190,7 @@ describe("read helpers", () => {
         receiverWalletId: null,
         receiverCategoryId: null,
         receiverTransactionId: null,
+        writeOff: false,
         revision: 0,
       },
       {
@@ -209,6 +210,7 @@ describe("read helpers", () => {
         receiverWalletId: null,
         receiverCategoryId: null,
         receiverTransactionId: null,
+        writeOff: false,
         revision: 0,
       },
     ];

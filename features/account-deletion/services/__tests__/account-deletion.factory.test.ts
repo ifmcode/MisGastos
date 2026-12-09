@@ -3,9 +3,7 @@ import { describe, expect, it, jest } from "@jest/globals";
 const mockServiceConstructor = jest.fn<(...args: unknown[]) => void>();
 const mockRepository = { kind: "repository" };
 const mockAuth = { kind: "auth" };
-const mockFriends = { kind: "friends" };
 const mockGroups = { kind: "groups" };
-const mockGroupExpenses = { kind: "groupExpenses" };
 const mockConnectivity = { kind: "connectivity" };
 const mockLocalState = { kind: "localState" };
 const mockPushTokens = { kind: "pushTokens" };
@@ -33,14 +31,8 @@ jest.mock("../account-deletion.ports", () => ({
   createAccountDeletionLocalStatePort: () => mockLocalState,
   createAccountDeletionPushTokensPort: () => mockPushTokens,
 }));
-jest.mock("@/features/friends/services/friends.factory", () => ({
-  getFriendsService: () => mockFriends,
-}));
 jest.mock("@/features/groups/services/groups.factory", () => ({
   getGroupsService: () => mockGroups,
-}));
-jest.mock("@/features/group-expenses/services/group-expenses.factory", () => ({
-  getGroupExpensesService: () => mockGroupExpenses,
 }));
 
 import { getAccountDeletionService } from "../account-deletion.factory";
@@ -55,9 +47,7 @@ describe("getAccountDeletionService", () => {
     expect(mockServiceConstructor).toHaveBeenCalledWith(
       mockRepository,
       mockAuth,
-      mockFriends,
       mockGroups,
-      mockGroupExpenses,
       mockConnectivity,
       mockLocalState,
       mockPushTokens,

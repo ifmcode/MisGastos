@@ -14,22 +14,34 @@ export interface FriendDetailBalancesProps {
   balances: readonly FriendDetailBalanceLine[];
   /** Friend name used by the settle action label. */
   name: string;
+  /** Deleted profile: the orphan section owns the debt and its action. */
+  deleted: boolean;
   /** Opens the settlement form for the pair debt. */
   onSettle: () => void;
 }
 
 /**
  * Per-currency debts of the pair plus the settle action. Currencies are never
- * converted, so each debt keeps its own line.
+ * converted, so each debt keeps its own line. An orphan debt is rendered by
+ * `FriendOrphanDebtSection` instead, because no money can be paid in-app.
  */
 export function FriendDetailBalances({
   balances,
   name,
+  deleted,
   onSettle,
 }: FriendDetailBalancesProps) {
   const theme = useFormTheme();
   const locale = useAppLocale();
   const { t } = useTranslation(["friends", "settlements"]);
+
+  if (deleted) {
+    return balances.length === 0 ? (
+      <ThemedText style={[styles.balanceLine, { color: theme.muted }]}>
+        {t("friends:balance.settled")}
+      </ThemedText>
+    ) : null;
+  }
 
   return (
     <>

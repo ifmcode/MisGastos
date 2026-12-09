@@ -40,7 +40,7 @@ export interface IGroupSettlementsRepository {
   /** Settlement + optional creditor income + wallet in one transaction. */
   createGroupSettlement(
     dto: CreateGroupSettlementDto,
-    notification: GroupSettlementNotificationBuilder,
+    notification?: GroupSettlementNotificationBuilder,
   ): Promise<GroupSettlement>;
 
   /** Only mutable fields; the group, pair, direction and `createdAt` never change. */

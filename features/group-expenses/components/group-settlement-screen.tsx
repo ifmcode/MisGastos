@@ -8,10 +8,8 @@ import { ErrorState } from "@/shared/components/molecules/error-state";
 import { LoadingState } from "@/shared/components/molecules/loading-state";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
-import {
-  useGroupSettlementScreen,
-  type UseGroupSettlementScreenOptions,
-} from "../hooks/use-group-settlement-screen";
+import type { UseGroupSettlementScreenOptions } from "../hooks/group-settlement-screen.types";
+import { useGroupSettlementScreen } from "../hooks/use-group-settlement-screen";
 import { groupSettlementsStyles as styles } from "../styles/group-settlements.styles";
 import { GroupSettlementDebtStep } from "./group-settlement-debt-step";
 import { GroupSettlementForm } from "./group-settlement-form";
@@ -67,11 +65,16 @@ export function GroupSettlementScreen(props: GroupSettlementScreenProps) {
       {screen.status === "select" ? (
         <GroupSettlementDebtStep
           debts={screen.debts}
+          orphanDebts={screen.orphanDebts}
           members={screen.detail?.members ?? []}
           viewerUid={screen.viewerUid}
           simplifyDebts={screen.simplifyDebts}
+          writeOffBusy={screen.writeOff.busy}
+          writeOffError={screen.writeOff.error}
+          writeOffConfirm={screen.writeOff.confirm}
           onBack={screen.leave}
           onSelect={screen.selectDebt}
+          onWriteOff={screen.writeOff.request}
         />
       ) : (
         <>

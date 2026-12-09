@@ -46,7 +46,8 @@ export type GroupSettlementOperationCode =
   | "ALREADY_DELETED"
   | "NOT_GROUP_MEMBER"
   | "GROUP_NOT_FOUND"
-  | "SIGN_IN_REQUIRED";
+  | "SIGN_IN_REQUIRED"
+  | "WRITE_OFF_NOT_ALLOWED";
 
 /** Re-exported alias so the UI phase imports only from the settlement module. */
 export function getGroupSettlementErrorCode(

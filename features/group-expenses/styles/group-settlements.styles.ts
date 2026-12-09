@@ -59,6 +59,9 @@ export const groupSettlementsStyles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
+  orphanSection: {
+    gap: 8,
+  },
 
   // Form notice
   formNotice: {

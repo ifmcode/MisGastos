@@ -43,7 +43,9 @@ export type GroupExpenseOperationCode =
   | "AMOUNT_EXCEEDS_DEBT"
   | "AMOUNT_LOCKED"
   | "SETTLEMENT_HAS_RECEIVER_MOVEMENT"
-  | "WALLET_ARCHIVED";
+  | "WALLET_ARCHIVED"
+  // TICKET-087: a write-off is only for an orphan debt (deleted counterparty).
+  | "WRITE_OFF_NOT_ALLOWED";
 
 export type GroupExpenseErrorCode =
   | GroupExpenseOperationCode

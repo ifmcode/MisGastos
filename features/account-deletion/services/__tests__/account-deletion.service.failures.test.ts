@@ -4,6 +4,7 @@ import {
   buildGroup,
   createAccountDeletionHarness,
   seedAccountDeletionGroups,
+  seedOwnedSharedGroup,
 } from "./account-deletion.harness";
 
 const CREDENTIALS = { method: "password", password: "secret" } as const;
@@ -70,18 +71,85 @@ describe("AccountDeletionService.deleteAccount stage failures", () => {
     });
   });
 
-  it("re-checks ownership after the status read and never purges a shared group", async () => {
+  it("re-validates the successors in the purge before touching a group", async () => {
     const harness = createAccountDeletionHarness();
     const shared = buildGroup({ memberIds: ["user-a", "user-b"] });
     harness.groups.sequence = [[], [shared]];
 
     await expect(harness.service.deleteAccount(CREDENTIALS)).rejects.toMatchObject({
-      code: "OWNED_GROUP",
-      step: "groups",
+      code: "SUCCESSOR_REQUIRED",
+      step: "successors",
     });
+    expect(harness.calls).not.toContain(
+      `repository.unlinkRetainedSettlements:user-a`,
+    );
     expect(harness.calls).not.toContain(
       `repository.purgeSoleMemberGroup:${shared.id}:user-a`,
     );
+  });
+
+  it("wraps a failed successor group read", async () => {
+    const harness = createAccountDeletionHarness();
+    const cause = new Error("denied");
+    harness.groups.getGroups = async () => {
+      throw cause;
+    };
+
+    await expect(harness.service.deleteAccount(CREDENTIALS)).rejects.toMatchObject({
+      code: "DELETE_FAILED",
+      step: "successors",
+      cause,
+    });
+  });
+
+  it("wraps a failed ownership transfer", async () => {
+    const harness = createAccountDeletionHarness();
+    const shared = seedOwnedSharedGroup(harness);
+    const cause = new Error("denied");
+    harness.groups.transferFailure = cause;
+
+    await expect(
+      harness.service.deleteAccount(CREDENTIALS, {
+        successors: { [shared]: "user-b" },
+      }),
+    ).rejects.toMatchObject({
+      code: "DELETE_FAILED",
+      step: "transfer-group",
+      cause,
+    });
+    expect(harness.calls).not.toContain(
+      `groups.leaveGroupForDeletion:user-a:${shared}`,
+    );
+  });
+
+  it("wraps a non-object transfer failure", async () => {
+    const harness = createAccountDeletionHarness();
+    const shared = seedOwnedSharedGroup(harness);
+    harness.groups.transferFailure = "denied" as unknown as Error;
+
+    await expect(
+      harness.service.deleteAccount(CREDENTIALS, {
+        successors: { [shared]: "user-b" },
+      }),
+    ).rejects.toMatchObject({
+      code: "DELETE_FAILED",
+      step: "transfer-group",
+    });
+  });
+
+  it("maps a stale ownership target to INVALID_SUCCESSOR", async () => {
+    const harness = createAccountDeletionHarness();
+    const shared = seedOwnedSharedGroup(harness);
+    const stale = Object.assign(new Error("denied"), {
+      code: "INVALID_OWNERSHIP_TARGET",
+    });
+    harness.groups.transferFailure = stale;
+
+    await expect(
+      harness.service.deleteAccount(CREDENTIALS, {
+        successors: { [shared]: "user-b" },
+      }),
+    ).rejects.toMatchObject({ code: "INVALID_SUCCESSOR", step: "transfer-group" });
   });
 
   it("fails when the first local purge fails and keeps the auth user", async () => {

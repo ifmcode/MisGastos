@@ -49,6 +49,10 @@
     "youOwe": "You owe {{amount}}",
     "settled": "Settled up"
   },
+  "orphanDebt": {
+    "title": "Balance with a deleted account",
+    "message": "This account no longer exists. You can close the pending balance to bring the debt to zero; no money will move."
+  },
   "removeDialog": {
     "title": "Remove friend",
     "message": "{{name}} will no longer be in your friends list. You can send each other requests again whenever you want.",

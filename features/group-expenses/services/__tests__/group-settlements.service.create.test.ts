@@ -69,6 +69,7 @@ describe("GroupSettlementsService.createGroupSettlement", () => {
       receiverWalletId: null,
       receiverCategoryId: null,
       receiverTransactionId: null,
+      writeOff: false,
     });
     expect(dto.createdAt).toBe(dto.updatedAt);
     expect(settlement.id).toBe("created-settlement-1");
@@ -84,7 +85,7 @@ describe("GroupSettlementsService.createGroupSettlement", () => {
         currency: "EUR",
       },
     });
-    expect(notification.dedupeKey).toContain(":created:");
+    expect(notification?.dedupeKey).toContain(":created:");
   });
 
   it("lets the creditor record the same payment from their side", async () => {
@@ -97,7 +98,7 @@ describe("GroupSettlementsService.createGroupSettlement", () => {
       toUserId: "user-c",
       createdBy: "user-c",
     });
-    expect(repository.createCalls[0].notification.userId).toBe("user-b");
+    expect(repository.createCalls[0].notification?.userId).toBe("user-b");
   });
 
   it("trims the viewer before it stamps createdBy", async () => {

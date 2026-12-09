@@ -49,12 +49,15 @@ export function buildCreateSettlementDto({
   direction,
   viewerUid,
   now,
+  writeOff = false,
 }: {
   value: ValidatedSettlement;
   participantIds: string[];
   direction: SettlementParticipants;
   viewerUid: string;
   now: string;
+  /** TICKET-087: explicit orphan-debt write-off; normal creates keep `false`. */
+  writeOff?: boolean;
 }): CreateSettlementDto {
   const walletId = direction.viewerIsCreditor ? value.walletId : null;
 
@@ -74,6 +77,7 @@ export function buildCreateSettlementDto({
     receiverWalletId: walletId,
     receiverCategoryId: walletId === null ? null : value.categoryId,
     receiverTransactionId: null,
+    writeOff,
   };
 }
 

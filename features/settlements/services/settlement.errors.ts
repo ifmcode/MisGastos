@@ -30,7 +30,8 @@ export type SettlementOperationCode =
   | "SETTLEMENT_HAS_RECEIVER_MOVEMENT"
   | "AMOUNT_LOCKED"
   | "ALREADY_DELETED"
-  | "CATEGORY_REQUIRED";
+  | "CATEGORY_REQUIRED"
+  | "WRITE_OFF_NOT_ALLOWED";
 
 export type SettlementErrorCode =
   | SettlementOperationCode

@@ -25,6 +25,7 @@ export function toGroupSettlementData(
     receiverWalletId: dto.receiverWalletId,
     receiverCategoryId: dto.receiverCategoryId,
     receiverTransactionId: dto.receiverTransactionId,
+    writeOff: dto.writeOff,
     revision: INITIAL_REVISION,
   };
 }

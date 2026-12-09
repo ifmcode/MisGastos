@@ -125,7 +125,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Account deletion requires all your friend and group debts to be settled in every currency; debts between other members are not required to be settled. This is a product rule to avoid altering other people's balances; it is not a debt-collection mechanism and does not replace agreements between the parties."
+      "text": "Account deletion does not require your friend and group debts to be settled. This is a product decision so the right to erasure is not blocked; financial obligations between the parties do not disappear when the account is deleted and the other participants keep their history. If you own a group with other members, you choose a successor before deleting."
     },
     {
       "kind": "heading",
@@ -197,7 +197,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "You may stop using the service and delete your account at any time from Settings → Delete account, provided the settled-balance and group-ownership conditions are met. You may also request deletion by email at ifmcode@gmail.com."
+      "text": "You may stop using the service and delete your account at any time from Settings → Delete account, without settling your debts. If you own a group with other members, you choose a successor. You may also request deletion by email at ifmcode@gmail.com."
     },
     {
       "kind": "paragraph",
@@ -214,11 +214,11 @@
     },
     {
       "kind": "paragraph",
-      "text": "Deletion is permanent and is explained in detail on the account deletion page. It requires all your friend and group debts to be settled in every currency (debts between other members do not count), that you do not own a group with other people and that you reauthenticate. The flow is online and may fail partially; it is designed to be retryable without leaving the account half-deleted."
+      "text": "Deletion is permanent and is explained in detail on the account deletion page. It does not require settling debts; if you own a group with other people, you must choose a successor and ownership is transferred before you leave. You must reauthenticate. The flow is online and may fail partially; it is designed to be retryable without leaving the account half-deleted."
     },
     {
       "kind": "paragraph",
-      "text": "Shared data is retained and anonymised under the privacy policy. Once deletion is complete, you cannot sign in with that account or recover it. If you register again with the same email, it will be a new account without the previous data."
+      "text": "Shared data is retained with your identity replaced with “Usuario eliminado”; free-text notes may be retained as personal data, under the privacy policy. Once deletion is complete, you cannot sign in with that account or recover it. If you register again with the same email, it will be a new account without the previous data."
     },
     {
       "kind": "heading",

@@ -70,7 +70,7 @@ export class OfflineGroupSettlementsRepository
 
   async createGroupSettlement(
     dto: CreateGroupSettlementDto,
-    notification: GroupSettlementNotificationBuilder,
+    notification?: GroupSettlementNotificationBuilder,
   ): Promise<GroupSettlement> {
     const port = await this.getPort();
     if (!port) return this.reader.createGroupSettlement(dto, notification);
@@ -80,7 +80,7 @@ export class OfflineGroupSettlementsRepository
       ...dto,
       revision: INITIAL_REVISION,
     };
-    const event = notification(entity);
+    const event = notification ? notification(entity) : undefined;
 
     return writeSocialCreate({
       port,
@@ -91,7 +91,7 @@ export class OfflineGroupSettlementsRepository
       toRow: toGroupSettlementLocalRow,
       fromRow: fromGroupSettlementLocalRow,
       snapshot: (value) => ({ ...value }),
-      extraSnapshot: { notification: event },
+      extraSnapshot: event ? { notification: event } : undefined,
       createId: this.createId,
       now: this.now(),
     });

@@ -1,13 +1,9 @@
-import type { Friend } from "@/features/friends/types/friend.types";
-import type { GroupBalances } from "@/features/group-expenses/types/group-balance.types";
 import type { Group } from "@/features/groups/types/group.types";
 
 import { AccountDeletionService } from "../account-deletion.service";
 import {
   FakeAccountDeletionAuth,
   FakeAccountDeletionConnectivityPort,
-  FakeAccountDeletionFriendsPort,
-  FakeAccountDeletionGroupExpensesPort,
   FakeAccountDeletionGroupsPort,
   FakeAccountDeletionLocalStatePort,
   FakeAccountDeletionPushTokensPort,
@@ -21,9 +17,7 @@ export interface AccountDeletionHarness {
   calls: CallLog;
   repository: FakeAccountDeletionRepository;
   auth: FakeAccountDeletionAuth;
-  friends: FakeAccountDeletionFriendsPort;
   groups: FakeAccountDeletionGroupsPort;
-  groupExpenses: FakeAccountDeletionGroupExpensesPort;
   connectivity: FakeAccountDeletionConnectivityPort;
   localState: FakeAccountDeletionLocalStatePort;
   pushTokens: FakeAccountDeletionPushTokensPort;
@@ -35,9 +29,7 @@ export function createAccountDeletionHarness(): AccountDeletionHarness {
   const calls: CallLog = [];
   const repository = new FakeAccountDeletionRepository(calls);
   const auth = new FakeAccountDeletionAuth(calls);
-  const friends = new FakeAccountDeletionFriendsPort(calls);
   const groups = new FakeAccountDeletionGroupsPort(calls);
-  const groupExpenses = new FakeAccountDeletionGroupExpensesPort(calls);
   const connectivity = new FakeAccountDeletionConnectivityPort(calls);
   const localState = new FakeAccountDeletionLocalStatePort(calls);
   const pushTokens = new FakeAccountDeletionPushTokensPort(calls);
@@ -46,18 +38,14 @@ export function createAccountDeletionHarness(): AccountDeletionHarness {
     calls,
     repository,
     auth,
-    friends,
     groups,
-    groupExpenses,
     connectivity,
     localState,
     pushTokens,
     service: new AccountDeletionService(
       repository,
       auth,
-      friends,
       groups,
-      groupExpenses,
       connectivity,
       localState,
       pushTokens,
@@ -88,7 +76,8 @@ export function buildGroup(overrides: Partial<Group> = {}): Group {
 /** One owned sole-member group plus one shared group owned by another user. */
 export function seedAccountDeletionGroups(
   harness: AccountDeletionHarness,
-): { own: string; shared: string } {  const own = buildGroup({ id: "user-a__own" });
+): { own: string; shared: string } {
+  const own = buildGroup({ id: "user-a__own" });
   const shared = buildGroup({
     id: "user-b__shared",
     ownerId: "user-b",
@@ -100,28 +89,17 @@ export function seedAccountDeletionGroups(
   return { own: own.id, shared: shared.id };
 }
 
-export function buildFriend(overrides: Partial<Friend> = {}): Friend {
-  return {
-    uid: "friend-1",
-    displayName: "Ana",
-    email: "ana@example.com",
-    balances: [],
-    since: NOW,
-    ...overrides,
-  };
-}
-
-/** One group owned by another user, with the given live per-currency ledger. */
-export function seedSharedGroupBalances(
+/** One group owned by the deleting account with another active member. */
+export function seedOwnedSharedGroup(
   harness: AccountDeletionHarness,
-  balances: GroupBalances,
+  overrides: Partial<Group> = {},
 ): string {
   const group = buildGroup({
-    ownerId: "user-b",
-    memberIds: ["user-b", "user-a"],
+    id: "user-a__owned-shared",
+    memberIds: ["user-a", "user-b"],
+    ...overrides,
   });
   harness.groups.groups = [group];
-  harness.groupExpenses.balances.set(group.id, balances);
 
   return group.id;
 }

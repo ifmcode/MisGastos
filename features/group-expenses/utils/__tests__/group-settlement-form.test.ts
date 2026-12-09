@@ -29,7 +29,7 @@ function buildDebt(overrides: Partial<GroupDebt> = {}): GroupDebt {
 }
 
 function buildBalances(debts: GroupDebt[]): GroupBalances {
-  return { currencies: [], debts, simplifyDebts: true };
+  return { currencies: [], debts, directDebts: debts, simplifyDebts: true };
 }
 
 function buildSettlement(
@@ -53,6 +53,7 @@ function buildSettlement(
     receiverWalletId: null,
     receiverCategoryId: null,
     receiverTransactionId: null,
+    writeOff: false,
     revision: 0,
     ...overrides,
   };

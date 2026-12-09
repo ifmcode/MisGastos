@@ -86,6 +86,7 @@ describe("settlement data", () => {
       receiverWalletId: null,
       receiverCategoryId: null,
       receiverTransactionId: null,
+      writeOff: false,
       revision: 0,
     });
   });

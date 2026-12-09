@@ -13,6 +13,7 @@ import {
   FakeGroupSettlementsRepository,
   buildGroupSettlement,
 } from "./group-settlements-service.fakes";
+import { FakeGroupSettlementProfileReader } from "./group-settlements-profile.fake";
 
 export { GROUP_ID, buildExpense, buildGroup, buildGroupSettlement };
 
@@ -51,6 +52,8 @@ export interface GroupSettlementHarness {
   repository: FakeGroupSettlementsRepository;
   expenses: FakeGroupExpensesRepository;
   groups: FakeGroupsRepository;
+  /** Live accounts: an unseeded uid has no profile, i.e. was deleted. */
+  profiles: FakeGroupSettlementProfileReader;
   service: GroupSettlementsService;
 }
 
@@ -59,13 +62,15 @@ export function createHarness(): GroupSettlementHarness {
   const repository = new FakeGroupSettlementsRepository();
   const expenses = new FakeGroupExpensesRepository();
   const groups = new FakeGroupsRepository();
+  const profiles = new FakeGroupSettlementProfileReader();
   groups.seedGroup(buildGroup());
 
   return {
     repository,
     expenses,
     groups,
-    service: new GroupSettlementsService(repository, groups, expenses),
+    profiles,
+    service: new GroupSettlementsService(repository, groups, expenses, profiles),
   };
 }
 

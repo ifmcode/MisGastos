@@ -1,28 +1,25 @@
-import { useRouter, type Href } from "expo-router";
-import { useCallback } from "react";
+import { useRouter } from "expo-router";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedView } from "@/components/themed-view";
-import type { AccountDeletionBlocker } from "@/features/account-deletion/types/account-deletion.types";
 import { ErrorState } from "@/shared/components/molecules/error-state";
 import { LoadingState } from "@/shared/components/molecules/loading-state";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
 import { useAccountDeletionScreen } from "../hooks/use-account-deletion-screen";
 import { accountDeletionStyles as styles } from "../styles/account-deletion.styles";
-import { AccountDeletionBlockers } from "./account-deletion-blockers";
 import { AccountDeletionExplanation } from "./account-deletion-explanation";
 import { AccountDeletionFooter } from "./account-deletion-footer";
 import { AccountDeletionHeader } from "./account-deletion-header";
 import { AccountDeletionReauth } from "./account-deletion-reauth";
-import { AccountDeletionReadyCard } from "./account-deletion-ready-card";
 import { AccountDeletionSuccess } from "./account-deletion-success";
+import { AccountDeletionSuccessors } from "./account-deletion-successors";
 import { AccountDeletionWarnings } from "./account-deletion-warnings";
 
 /**
  * `/account-deletion` route. It only orchestrates the hook and the sections;
- * the settled check, the counters and the destructive call live in the hook.
+ * the owned groups, the counters and the destructive call live in the hooks.
  */
 export function AccountDeletionScreen() {
   const router = useRouter();
@@ -30,28 +27,8 @@ export function AccountDeletionScreen() {
   const { t } = useScopedTranslation("account");
   const deletion = useAccountDeletionScreen();
 
-  const settle = useCallback(
-    (blocker: AccountDeletionBlocker) => {
-      const href =
-        blocker.kind === "friend"
-          ? `/social/friends/${blocker.id}`
-          : `/social/groups/${blocker.id}/settle`;
-
-      router.push(href as Href);
-    },
-    [router],
-  );
-
-  const transferOwnership = useCallback(
-    (blocker: AccountDeletionBlocker) => {
-      router.push(`/social/groups/${blocker.id}` as Href);
-    },
-    [router],
-  );
-
   const loading = deletion.status === "loading";
   const failed = deletion.status === "error";
-  const settled = deletion.deletionStatus?.settled === true;
   const showSections = !deletion.success && !loading && !failed;
 
   return (
@@ -98,15 +75,14 @@ export function AccountDeletionScreen() {
               conflictCount={deletion.conflictCount}
             />
 
-            {settled ? (
-              <AccountDeletionReadyCard />
-            ) : (
-              <AccountDeletionBlockers
-                blockers={deletion.blockers}
-                onSettle={settle}
-                onTransferOwnership={transferOwnership}
-              />
-            )}
+            <AccountDeletionSuccessors
+              groups={deletion.ownedGroups}
+              successors={deletion.successors}
+              loading={deletion.groupsLoading}
+              error={deletion.groupsError}
+              onSelectSuccessor={deletion.setSuccessor}
+              onRetry={deletion.retryGroups}
+            />
 
             <AccountDeletionReauth
               methods={deletion.reauthMethods}

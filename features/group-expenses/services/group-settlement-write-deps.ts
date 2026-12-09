@@ -9,17 +9,19 @@ import {
 import type { IGroupExpensesRepository } from "../repositories/group-expenses.repository";
 import type { IGroupSettlementsRepository } from "../repositories/group-settlements.repository";
 import type { GroupSettlement } from "../types/group-settlement.types";
+import type { IGroupSettlementProfilePort } from "./group-settlement-profile.port";
 import { getGroupSettlementCounterpart } from "./group-settlement-persist";
 
 /**
  * Dependencies of the group settlement use cases. The ledger is read through
  * the expense and settlement repositories so the debt bound always sees every
- * active row.
+ * active row; `profiles` proves the write-off counterparty was deleted.
  */
 export interface GroupSettlementWriteDeps {
   repository: IGroupSettlementsRepository;
   groupsRepository: IGroupsRepository;
   expensesRepository: IGroupExpensesRepository;
+  profiles: IGroupSettlementProfilePort;
 }
 
 /**

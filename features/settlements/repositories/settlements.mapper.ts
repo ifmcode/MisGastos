@@ -28,6 +28,11 @@ function readInteger(value: unknown): number | null {
   return typeof value === "number" && Number.isInteger(value) ? value : null;
 }
 
+/** Legacy documents written before TICKET-087 have no marker; they are normal. */
+function readBoolean(value: unknown): boolean {
+  return value === true;
+}
+
 /**
  * Receiver link is all-or-nothing: no wallet, no category and no movement, or
  * the three of them. A partial link would leave an income nobody can revert.
@@ -107,6 +112,7 @@ export function mapSettlementDocument(
     receiverWalletId,
     receiverCategoryId,
     receiverTransactionId,
+    writeOff: readBoolean(data.writeOff),
     revision: readStoredRevision(data),
   };
 }

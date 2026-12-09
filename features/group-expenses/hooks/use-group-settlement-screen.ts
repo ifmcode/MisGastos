@@ -5,22 +5,18 @@ import { useWallets } from "@/features/wallets/hooks/use-wallets";
 import { useAuth } from "@/hooks/use-auth";
 
 import type { GroupSettlementInput } from "../types/group-settlement.types";
+import { getGroupSettlementDebtLists } from "../utils/group-orphan-debts";
 import type {
   GroupSettlementScreenController,
   GroupSettlementScreenStatus,
   UseGroupSettlementScreenOptions,
 } from "./group-settlement-screen.types";
 import { useGroupExpenseCloseNavigation } from "./use-group-expense-close-navigation";
+import { useGroupDebtWriteOff } from "./use-group-debt-write-off";
 import { useGroupSettlementLoad } from "./use-group-settlement-load";
 import { useGroupSettlementSelect } from "./use-group-settlement-select";
 import { useGroupSettlementTarget } from "./use-group-settlement-target";
 import { useGroupSettlementWrite } from "./use-group-settlement-write";
-
-export type {
-  GroupSettlementScreenController,
-  GroupSettlementScreenStatus,
-  UseGroupSettlementScreenOptions,
-} from "./group-settlement-screen.types";
 
 /** True when the route already carries the pair and currency of the form. */
 function hasPairParams(
@@ -69,13 +65,22 @@ export function useGroupSettlementScreen({
     fromUserId,
     toUserId,
   });
-  const debts = load.balances?.debts ?? [];
+  const { debts, orphanDebts } = getGroupSettlementDebtLists(
+    load.balances,
+    detail?.group.memberIds ?? [],
+    viewerUid,
+  );
 
   const leave = useGroupExpenseCloseNavigation({
     groupId: settlement?.groupId ?? detail?.group.id ?? groupId,
   });
   const selectDebt = useGroupSettlementSelect({
     groupId: detail?.group.id ?? groupId,
+  });
+  const writeOff = useGroupDebtWriteOff({
+    groupId: detail?.group.id ?? groupId,
+    viewerUid,
+    onChanged: load.reload,
   });
 
   const submit = useCallback(
@@ -99,7 +104,7 @@ export function useGroupSettlementScreen({
       : settlement
         ? "ready"
         : selectsDebt
-          ? debts.length > 0
+          ? debts.length + orphanDebts.length > 0
             ? "select"
             : "no-debt"
           : !target.debt
@@ -124,9 +129,11 @@ export function useGroupSettlementScreen({
     amountLocked: target.amountLocked,
     initialValues: target.initialValues,
     debts,
+    orphanDebts,
     simplifyDebts:
       load.balances?.simplifyDebts ?? detail?.group.simplifyDebts ?? true,
     selectDebt,
+    writeOff,
     wallets: walletsState.wallets,
     categories: categoriesState.categories,
     fieldErrors: write.fieldErrors,

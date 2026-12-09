@@ -1,5 +1,3 @@
-import { getFriendsService } from "@/features/friends/services/friends.factory";
-import { getGroupExpensesService } from "@/features/group-expenses/services/group-expenses.factory";
 import { getGroupsService } from "@/features/groups/services/groups.factory";
 
 import { FirebaseAccountDeletionAuth } from "../repositories/firebase-account-deletion-auth";
@@ -19,9 +17,7 @@ export function getAccountDeletionService(): AccountDeletionService {
     accountDeletionServiceInstance = new AccountDeletionService(
       new FirebaseAccountDeletionRepository(),
       new FirebaseAccountDeletionAuth(),
-      getFriendsService(),
       getGroupsService(),
-      getGroupExpensesService(),
       createAccountDeletionConnectivityPort(),
       createAccountDeletionLocalStatePort(),
       createAccountDeletionPushTokensPort(),
