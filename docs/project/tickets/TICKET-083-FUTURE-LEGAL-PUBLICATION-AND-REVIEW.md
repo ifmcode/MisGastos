@@ -133,11 +133,10 @@ the TICKET-081 rules deployment check.
   Actions, which publishes only `docs/legal/`; `docs/project/` is never exposed.
 - The controller identity is now published (Isaac Fernández, persona física) and no
   placeholder remains in the pages or in the snapshot.
-- TICKET-087 changes the deletion behavior (no settled-balance condition, successor
-  choice and orphan-debt closure) and TICKET-088 changes the email search. The texts,
-  Data safety and snapshot were updated in the working tree on 08/12/2026; they must be
-  republished and validated on device before this ticket closes. The pages currently
-  live still describe the pre-087 behavior until that publication.
+- TICKET-087 is closed (09/12/2026): its legal texts and Data safety are published. Before
+  this ticket closes, the updated `firestore.rules` must be deployed, deletion/successor/
+  write-off validated on a device, and the Play Data deletion answers entered. TICKET-088
+  (private email search) is the next V1 ticket and does not change these texts.
 
 ## Validation Plan
 

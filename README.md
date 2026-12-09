@@ -356,7 +356,7 @@ líneas**, y `npm run check:copy` audita **417 archivos TSX**.
 - [x] Importar desde ese mismo formato XLSX, tanto la exportación de la app como el histórico de My Finance (`ru.innim.my_finance`), con un solo adaptador (TICKET-053, V1) ✅ 03/12/2026
 - [x] Mostrar u ocultar la contraseña desde un icono de ojo dentro del campo de login (TICKET-086, V1, antes de la publicación legal) ✅ 06/12/2026
 - [ ] Publicación legal en URLs públicas, datos del titular, revisión por asesoría y declaraciones de Play/Data safety (TICKET-083, V1, antes del envío a Play): **páginas publicadas** en `https://ifmcode.github.io/MisGastos/legal/`; pendiente la revisión legal y el formulario de Play
-- [ ] Borrado de cuenta sin saldos pendientes, sucesor por grupo y cierre de deuda huérfana (TICKET-087, V1): **código y tests hechos**; pendiente actualizar textos legales, desplegar reglas y validar en dispositivo
+- [x] Borrado de cuenta sin saldos pendientes, sucesor por grupo y cierre de deuda huérfana (TICKET-087, V1) ✅ 09/12/2026
 - [ ] Búsqueda por correo sin listado masivo de perfiles (TICKET-088, V1)
 - [ ] Cambio de estética integral y alineación de UX con referencias visuales (TICKET-074, penúltimo de V1)
 - [ ] Librería de componentes con Storybook (TICKET-040, último de V1; cierra la V1)

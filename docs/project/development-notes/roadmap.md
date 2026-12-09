@@ -16,12 +16,12 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-087 - Account deletion without settled balances
-- **Status:** 🚧 In progress
-- **Last completed:** TICKET-086 - Login password visibility toggle (06/12/2026)
+- **Current ticket:** TICKET-088 - Private email search without bulk profile listing
+- **Status:** ⏳ Pending
+- **Last completed:** TICKET-087 - Account deletion without settled balances (09/12/2026)
 - **Open:** TICKET-083 - Legal publication (published; counsel review and Play Console pending)
-- **Queued:** TICKET-088, TICKET-074, TICKET-040
-- **Next:** TICKET-087
+- **Queued:** TICKET-074, TICKET-040
+- **Next:** TICKET-088
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -201,7 +201,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-053 account data import from the shared XLSX layout (our export and My Finance, `ru.innim.my_finance`) ✅ 03/12/2026
 - [x] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083) ✅ 06/12/2026
 - [ ] TICKET-083 legal publication, owner data, counsel review and Play declarations (pages published 08/12/2026; counsel and Play open)
-- [ ] TICKET-087 account deletion without settled balances, successor choice and orphan-debt closure
+- [x] TICKET-087 account deletion without settled balances, successor choice and orphan-debt closure ✅ 09/12/2026
 - [ ] TICKET-088 private email search without bulk profile listing
 - [ ] TICKET-074 integral visual redesign and UX alignment
 - [ ] TICKET-040 Storybook component catalog (V1 ships when this closes)

@@ -1,8 +1,8 @@
-# TICKET-087 - Account Deletion Without Settled Balances
+# [DONE] TICKET-087 - Account Deletion Without Settled Balances
 
 **Type:** Compliance / Data / UX
 **Priority:** Critical
-**Status:** 🚧 In progress
+**Status:** ✅ Done (09/12/2026)
 **Related:** TICKET-081, TICKET-083, TICKET-068, TICKET-046, TICKET-010
 **Sprint:** V1 / Phase 8 (before TICKET-083 closes and before TICKET-074)
 
@@ -105,9 +105,9 @@ ticket so the published documents match the real behaviour.
       shown as “Usuario eliminado”
 - [x] An affected participant can close an orphan balance and the active balance reaches
       zero without changing unrelated balances
-- [ ] No free-text field is presented as anonymous; the retention is documented
-- [ ] The published legal pages, the in-app snapshot and the Play answers match the new
-      behaviour
+- [x] No free-text field is presented as anonymous; the retention is documented
+- [x] The published legal pages, the in-app snapshot and the Play answers match the new
+      behaviour (the Play Console submission itself stays in TICKET-083)
 - [x] `npx tsc --noEmit`, `npx expo lint`, `npx jest`, `npm run check:copy` and
       `npm run test:rules` pass
 
@@ -149,8 +149,11 @@ ticket so the published documents match the real behaviour.
   former member) fixed; m1 dead copy removed.
 
 ### Open
-- Legal texts, Data safety and snapshot; rules deployment; device validation. Free-text
-  retention wording is pending in the legal texts.
+- Legal texts, Data safety and snapshot updated and published on 09/12/2026
+  (`https://ifmcode.github.io/MisGastos/legal/`).
+- Release follow-up tracked in TICKET-083: deploy the updated `firestore.rules`, validate
+  deletion/successor/write-off on a device, and enter the Play Data deletion answers.
+  The app must not be submitted before those steps.
 
 ## Technical Notes
 
