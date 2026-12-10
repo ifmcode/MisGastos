@@ -89,6 +89,27 @@ export async function assertSharedExpenseFriendship(
   if (!friendship) throw new SharedExpenseOperationError("NOT_FRIEND");
 }
 
+/**
+ * TICKET-091: a deleted account keeps the friendship and the pseudonymous uid
+ * but loses its public profile, so nobody can answer a new shared expense on the
+ * other side. The primary block lives here; the `sharedExpenses` create rule
+ * mirrors it with one `exists(publicProfiles/{otherUid})`. Historical records
+ * stay editable and deletable: only the create path calls this guard.
+ */
+export async function assertSharedExpenseCounterpartyIsLive(
+  friendsRepository: IFriendsRepository,
+  viewerUid: string,
+  participantIds: readonly string[],
+): Promise<void> {
+  const counterpartyUid = participantIds.find((uid) => uid !== viewerUid) ?? "";
+  const profile =
+    counterpartyUid.length > 0
+      ? await friendsRepository.getPublicProfile(counterpartyUid)
+      : null;
+
+  if (!profile) throw new SharedExpenseOperationError("FRIEND_DELETED");
+}
+
 export function buildCreateSharedExpenseDto(
   value: ValidatedSharedExpense,
   viewerUid: string,

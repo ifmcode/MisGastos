@@ -23,7 +23,9 @@ export class FakeFriendsRepository implements IFriendsRepository {
   readonly profileBatchCalls: string[][] = [];
   readonly acceptedCalls: Array<{ viewerUid: string; requestId: string }> = [];
   readonly deletedFriendships: string[] = [];
+  readonly syncedNames: Array<{ uid: string; displayName: string | null }> = [];
   failure: Error | null = null;
+  syncFailure: Error | null = null;
 
   seedProfile(uid: string, displayName: string | null, email: string): void {
     this.profiles.set(uid, {
@@ -46,7 +48,10 @@ export class FakeFriendsRepository implements IFriendsRepository {
       memberIds: getFriendPairMemberIds(uidA, uidB),
       requesterId: uidA,
       recipientId: uidB,
+      requesterName: null,
+      recipientName: null,
       createdAt,
+      updatedAt: createdAt,
     };
     this.friendships.set(id, friendship);
     return friendship;
@@ -187,7 +192,10 @@ export class FakeFriendsRepository implements IFriendsRepository {
       memberIds: request.participantIds,
       requesterId: request.requesterId,
       recipientId: request.recipientId,
+      requesterName: null,
+      recipientName: null,
       createdAt: NOW,
+      updatedAt: NOW,
     };
     this.friendships.set(friendship.id, friendship);
     this.requests.delete(requestId);
@@ -199,6 +207,20 @@ export class FakeFriendsRepository implements IFriendsRepository {
     this.guard();
     this.deletedFriendships.push(friendshipId);
     this.friendships.delete(friendshipId);
+  }
+
+  async syncFriendshipNames(
+    uid: string,
+    displayName: string | null,
+  ): Promise<void> {
+    if (this.syncFailure) throw this.syncFailure;
+
+    this.syncedNames.push({ uid, displayName });
+
+    for (const friendship of this.friendships.values()) {
+      if (friendship.requesterId === uid) friendship.requesterName = displayName;
+      if (friendship.recipientId === uid) friendship.recipientName = displayName;
+    }
   }
 }
 

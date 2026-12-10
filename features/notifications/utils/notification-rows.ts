@@ -1,6 +1,6 @@
 import { centsToAmount } from "@/features/friends/utils/friend-balance";
 import { findFriendByUid } from "@/features/friends/utils/friend-detail";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import type { Friend } from "@/features/friends/types/friend.types";
 import type { CurrencyCode } from "@/shared/constants/currencies";
 import { resolveCurrencyCode } from "@/shared/constants/currencies";
@@ -66,7 +66,13 @@ function readActorName(
       ? findFriendByUid(context.friends, friendUid)
       : null;
 
-  return friend ? getFriendDisplayName(friend) : context.t("actorFallback");
+  return friend
+    ? getFriendDisplayLabel(
+        friend,
+        context.t("friends:friends.deletedUser"),
+        friend.preservedName,
+      )
+    : context.t("actorFallback");
 }
 
 /**

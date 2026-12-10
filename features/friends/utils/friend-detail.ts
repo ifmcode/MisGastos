@@ -2,7 +2,7 @@ import type { CurrencyCode } from "@/shared/constants/currencies";
 
 import type { Friend, FriendBalance } from "../types/friend.types";
 import { centsToAmount, getFriendBalanceDirection } from "./friend-balance";
-import { getFriendDisplayName, isMissingFriendProfile } from "./friend-display";
+import { getFriendDisplayName } from "./friend-display";
 
 /** One debt line of the friend header: never added to another currency. */
 export interface FriendDetailBalanceLine {
@@ -34,6 +34,11 @@ export interface FriendDetailHeader {
   name: string;
   /** True when the public profile is missing (deleted account). */
   deleted: boolean;
+  /**
+   * TICKET-092: last name retained on the friendship; only used for the deleted
+   * label and never rendered when the live profile still exists.
+   */
+  preservedName: string | null;
   /** Normalized email; may be empty when the public profile has none. */
   email: string;
   /** Friendship creation date; empty when the document has no stamp. */
@@ -69,7 +74,8 @@ export function getFriendDetailHeader(friend: Friend): FriendDetailHeader {
   return {
     uid: friend.uid,
     name: getFriendDisplayName(friend),
-    deleted: isMissingFriendProfile(friend),
+    deleted: friend.deleted,
+    preservedName: friend.preservedName,
     email: friend.email.trim(),
     since: friend.since,
     balances,

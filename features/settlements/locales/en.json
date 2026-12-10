@@ -115,6 +115,11 @@
     "stateTitle": "Balance closed with {{name}} ({{amount}})",
     "stateMeta": "No money moved"
   },
+  "orphanPayment": {
+    "action": "Record payment",
+    "actionAccessibility": "Record a payment of {{amount}} with {{name}}",
+    "actionHint": "Opens the form to record a full or partial payment of this debt."
+  },
   "message": {
     "youPaid": "You paid {{amount}} to {{name}}",
     "youReceived": "{{name}} paid you {{amount}}",

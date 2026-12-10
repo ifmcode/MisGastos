@@ -3,7 +3,7 @@
 **Type:** Release / Compliance
 **Priority:** High
 **Status:** ⏳ Pending
-**Related:** TICKET-083, TICKET-074, TICKET-040, TICKET-088
+**Related:** TICKET-083, TICKET-088, TICKET-091, TICKET-092, TICKET-074, TICKET-040
 **Sprint:** V1 / Phase 8 (last V1 ticket; V1 ships when this closes)
 
 ## Description
@@ -12,7 +12,8 @@ The legal documents, owner data and counsel review are closed in TICKET-083. Thi
 release step: create or complete the Google Play Console listing, enter every declaration
 against the **final** release build, upload the Android App Bundle and submit V1.
 
-Do it only when the app is final (after TICKET-088, TICKET-074 and TICKET-040). The
+Do it only when the app is final (after TICKET-088, TICKET-091, TICKET-092, TICKET-074 and
+TICKET-040). The
 declarations must match the build that is uploaded, not an earlier one. The legal pages are
 already published at `https://ifmcode.github.io/MisGastos/legal/`.
 
@@ -45,8 +46,9 @@ already published at `https://ifmcode.github.io/MisGastos/legal/`.
       content, other actions, diagnostics and device IDs that the sheet lists; do not
       declare location, contacts, messages, photos, files, calendar, health, web browsing
       or installed apps
-- [ ] Declare that users can request deletion, with the partial shared-ledger retention and
-      the “Usuario eliminado” pseudonymisation
+- [ ] Declare that users can request deletion, with the partial shared-history retention
+      (amounts, dates and the last known display name for the people who already saw it,
+      labelled «Cuenta eliminada») and the deletion of the email and the public profile
 - [ ] Complete **App content → Data deletion** with
       `https://ifmcode.github.io/MisGastos/legal/account-deletion.es.html`, the in-app path
       **Ajustes → Eliminar cuenta**, no settled-balance condition, the group successor and

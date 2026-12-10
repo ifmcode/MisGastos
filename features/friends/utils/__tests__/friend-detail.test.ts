@@ -9,6 +9,8 @@ function buildFriend(overrides: Partial<Friend> = {}): Friend {
     displayName: "Ana",
     email: "ana@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-11-01T10:00:00.000Z",
     ...overrides,
   };
@@ -45,6 +47,7 @@ describe("getFriendDetailHeader", () => {
     expect(header.uid).toBe("friend-1");
     expect(header.name).toBe("Ana");
     expect(header.deleted).toBe(false);
+    expect(header.preservedName).toBeNull();
     expect(header.email).toBe("ana@example.com");
     expect(header.since).toBe("2026-11-01T10:00:00.000Z");
   });
@@ -57,14 +60,41 @@ describe("getFriendDetailHeader", () => {
     expect(header.name).toBe("ana@example.com");
   });
 
-  it("falls back to the uid when there is no name or email", () => {
+  it("keeps an empty name instead of falling back to the uid", () => {
     const header = getFriendDetailHeader(
-      buildFriend({ displayName: "  ", email: "  " }),
+      buildFriend({ displayName: "  ", email: "  ", deleted: true }),
     );
 
-    expect(header.name).toBe("friend-1");
+    expect(header.name).toBe("");
     expect(header.deleted).toBe(true);
     expect(header.email).toBe("");
+  });
+
+  it("carries the retained name of a deleted account", () => {
+    const header = getFriendDetailHeader(
+      buildFriend({
+        displayName: null,
+        email: "",
+        deleted: true,
+        preservedName: "Ana",
+      }),
+    );
+
+    expect(header.preservedName).toBe("Ana");
+    expect(header.name).toBe("");
+    expect(header.deleted).toBe(true);
+  });
+
+  it("uses the stored deleted flag instead of recalculating it", () => {
+    const header = getFriendDetailHeader(
+      buildFriend({
+        displayName: "Ana",
+        email: "ana@example.com",
+        deleted: true,
+      }),
+    );
+
+    expect(header.deleted).toBe(true);
   });
 
   it("passes an empty since date through", () => {

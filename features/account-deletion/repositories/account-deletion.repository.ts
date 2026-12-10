@@ -16,9 +16,6 @@ export interface IAccountDeletionRepository {
   /** Join requests opened by the account. */
   deleteGroupJoinRequests(uid: string): Promise<void>;
 
-  /** Clears the display-name snapshot of the account's group activity rows. */
-  anonymizeGroupActivity(groupId: string, uid: string): Promise<void>;
-
   /**
    * Clears the receiver wallet/category/movement link of every retained
    * settlement where the account is the creditor. Without it, deleting the
@@ -47,6 +44,13 @@ export interface IAccountDeletionRepository {
   deleteUserDocuments(uid: string): Promise<void>;
 
   deletePublicProfile(uid: string): Promise<void>;
+
+  /**
+   * `emailIndex/{normalizedEmail}` (TICKET-088). The index lives under the email,
+   * not the uid, so it needs both; a document owned by another uid is skipped
+   * and `null` clients skip the call.
+   */
+  deleteEmailIndex(uid: string, email: string): Promise<void>;
 
   /** Offline idempotency markers written by the sync executor. */
   deleteAppliedMutations(uid: string): Promise<void>;

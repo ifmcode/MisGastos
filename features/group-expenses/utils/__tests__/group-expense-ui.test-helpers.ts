@@ -15,18 +15,21 @@ export function buildMembers(): GroupMember[] {
       displayName: "Ana",
       email: "ana@example.com",
       role: "owner",
+      deleted: false,
     },
     {
       uid: "user-b",
       displayName: "Beto",
       email: "beto@example.com",
       role: "member",
+      deleted: false,
     },
     {
       uid: "user-c",
       displayName: null,
       email: "carla@example.com",
       role: "member",
+      deleted: false,
     },
   ];
 }
@@ -41,6 +44,7 @@ export function buildGroup(overrides: Partial<Group> = {}): Group {
     description: null,
     defaultCurrency: "EUR",
     joinCode: "ABCD2345",
+    memberNames: {},
     simplifyDebts: true,
     createdAt: "2026-11-01T10:00:00.000Z",
     updatedAt: "2026-11-01T10:00:00.000Z",

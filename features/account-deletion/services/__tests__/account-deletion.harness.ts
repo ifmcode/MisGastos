@@ -66,6 +66,7 @@ export function buildGroup(overrides: Partial<Group> = {}): Group {
     description: null,
     defaultCurrency: "EUR",
     joinCode: null,
+    memberNames: {},
     simplifyDebts: true,
     createdAt: NOW,
     updatedAt: NOW,

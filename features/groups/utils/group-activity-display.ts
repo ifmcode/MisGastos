@@ -39,8 +39,15 @@ function resolveTargetName(
   activity: GroupActivity,
   members: readonly GroupMember[],
   targetUid: string,
+  deletedMember: string,
+  preservedNames: Readonly<Record<string, string>> | undefined,
 ): string | null {
-  const fromMembers = resolveGroupMemberName(members, targetUid);
+  const fromMembers = resolveGroupMemberName(
+    members,
+    targetUid,
+    deletedMember,
+    preservedNames,
+  );
   if (fromMembers) return fromMembers;
 
   const snapshot = readText(activity.targetName);
@@ -50,7 +57,14 @@ function resolveTargetName(
 /** Pure mapper from one event to its display descriptor. */
 export function getGroupActivityDisplay(
   activity: GroupActivity,
-  { members, viewerUid, viewerName, unknownMember }: GroupActivityDisplayOptions,
+  {
+    members,
+    viewerUid,
+    viewerName,
+    unknownMember,
+    deletedMember,
+    preservedNames,
+  }: GroupActivityDisplayOptions,
 ): GroupActivityDisplay {
   const actorUid = readText(activity.actorId);
   const targetUid = resolveTargetUid(activity);
@@ -60,6 +74,8 @@ export function getGroupActivityDisplay(
     viewerUid,
     viewerName,
     unknownMember,
+    deletedMember,
+    preservedNames,
   });
   const isMemberAddition =
     activity.type === "member-joined" &&
@@ -69,8 +85,19 @@ export function getGroupActivityDisplay(
   return {
     key: activity.id,
     type: activity.type,
-    actorName: resolveGroupMemberName(members, actorUid),
-    targetName: resolveTargetName(activity, members, targetUid),
+    actorName: resolveGroupMemberName(
+      members,
+      actorUid,
+      deletedMember,
+      preservedNames,
+    ),
+    targetName: resolveTargetName(
+      activity,
+      members,
+      targetUid,
+      deletedMember,
+      preservedNames,
+    ),
     fromName: pair.fromName,
     toName: pair.toName,
     isMemberAddition,

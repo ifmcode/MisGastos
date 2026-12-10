@@ -27,8 +27,10 @@ export function toFriendshipLocalRow(
     memberIds: encodeLocalJson(friendship.memberIds),
     requesterId: friendship.requesterId,
     recipientId: friendship.recipientId,
+    requesterName: friendship.requesterName,
+    recipientName: friendship.recipientName,
     createdAt: friendship.createdAt,
-    updatedAt: friendship.createdAt,
+    updatedAt: friendship.updatedAt,
     syncStatus,
   };
 }
@@ -41,7 +43,10 @@ export function fromFriendshipLocalRow(row: LocalRow): Friendship | null {
     memberIds: decodeLocalJson(row.memberIds),
     requesterId: row.requesterId,
     recipientId: row.recipientId,
+    requesterName: row.requesterName,
+    recipientName: row.recipientName,
     createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
   });
 }
 

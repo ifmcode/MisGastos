@@ -38,6 +38,13 @@ jest.mock("../group-member-remove.operation", () => ({
   removeGroupMemberOperation: (...args: unknown[]) => mockRemove(...args),
 }));
 
+const mockSyncNames = jest.fn(async (..._args: unknown[]) => undefined);
+
+jest.mock("../group-name-sync.operation", () => ({
+  syncGroupMemberNamesOperation: (...args: unknown[]) =>
+    mockSyncNames(...args),
+}));
+
 const mockLeave = jest.fn(async (..._args: unknown[]) => "left");
 const mockTransfer = jest.fn(async (..._args: unknown[]) => "transferred");
 
@@ -256,5 +263,11 @@ describe("FirebaseGroupsRepository delegation", () => {
       "cancelled",
       update.updatedAt,
     );
+  });
+
+  it("delegates the retained-name sync", async () => {
+    await repository.syncMemberNames("user-a", "Ana");
+
+    expect(mockSyncNames).toHaveBeenCalledWith("user-a", "Ana");
   });
 });

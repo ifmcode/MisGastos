@@ -40,6 +40,7 @@ export async function createGroupWithInvitationsOperation(
 
   const groupReference = doc(db, GROUPS_COLLECTION, groupId);
   const joinCode = generateGroupJoinCode();
+  const ownerName = input.ownerDisplayName?.trim() ?? "";
   const group: Group = {
     id: groupId,
     ownerId: input.ownerId,
@@ -50,6 +51,7 @@ export async function createGroupWithInvitationsOperation(
     defaultCurrency: input.defaultCurrency,
     joinCode,
     simplifyDebts: true,
+    memberNames: ownerName ? { [input.ownerId]: ownerName } : {},
     createdAt: input.createdAt,
     updatedAt: input.createdAt,
   };

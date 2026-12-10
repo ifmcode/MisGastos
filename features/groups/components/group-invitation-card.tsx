@@ -2,7 +2,7 @@ import { View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import { FriendActionButton } from "@/features/friends/components/friend-action-button";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
@@ -30,7 +30,7 @@ export function GroupInvitationCard({
   const theme = useFormTheme();
   const { t } = useScopedTranslation("groups");
   const inviterName = item.inviter
-    ? getFriendDisplayName(item.inviter)
+    ? getFriendDisplayLabel(item.inviter, t("details.deletedUser"))
     : t("invitations.inviterFallback");
   const busy = pendingId !== null;
   const accepting =

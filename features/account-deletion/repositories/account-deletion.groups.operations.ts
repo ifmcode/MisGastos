@@ -8,16 +8,11 @@ import {
 
 import { db } from "@/lib/firebase";
 
-import {
-  deleteRefsInBatches,
-  updateRefsInBatches,
-} from "./account-deletion.batch";
+import { deleteRefsInBatches } from "./account-deletion.batch";
 import {
   FRIEND_REQUESTS_COLLECTION,
-  GROUP_ACTIVITY_SUBCOLLECTION,
   GROUP_INVITATIONS_COLLECTION,
   GROUP_JOIN_REQUESTS_COLLECTION,
-  GROUPS_COLLECTION,
 } from "./account-deletion.collections";
 import { deleteDocumentsWhereOperation } from "./account-deletion.personal.operations";
 
@@ -60,29 +55,4 @@ export function deleteGroupJoinRequestsOperation(uid: string): Promise<void> {
     "requesterId",
     uid,
   );
-}
-
-/**
- * Erases the display-name snapshot of every event that targets the account,
- * keeping the event itself for the other members' history. Only
- * `targetUserId === uid && targetName != null` rows are updated, so a retry is
- * idempotent.
- */
-export async function anonymizeGroupActivityOperation(
-  groupId: string,
-  uid: string,
-): Promise<void> {
-  const snapshot = await getDocs(
-    collection(db, GROUPS_COLLECTION, groupId, GROUP_ACTIVITY_SUBCOLLECTION),
-  );
-  const refs: DocumentReference[] = [];
-
-  for (const document of snapshot.docs) {
-    const data = document.data() as Record<string, unknown>;
-    if (data.targetUserId === uid && data.targetName != null) {
-      refs.push(document.ref);
-    }
-  }
-
-  await updateRefsInBatches(refs, { targetName: null });
 }

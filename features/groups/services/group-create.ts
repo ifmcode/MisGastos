@@ -13,11 +13,15 @@ export async function createGroupWithFriends(
   viewerUid: string,
   value: ValidatedGroup,
 ): Promise<Group> {
-  const friendUids = await loadFriendUids(friendsRepository, viewerUid);
+  const [friendUids, ownerProfile] = await Promise.all([
+    loadFriendUids(friendsRepository, viewerUid),
+    friendsRepository.getPublicProfile(viewerUid),
+  ]);
   assertInviteesAreFriends(value.inviteeIds, friendUids);
 
   const { group } = await repository.createGroupWithInvitations({
     ownerId: viewerUid,
+    ownerDisplayName: ownerProfile?.displayName ?? null,
     name: value.name,
     description: value.description,
     defaultCurrency: value.defaultCurrency,

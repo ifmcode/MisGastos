@@ -62,10 +62,46 @@ service cloud.firestore {
         && data.email == request.auth.token.email.lower();
     }
 
+    // TICKET-088: the lookup key of `emailIndex` is the caller's own normalized
+    // token email, so an index document can only be written for that address.
+    function isOwnTokenEmailKey(documentId) {
+      return request.auth.token.email != null
+        && documentId == request.auth.token.email.lower();
+    }
+
     // Bounded by FRIEND_DISPLAY_NAME_MAX_LENGTH (50) in the public profile
     // schema, so a client cannot publish an oversized display name.
     function isDisplayNameValue(value) {
       return value == null || (value is string && value.size() <= 50);
+    }
+
+    // TICKET-092: the friendship snapshots are optional on legacy documents.
+    function isOptionalDisplayName(data, key) {
+      return !(key in data) || isDisplayNameValue(data[key]);
+    }
+
+    // TICKET-092: the accept transaction writes both name snapshots, so the
+    // rule must prove each one is the published `displayName` of its uid and
+    // never a name invented by the accepting side. A missing profile requires
+    // `null`; a profile without a name also resolves to `null`. `exists` and
+    // `get` share the per-request document cache, so this costs one read per
+    // profile (3 documents including the pre-batch request).
+    function friendshipNameIsPublished(profileUid, name) {
+      return exists(/databases/$(database)/documents/publicProfiles/$(profileUid))
+        ? (
+            name == get(
+                      /databases/$(database)/documents/publicProfiles/$(profileUid)
+                    ).data.get('displayName', null)
+            // A legacy profile may store a blank string where the schema now
+            // normalizes to `null`; both mean "no visible name".
+            || (
+                 name == null
+                 && get(
+                      /databases/$(database)/documents/publicProfiles/$(profileUid)
+                    ).data.get('displayName', null) == ''
+               )
+          )
+        : name == null;
     }
 
     // The accept batch creates the friendship while the request still exists, so
@@ -119,6 +155,15 @@ service cloud.firestore {
         && data.pairId == data.participantIds[0] + '__' + data.participantIds[1]
         && data.payerId in data.participantIds
         && request.auth.uid in data.participantIds;
+    }
+
+    // TICKET-091: 1:1 pair, so the counterparty is the participant that is not
+    // the caller. `hasExpensePair` already proved the pair is sorted, has two
+    // members and contains `request.auth.uid`.
+    function expenseCounterpartyUid(data) {
+      return data.participantIds[0] == request.auth.uid
+        ? data.participantIds[1]
+        : data.participantIds[0];
     }
 
     // `null` on an edit, an ISO string on a soft delete: never anything else.
@@ -758,6 +803,30 @@ service cloud.firestore {
         && memberIds.toSet().size() == memberIds.size();
     }
 
+    // TICKET-092 retained names: a uid-keyed map of display names, bounded by
+    // GROUP_MEMBER_NAMES_MAX (50). It keeps former members so history resolves.
+    function isGroupNameMap(value) {
+      return value is map && value.size() <= 50;
+    }
+
+    function groupNameChanges(previous, next) {
+      return next.get('memberNames', {}).diff(
+        previous.get('memberNames', {})
+      ).affectedKeys();
+    }
+
+    function hasOnlyOwnGroupNameChange(previous, next, uid) {
+      return groupNameChanges(previous, next).hasOnly([uid]);
+    }
+
+    function hasNoGroupNameChange(previous, next) {
+      return groupNameChanges(previous, next).size() == 0;
+    }
+
+    function hasOwnGroupName(data, uid) {
+      return isGroupText(data.get('memberNames', {}).get(uid, null), 50);
+    }
+
     // ---- TICKET-081 account purge ----------------------------------------
     // The deletion flow is client-side so V1 does not need Cloud Functions. A
     // group with other members must transfer ownership first: only the sole
@@ -828,6 +897,22 @@ service cloud.firestore {
         && isGroupDescription(next.description)
         && hasGroupCurrency(next.defaultCurrency)
         && next.simplifyDebts is bool
+        && next.updatedAt is string;
+    }
+
+    // e) TICKET-092 own-name refresh: a member may rewrite only their own
+    //    `memberNames` key and `updatedAt`; identity and membership are frozen.
+    function isGroupOwnNameUpdate(previous, next) {
+      return isGroupMember(previous)
+        && isGroupMember(next)
+        && keepsGroupIdentity(previous, next)
+        && next.memberIds == previous.memberIds
+        && next.diff(previous).affectedKeys().hasOnly(
+             ['memberNames', 'updatedAt']
+           )
+        && isGroupNameMap(next.get('memberNames', {}))
+        && hasOnlyOwnGroupNameChange(previous, next, request.auth.uid)
+        && hasOwnGroupName(next, request.auth.uid)
         && next.updatedAt is string;
     }
 
@@ -1115,11 +1200,17 @@ service cloud.firestore {
       return !(request.auth.uid in previous.memberIds)
         && request.auth.uid in next.memberIds
         && next.diff(previous).affectedKeys().hasOnly(
-             ['memberIds', 'updatedAt']
+             ['memberIds', 'updatedAt', 'memberNames']
            )
         && next.memberIds.size() == previous.memberIds.size() + 1
         && next.memberIds.toSet().hasAll(previous.memberIds)
         && hasGroupMembers(next.memberIds, previous.ownerId)
+        && isGroupNameMap(next.get('memberNames', {}))
+        && hasOnlyOwnGroupNameChange(previous, next, request.auth.uid)
+        && (
+             hasNoGroupNameChange(previous, next)
+             || hasOwnGroupName(next, request.auth.uid)
+           )
         && next.updatedAt is string
         && isAcceptedGroupInvitation(
              getAfter(
@@ -1173,11 +1264,21 @@ service cloud.firestore {
     function joinsGroupThroughJoinRequest(previous, next, groupId) {
       return previous.ownerId == request.auth.uid
         && next.diff(previous).affectedKeys().hasOnly(
-             ['memberIds', 'updatedAt']
+             ['memberIds', 'updatedAt', 'memberNames']
            )
         && next.memberIds.size() == previous.memberIds.size() + 1
         && next.memberIds.toSet().hasAll(previous.memberIds)
         && hasGroupMembers(next.memberIds, previous.ownerId)
+        && isGroupNameMap(next.get('memberNames', {}))
+        && hasOnlyOwnGroupNameChange(
+             previous,
+             next,
+             addedGroupMember(previous, next)
+           )
+        && (
+             hasNoGroupNameChange(previous, next)
+             || hasOwnGroupName(next, addedGroupMember(previous, next))
+           )
         && next.updatedAt is string
         && isAcceptedJoinRequest(
              getAfter(
@@ -1475,11 +1576,53 @@ service cloud.firestore {
       allow delete: if isWalletOwner(resource.data);
     }
 
+    // ---- TICKET-088 private email search --------------------------------
+    // Exact-match lookup only: the document id is the normalized email and the
+    // body holds nothing but the uid. No bulk listing, so the collection can
+    // never reveal every address; the profile read follows the uid. Only the
+    // owner of that token email writes it, and the account purge deletes it.
+    // Trade-off accepted by the ticket: a signed-in `get` by exact email is an
+    // existence oracle limited to an address the caller already knows; what is
+    // removed here is the mass enumeration of the whole collection.
+    match /emailIndex/{email} {
+      allow get: if isSignedIn();
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isOwnTokenEmailKey(email)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'createdAt', 'updatedAt']
+           )
+        && request.resource.data.createdAt is string
+        && request.resource.data.updatedAt is string;
+
+      allow update: if isSignedIn()
+        && isOwnTokenEmailKey(email)
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ['uid', 'updatedAt']
+           )
+        && request.resource.data.updatedAt is string;
+
+      // Account purge retries are idempotent: a missing document is a no-op
+      // (reading `resource.data` would be a null value error and deny it), while
+      // an existing one still requires the owner.
+      allow delete: if isSignedIn()
+        && (
+          resource == null
+          || resource.data.uid == request.auth.uid
+        );
+    }
+
     // Public identity shared with other signed-in users: display name plus the
     // normalized email used by the exact-match search. The document id is the
-    // uid, only its owner writes it and the uid cannot be reassigned.
+    // uid, only its owner writes it and the uid cannot be reassigned. TICKET-088
+    // removed `list` for everyone: the search resolves through `emailIndex`, so
+    // the collection is never enumerable.
     match /publicProfiles/{profileId} {
-      allow get, list: if isSignedIn();
+      allow get: if isSignedIn();
 
       allow create: if isSignedIn()
         && profileId == request.auth.uid
@@ -1505,10 +1648,14 @@ service cloud.firestore {
 
       // Account purge (TICKET-081): the owner removes the discoverable identity.
       // The id and stored uid must both be the caller so a profile cannot be
-      // deleted by anyone else.
+      // deleted by anyone else. A missing document is a permitted no-op
+      // (TICKET-088) so a retried purge does not fail on `resource.data`.
       allow delete: if isSignedIn()
         && profileId == request.auth.uid
-        && resource.data.uid == request.auth.uid;
+        && (
+          resource == null
+          || resource.data.uid == request.auth.uid
+        );
     }
 
     // Friend requests live in the deterministic pair document. Only the two
@@ -1637,7 +1784,24 @@ service cloud.firestore {
              in request.resource.data.memberIds
         && request.resource.data.createdAt is string
         && request.resource.data.keys().hasOnly(
-             ['memberIds', 'requesterId', 'recipientId', 'createdAt']
+             [
+               'memberIds',
+               'requesterId',
+               'recipientId',
+               'requesterName',
+               'recipientName',
+               'createdAt'
+             ]
+           )
+        && isOptionalDisplayName(request.resource.data, 'requesterName')
+        && isOptionalDisplayName(request.resource.data, 'recipientName')
+        && friendshipNameIsPublished(
+             request.resource.data.requesterId,
+             request.resource.data.get('requesterName', null)
+           )
+        && friendshipNameIsPublished(
+             request.resource.data.recipientId,
+             request.resource.data.get('recipientName', null)
            )
         && exists(/databases/$(database)/documents/friendRequests/$(friendshipId))
         && requestMatchesAcceptance(
@@ -1645,8 +1809,32 @@ service cloud.firestore {
              request.resource.data.memberIds
            );
 
-      // Friendships are immutable; removing a friend deletes the document.
-      allow update: if false;
+      // TICKET-092: each member may refresh only their own retained name plus
+      // `updatedAt`. The pair identity and the other member's name stay frozen.
+      allow update: if isFriendMember(resource.data)
+        && isFriendMember(request.resource.data)
+        && request.resource.data.memberIds == resource.data.memberIds
+        && request.resource.data.requesterId == resource.data.requesterId
+        && request.resource.data.recipientId == resource.data.recipientId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt is string
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ['requesterName', 'recipientName', 'updatedAt']
+           )
+        && (
+             (
+               request.auth.uid == resource.data.requesterId
+               && request.resource.data.get('recipientName', null)
+                    == resource.data.get('recipientName', null)
+             )
+             || (
+               request.auth.uid == resource.data.recipientId
+               && request.resource.data.get('requesterName', null)
+                    == resource.data.get('requesterName', null)
+             )
+           )
+        && isDisplayNameValue(request.resource.data.get('requesterName', null))
+        && isDisplayNameValue(request.resource.data.get('recipientName', null));
     }
 
     // 1:1 shared expenses. Both participants read the record and either one can
@@ -1684,6 +1872,12 @@ service cloud.firestore {
         && isInitialRevision(request.resource.data)
         && exists(
              /databases/$(database)/documents/friendships/$(request.resource.data.pairId)
+           )
+        // TICKET-091: a deleted account keeps the friendship but loses its
+        // public profile; no new shared expense may target it. Historical
+        // records stay editable (the update rule is unchanged).
+        && exists(
+             /databases/$(database)/documents/publicProfiles/$(expenseCounterpartyUid(request.resource.data))
            );
 
       allow update: if isExpenseParticipant(resource.data)
@@ -1806,6 +2000,14 @@ service cloud.firestore {
         && request.resource.data.simplifyDebts is bool
         && request.resource.data.createdAt is string
         && request.resource.data.updatedAt is string
+        && isGroupNameMap(request.resource.data.get('memberNames', {}))
+        && request.resource.data.get('memberNames', {}).keys().hasOnly(
+             [request.auth.uid]
+           )
+        && (
+             request.resource.data.get('memberNames', {}).size() == 0
+             || hasOwnGroupName(request.resource.data, request.auth.uid)
+           )
         && request.resource.data.keys().hasOnly(
              [
                'ownerId',
@@ -1816,6 +2018,7 @@ service cloud.firestore {
                'defaultCurrency',
                'joinCode',
                'simplifyDebts',
+               'memberNames',
                'createdAt',
                'updatedAt'
              ]
@@ -1842,6 +2045,7 @@ service cloud.firestore {
                    request.resource.data,
                    groupId
                  )
+              || isGroupOwnNameUpdate(resource.data, request.resource.data)
             )
           )
           // A transfer changes `ownerId`, so it cannot pass through
@@ -1865,7 +2069,10 @@ service cloud.firestore {
           && isGroupActivityActor(groupId)
           && hasGroupActivityFields(request.resource.data);
 
-        // Self-erase only: the caller's own snapshot, one key, set to null.
+        // Manual privacy control, deliberately kept: the account purge no
+        // longer nulls names (TICKET-092 retains them), but a member may still
+        // erase their own snapshot once. No client flow uses it after the purge
+        // change; it stays as an explicit user escape hatch, self-only.
         allow update: if isSignedIn()
           && resource.data.get('targetUserId', null) == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(

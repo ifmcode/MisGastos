@@ -15,6 +15,8 @@ export interface GroupOrphanDebtListProps {
   /** Direct debts of the viewer whose counterparty is no longer a member. */
   debts: readonly GroupDebt[];
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   /** True while a write-off of this section is in flight. */
   writeOffBusy: boolean;
@@ -31,6 +33,7 @@ export interface GroupOrphanDebtListProps {
 export function GroupOrphanDebtList({
   debts,
   members,
+  preservedNames,
   viewerUid,
   writeOffBusy,
   onSettle,
@@ -60,6 +63,7 @@ export function GroupOrphanDebtList({
             key={getGroupOrphanDebtKey(debt)}
             debt={debt}
             members={members}
+            preservedNames={preservedNames}
             viewerUid={viewerUid}
             writeOffBusy={writeOffBusy}
             onSettle={onSettle}

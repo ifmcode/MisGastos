@@ -1,6 +1,7 @@
-import { runTransaction } from "firebase/firestore";
+import { doc, runTransaction } from "firebase/firestore";
 
 import { db } from "@/lib/firebase";
+import { PUBLIC_PROFILES_COLLECTION } from "@/features/friends/repositories/friends-profile.operations";
 
 import { GroupOperationError } from "../services/group.errors";
 import type { Group } from "../types/group.types";
@@ -10,6 +11,7 @@ import type {
 } from "../types/group-join.types";
 import { appendGroupMember, isGroupFull } from "../utils/group-membership";
 import { addGroupActivity } from "./group-activity.writes";
+import { readProfileDisplayName, setMemberName } from "./group-member-name";
 import { mapGroupDocument, mapGroupJoinRequestDocument } from "./groups.mapper";
 import { groupJoinRequestRef, groupRef } from "./groups.operations";
 
@@ -17,6 +19,10 @@ import { groupJoinRequestRef, groupRef } from "./groups.operations";
  * Owner decision in one transaction: the request and, on acceptance, the
  * owner-first member list move together. Acceptance re-checks membership and
  * the 20 cap inside the transaction, never trusting the caller.
+ *
+ * TICKET-092 retains the requester's display name, read from the live profile
+ * inside the same transaction. The owner only adds the requester's key; a
+ * missing profile writes nothing and the requester's own sync fills it later.
  */
 export async function respondToGroupJoinRequestOperation(
   input: RespondToGroupJoinRequestInput,
@@ -75,7 +81,20 @@ export async function respondToGroupJoinRequestOperation(
       throw new GroupOperationError("GROUP_FULL");
     }
 
+    const profileSnapshot = await transaction.get(
+      doc(db, PUBLIC_PROFILES_COLLECTION, request.requesterId),
+    );
+    const memberNames = setMemberName(
+      group.memberNames,
+      request.requesterId,
+      profileSnapshot.exists()
+        ? readProfileDisplayName(
+            profileSnapshot.data() as Record<string, unknown>,
+          )
+        : null,
+    );
     const memberIds = appendGroupMember(group.memberIds, request.requesterId);
+    const names = memberNames ?? group.memberNames;
 
     transaction.update(groupJoinRequestRef(request.id), {
       status: "accepted",
@@ -83,6 +102,7 @@ export async function respondToGroupJoinRequestOperation(
     });
     transaction.update(groupRef(group.id), {
       memberIds,
+      ...(memberNames ? { memberNames } : {}),
       updatedAt: input.updatedAt,
     });
     addGroupActivity(transaction, {
@@ -94,7 +114,7 @@ export async function respondToGroupJoinRequestOperation(
     });
 
     result = {
-      group: { ...group, memberIds, updatedAt: input.updatedAt },
+      group: { ...group, memberIds, memberNames: names, updatedAt: input.updatedAt },
       request: { ...request, status: "accepted", updatedAt: input.updatedAt },
     };
   });

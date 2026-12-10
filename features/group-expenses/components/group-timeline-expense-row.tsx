@@ -14,6 +14,8 @@ import { joinMetaParts } from "@/shared/utils/join-meta";
 export interface GroupTimelineExpenseRowProps {
   entry: Extract<GroupActivityEntry, { kind: "expense" }>;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   onOpen: (expenseId: string) => void;
 }
@@ -26,6 +28,7 @@ export interface GroupTimelineExpenseRowProps {
 export function GroupTimelineExpenseRow({
   entry,
   members,
+  preservedNames,
   viewerUid,
   onOpen,
 }: GroupTimelineExpenseRowProps) {
@@ -38,6 +41,8 @@ export function GroupTimelineExpenseRow({
     viewerUid,
     viewerLabel: t("viewerName"),
     fallback: t("memberFallback"),
+    deletedMember: t("deletedMember"),
+    preservedNames,
   });
   const copy = getGroupExpenseRowCopy(expense, { viewerUid, payerName, t: tr });
   const total = locale.formatCurrency(

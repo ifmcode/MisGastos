@@ -20,6 +20,7 @@ export function toGroupData(group: Group): Record<string, unknown> {
     defaultCurrency: group.defaultCurrency,
     joinCode: group.joinCode,
     simplifyDebts: group.simplifyDebts,
+    memberNames: group.memberNames,
     createdAt: group.createdAt,
     updatedAt: group.updatedAt,
   };

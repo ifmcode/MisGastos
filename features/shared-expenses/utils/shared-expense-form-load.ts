@@ -60,7 +60,12 @@ export function getSharedExpenseInitialValues({
       : loaded;
   }
 
-  const firstFriendUid = preselectFirstFriend ? friends[0]?.uid ?? "" : "";
+  // A deleted counterparty never preselects a new expense; the pair can only be
+  // read, settled or written off. `lockedFriendUid` still wins for the historical
+  // edit, where the locked field renders its "deleted" label.
+  const firstFriendUid = preselectFirstFriend
+    ? (friends.find((friend) => !friend.deleted)?.uid ?? "")
+    : "";
 
   return createSharedExpenseFormValues({
     viewerUid,

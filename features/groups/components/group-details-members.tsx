@@ -11,6 +11,8 @@ import { GroupMemberRow } from "./group-member-row";
 
 export interface GroupDetailsMembersProps {
   members: readonly GroupMember[];
+  /** TICKET-092: retained names, including deleted accounts. */
+  memberNames: Readonly<Record<string, string>>;
   isOwner: boolean;
   /** True while any moderation action of the sheet is in flight. */
   busy: boolean;
@@ -23,6 +25,7 @@ export interface GroupDetailsMembersProps {
  */
 export function GroupDetailsMembers({
   members,
+  memberNames,
   isOwner,
   busy,
   memberActions,
@@ -45,6 +48,7 @@ export function GroupDetailsMembers({
           <GroupMemberRow
             key={member.uid}
             member={member}
+            preservedName={memberNames[member.uid] ?? null}
             canRemove={isOwner && member.role !== "owner"}
             canTransfer={isOwner && member.role !== "owner"}
             busy={busy}

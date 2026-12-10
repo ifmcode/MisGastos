@@ -45,6 +45,8 @@ function buildFriend(overrides: Partial<Friend> = {}): Friend {
     displayName: "Bea",
     email: "bea@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-11-01T00:00:00.000Z",
     ...overrides,
   };

@@ -23,7 +23,8 @@ export interface FriendDetailBalancesProps {
 /**
  * Per-currency debts of the pair plus the settle action. Currencies are never
  * converted, so each debt keeps its own line. An orphan debt is rendered by
- * `FriendOrphanDebtSection` instead, because no money can be paid in-app.
+ * `FriendOrphanDebtSection` instead: it offers both **Registrar pago** (the
+ * normal settlement form) and **Cerrar saldo**.
  */
 export function FriendDetailBalances({
   balances,

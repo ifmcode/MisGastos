@@ -3,7 +3,7 @@
   "retryAccessibility": "Reintentar la carga de los gastos del grupo",
   "viewerName": "Tú",
   "memberFallback": "Miembro",
-  "deletedMember": "Usuario eliminado",
+  "deletedMember": "Cuenta eliminada",
   "writeOff": {
     "dialogTitle": "Cerrar saldo pendiente",
     "dialogMessage": "No se moverá dinero. La deuda de {{amount}} con {{name}} quedará cerrada porque esa cuenta ya no existe.",

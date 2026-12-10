@@ -24,6 +24,47 @@ describe("GroupsService.inviteMembers", () => {
     expect(notifications.joinOutcomes).toEqual([]);
   });
 
+  it("invites live friends with one batched profile read", async () => {
+    const { repository, friends, service } = createGroupsHarness();
+    const group = repository.seedGroup();
+    seedFriend(friends, "user-c");
+    seedFriend(friends, "user-d");
+
+    const invitations = await service.inviteMembers("user-a", group.id, [
+      "user-c",
+      "user-d",
+    ]);
+
+    expect(friends.profileBatchCalls).toEqual([["user-c", "user-d"]]);
+    expect(invitations).toHaveLength(2);
+    expect(repository.inviteInputs[0].inviteeIds).toEqual(["user-c", "user-d"]);
+  });
+
+  it("rejects a deleted friend whose public profile is gone", async () => {
+    const { repository, friends, service } = createGroupsHarness();
+    const group = repository.seedGroup();
+    seedFriend(friends, "user-c");
+    friends.profiles.delete("user-c");
+
+    await expect(
+      service.inviteMembers("user-a", group.id, ["user-c"]),
+    ).rejects.toMatchObject({ code: "FRIEND_DELETED" });
+    expect(repository.inviteInputs).toEqual([]);
+  });
+
+  it("writes no invitation when one of the candidates was deleted", async () => {
+    const { repository, friends, service } = createGroupsHarness();
+    const group = repository.seedGroup();
+    seedFriend(friends, "user-c");
+    seedFriend(friends, "user-d");
+    friends.profiles.delete("user-d");
+
+    await expect(
+      service.inviteMembers("user-a", group.id, ["user-c", "user-d"]),
+    ).rejects.toMatchObject({ code: "FRIEND_DELETED" });
+    expect(repository.inviteInputs).toEqual([]);
+  });
+
   it("skips current members without writing", async () => {
     const { repository, service } = createGroupsHarness();
     const group = repository.seedGroup({

@@ -1,19 +1,18 @@
-import { useLocalSearchParams, useRouter, type Href } from "expo-router";
-import { useCallback } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ThemedView } from "@/components/themed-view";
-import type { Settlement } from "@/features/settlements/types/settlement.types";
-import type { SharedExpense } from "@/features/shared-expenses/types/shared-expense.types";
 import { ErrorBanner } from "@/shared/components/molecules/error-banner";
 import { ErrorState } from "@/shared/components/molecules/error-state";
 import { Fab } from "@/shared/components/molecules/fab";
 import { LoadingState } from "@/shared/components/molecules/loading-state";
 
+import { useFriendDetailNavigation } from "../hooks/use-friend-detail-navigation";
 import { useFriendDetailScreen } from "../hooks/use-friend-detail-screen";
 import { friendDetailStyles as styles } from "../styles/friend-detail.styles";
+import { FriendDetailDeletedNotice } from "./friend-detail-deleted-notice";
 import { FriendDetailHeader } from "./friend-detail-header";
 import { FriendDetailMissingState } from "./friend-detail-missing-state";
 import { FriendDetailModals } from "./friend-detail-modals";
@@ -30,43 +29,22 @@ function readUid(value: string | string[] | undefined): string {
 /** Friend detail: identity and balances, pair expenses and the remove action. */
 export function FriendDetailScreen() {
   const insets = useSafeAreaInsets();
-  const router = useRouter();
   const { t } = useTranslation(["social", "common"]);
   const params = useLocalSearchParams<{ uid?: string | string[] }>();
   const screen = useFriendDetailScreen({ uid: readUid(params.uid) });
   const { editor, removal, header, writeOff } = screen;
+  const navigation = useFriendDetailNavigation({
+    friendUid: header?.uid ?? null,
+  });
   const showRouteHeader =
     screen.status === "loading" || screen.status === "error";
-  const leave = useCallback(() => {
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace("/(tabs)/social" as Href);
-  }, [router]);
-
-  // The row only navigates: review first, edit or delete from the detail.
-  const openExpense = useCallback(
-    (expense: SharedExpense) => {
-      router.push(`/social/expenses/${expense.id}` as Href);
-    },
-    [router],
-  );
-
-  const openSettlement = useCallback(
-    (settlement: Settlement) => {
-      router.push(`/social/settlements/${settlement.id}` as Href);
-    },
-    [router],
-  );
 
   return (
     <ThemedView style={[styles.container, { paddingTop: insets.top + 16 }]}>
       {showRouteHeader ? (
         <SocialRouteHeader
           title={t("friendDetail.title")}
-          onBack={leave}
+          onBack={navigation.leave}
         />
       ) : null}
 
@@ -81,7 +59,7 @@ export function FriendDetailScreen() {
           onRetry={screen.reload}
         />
       ) : !header ? (
-        <FriendDetailMissingState onBack={leave} />
+        <FriendDetailMissingState onBack={navigation.leave} />
       ) : (
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -93,10 +71,12 @@ export function FriendDetailScreen() {
             header={header}
             busy={removal.busy}
             removing={removal.removing}
-            onBack={leave}
+            onBack={navigation.leave}
             onRemove={removal.requestRemove}
-            onSettle={() => router.push(`/social/settlements/new?friendUid=${header.uid}` as Href)}
+            onSettle={navigation.openSettlementForm}
           />
+
+          {header.deleted ? <FriendDetailDeletedNotice /> : null}
 
           <ErrorBanner message={screen.removalError} />
 
@@ -107,6 +87,7 @@ export function FriendDetailScreen() {
                 lines={screen.orphanDebts}
                 busyCurrency={writeOff.busyCurrency}
                 onWriteOff={writeOff.request}
+                onRegisterPayment={navigation.registerOrphanPayment}
               />
             </>
           ) : null}
@@ -119,15 +100,15 @@ export function FriendDetailScreen() {
             loading={screen.timelineLoading}
             error={screen.timelineError}
             onRetry={screen.reloadTimeline}
-            onOpenExpense={openExpense}
-            onOpenSettlement={openSettlement}
+            onOpenExpense={navigation.openExpense}
+            onOpenSettlement={navigation.openSettlement}
             showSettled={screen.showSettled}
             onToggleSettled={screen.toggleSettled}
           />
         </ScrollView>
       )}
 
-      {header ? (
+      {header && !header.deleted ? (
         <Fab
           accessibilityLabel={t("friendDetail.fabAccessibility", {
             name: header.name,

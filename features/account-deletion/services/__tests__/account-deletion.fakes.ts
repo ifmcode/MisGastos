@@ -40,10 +40,6 @@ export class FakeAccountDeletionRepository
     return this.run("deleteGroupJoinRequests");
   }
 
-  anonymizeGroupActivity(groupId: string): Promise<void> {
-    return this.run("anonymizeGroupActivity", groupId);
-  }
-
   unlinkRetainedSettlements(uid: string): Promise<void> {
     return this.run("unlinkRetainedSettlements", uid);
   }
@@ -78,6 +74,10 @@ export class FakeAccountDeletionRepository
 
   deletePublicProfile(): Promise<void> {
     return this.run("deletePublicProfile");
+  }
+
+  deleteEmailIndex(uid: string, email: string): Promise<void> {
+    return this.run("deleteEmailIndex", `${uid}:${email}`);
   }
 
   deleteAppliedMutations(): Promise<void> {

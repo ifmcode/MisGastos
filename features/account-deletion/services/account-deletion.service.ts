@@ -87,7 +87,7 @@ export class AccountDeletionService {
     });
 
     const deps = this.purgeDeps();
-    await purgeAccountData(deps, uid, successors);
+    await purgeAccountData(deps, uid, identity.email, successors);
     await finishAccountDeletion(deps, uid);
   }
 

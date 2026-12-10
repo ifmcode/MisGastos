@@ -55,6 +55,11 @@ export interface Group {
   /** Stable shareable code; `null` only for groups created before TICKET-061. */
   joinCode: string | null;
   /**
+   * TICKET-092: last visible display name per uid, keyed by uid and retained
+   * after a member leaves or deletes the account. Legacy groups map to `{}`.
+   */
+  memberNames: Record<string, string>;
+  /**
    * **Simplificar deudas** (TICKET-010): the owner toggle between simplified
    * and direct suggestions. Missing on legacy groups maps to `true`.
    */
@@ -128,6 +133,8 @@ export interface GroupMetadataUpdate extends ValidatedGroupMetadata {
 
 export interface CreateGroupWithInvitationsInput {
   ownerId: string;
+  /** TICKET-092: the owner's published name, snapshotted into `memberNames`. */
+  ownerDisplayName?: string | null;
   name: string;
   description: string | null;
   defaultCurrency: CurrencyCode;

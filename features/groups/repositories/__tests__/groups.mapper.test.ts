@@ -53,9 +53,37 @@ describe("mapGroupDocument", () => {
       defaultCurrency: "EUR",
       joinCode: "ABCD2345",
       simplifyDebts: true,
+      memberNames: {},
       createdAt: "2026-11-20T10:00:00.000Z",
       updatedAt: "2026-11-20T10:00:00.000Z",
     });
+  });
+
+  it("maps the retained name map and keeps legacy groups empty", () => {
+    const names = mapGroupDocument(GROUP_ID, {
+      ...groupData,
+      memberNames: { "user-a": " Ana ", "user-b": 42, "": "Nadie" },
+    })?.memberNames;
+
+    expect(names).toEqual({ "user-a": "Ana" });
+    expect(mapGroupDocument(GROUP_ID, groupData)?.memberNames).toEqual({});
+    expect(
+      mapGroupDocument(GROUP_ID, { ...groupData, memberNames: [] })?.memberNames,
+    ).toEqual({});
+  });
+
+  it("caps the retained name map at 50 entries", () => {
+    const memberNames: Record<string, string> = {};
+    for (let index = 0; index < 60; index += 1) {
+      memberNames[`user-${index}`] = `Nombre ${index}`;
+    }
+
+    const names = mapGroupDocument(GROUP_ID, {
+      ...groupData,
+      memberNames,
+    })?.memberNames;
+
+    expect(names && Object.keys(names)).toHaveLength(50);
   });
 
   it("keeps a legacy group without the simplify toggle simplifying", () => {

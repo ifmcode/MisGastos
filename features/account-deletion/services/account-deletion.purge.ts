@@ -30,6 +30,7 @@ export interface AccountDeletionPurgeDeps {
 export async function purgeAccountData(
   deps: AccountDeletionPurgeDeps,
   uid: string,
+  email: string | null,
   successors: AccountDeletionSuccessors,
 ): Promise<void> {
   await purgePushToken(deps.pushTokens, uid);
@@ -62,6 +63,9 @@ export async function purgeAccountData(
     await deps.repository.deleteCategories(uid);
     await deps.repository.deleteUserDocuments(uid);
     await deps.repository.deletePublicProfile(uid);
+    // The email index lives under the normalized email, not the uid, so the
+    // purge can only remove it while the identity still exposes the address.
+    if (email !== null) await deps.repository.deleteEmailIndex(uid, email);
     await deps.repository.deleteNotifications(uid);
     await deps.repository.deleteAppliedMutations(uid);
   });

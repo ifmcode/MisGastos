@@ -14,14 +14,27 @@ import {
 } from "../group-activity-display";
 
 const MEMBERS: readonly GroupMember[] = [
-  { uid: "ana", displayName: "Ana", email: "ana@example.com", role: "owner" },
+  {
+    uid: "ana",
+    displayName: "Ana",
+    email: "ana@example.com",
+    role: "owner",
+    deleted: false,
+  },
   {
     uid: "luis",
     displayName: null,
     email: "luis@example.com",
     role: "member",
+    deleted: false,
   },
-  { uid: "sin-nombre", displayName: null, email: "", role: "member" },
+  {
+    uid: "sin-nombre",
+    displayName: null,
+    email: "",
+    role: "member",
+    deleted: true,
+  },
 ];
 
 function makeActivity(
@@ -50,7 +63,11 @@ function makeActivity(
   };
 }
 
-const LABELS = { viewerName: "ti", unknownMember: "Miembro desconocido" };
+const LABELS = {
+  viewerName: "ti",
+  unknownMember: "Miembro desconocido",
+  deletedMember: "Cuenta eliminada",
+};
 const OPTIONS = { members: MEMBERS, viewerUid: "luis", ...LABELS };
 
 function optionsFor(viewerUid: string) {
@@ -68,6 +85,38 @@ describe("resolveGroupMemberName", () => {
     expect(resolveGroupMemberName(MEMBERS, "  ")).toBeNull();
     expect(resolveGroupMemberName(MEMBERS, "nadie")).toBeNull();
     expect(resolveGroupMemberName(MEMBERS, "sin-nombre")).toBeNull();
+  });
+
+  it("labels a deleted account only when the caller provides the copy", () => {
+    expect(resolveGroupMemberName(MEMBERS, "sin-nombre", "Cuenta eliminada"))
+      .toBe("Cuenta eliminada");
+    expect(resolveGroupMemberName(MEMBERS, "ana", "Cuenta eliminada")).toBe(
+      "Ana",
+    );
+  });
+
+  it("prefers the retained name of a deleted current member", () => {
+    const preserved = { "sin-nombre": "Marta" };
+
+    expect(
+      resolveGroupMemberName(
+        MEMBERS,
+        "sin-nombre",
+        "Cuenta eliminada",
+        preserved,
+      ),
+    ).toBe("Marta");
+  });
+
+  it("resolves a former member from the retained name map", () => {
+    const preserved = { "ex-member": "Marta" };
+
+    expect(
+      resolveGroupMemberName(MEMBERS, "ex-member", "Cuenta eliminada", preserved),
+    ).toBe("Marta");
+    expect(
+      resolveGroupMemberName(MEMBERS, "ex-member", "Cuenta eliminada", {}),
+    ).toBeNull();
   });
 });
 
@@ -138,6 +187,34 @@ describe("getGroupActivityDisplay", () => {
     expect(display.isViewerTarget).toBe(false);
   });
 
+  it("uses the retained names of a deleted account", () => {
+    const display = getGroupActivityDisplay(
+      makeActivity({ actorId: "sin-nombre" }),
+      { ...OPTIONS, preservedNames: { "sin-nombre": "Marta" } },
+    );
+
+    expect(display.actorName).toBe("Marta");
+  });
+
+  it("labels a deleted account instead of the snapshot or unknown copy", () => {
+    const deletedTarget = getGroupActivityDisplay(
+      makeActivity({
+        type: "member-removed",
+        actorId: "ana",
+        targetUserId: "sin-nombre",
+        targetName: "Nombre antiguo",
+      }),
+      OPTIONS,
+    );
+    const deletedActor = getGroupActivityDisplay(
+      makeActivity({ actorId: "sin-nombre" }),
+      OPTIONS,
+    );
+
+    expect(deletedTarget.targetName).toBe("Cuenta eliminada");
+    expect(deletedActor.actorName).toBe("Cuenta eliminada");
+  });
+
   it("prefers the current member name over the snapshot", () => {
     const display = getGroupActivityDisplay(
       makeActivity({
@@ -206,6 +283,21 @@ describe("getGroupActivityDisplay", () => {
     );
 
     expect(display.fromName).toBe("Miembro desconocido");
+    expect(display.toName).toBe("Ana");
+  });
+
+  it("labels a deleted account on a settlement pair", () => {
+    const display = getGroupActivityDisplay(
+      makeActivity({
+        type: "settlement-created",
+        expenseId: null,
+        fromUserId: "sin-nombre",
+        toUserId: "ana",
+      }),
+      optionsFor("otro"),
+    );
+
+    expect(display.fromName).toBe("Cuenta eliminada");
     expect(display.toName).toBe("Ana");
   });
 

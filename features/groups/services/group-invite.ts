@@ -3,7 +3,11 @@ import { getGroupInviteCapacity } from "../utils/group-invite-eligibility";
 import { normalizeGroupInviteeIds } from "../utils/group-membership";
 import type { GroupWriteDeps } from "./group-deps";
 import { GroupOperationError } from "./group.errors";
-import { assertInviteesAreFriends, loadFriendUids } from "./group-friendship";
+import {
+  assertInviteesAreFriends,
+  assertInviteesHaveLiveProfiles,
+  loadFriendUids,
+} from "./group-friendship";
 
 /**
  * Extra invite round. A pending invitation reserves a seat, so the capacity
@@ -29,6 +33,7 @@ export async function inviteMembersToGroup(
 
   const friendUids = await loadFriendUids(friendsRepository, viewerUid);
   assertInviteesAreFriends(candidates, friendUids);
+  await assertInviteesHaveLiveProfiles(friendsRepository, candidates);
 
   if (
     getGroupInviteCapacity(group.memberIds, pendingIds.length) <

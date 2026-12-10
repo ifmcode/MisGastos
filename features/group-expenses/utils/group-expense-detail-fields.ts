@@ -65,6 +65,7 @@ export function buildGroupExpenseDetailFields(
         context.members,
         context.viewerUid,
         t,
+        context.preservedNames,
       ),
     },
     {

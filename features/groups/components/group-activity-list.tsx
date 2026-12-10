@@ -17,6 +17,8 @@ export interface GroupActivityListProps {
   entries: readonly GroupActivityEntry[];
   activities: readonly GroupActivity[];
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames: Readonly<Record<string, string>>;
   viewerUid: string;
   onOpenExpense: (expenseId: string) => void;
   onOpenSettlement: (settlementId: string) => void;
@@ -30,6 +32,7 @@ export function GroupActivityList({
   entries,
   activities,
   members,
+  preservedNames,
   viewerUid,
   onOpenExpense,
   onOpenSettlement,
@@ -37,6 +40,7 @@ export function GroupActivityList({
   const { t } = useScopedTranslation("groups");
   const viewerName = t("history.viewerName");
   const unknownMember = t("history.unknownMember");
+  const deletedMember = t("history.deletedMember");
   const displays = useMemo(
     () =>
       getGroupActivityDisplays(activities, {
@@ -44,8 +48,18 @@ export function GroupActivityList({
         viewerUid,
         viewerName,
         unknownMember,
+        deletedMember,
+        preservedNames,
       }),
-    [activities, members, unknownMember, viewerUid, viewerName],
+    [
+      activities,
+      deletedMember,
+      members,
+      preservedNames,
+      unknownMember,
+      viewerUid,
+      viewerName,
+    ],
   );
   const displayById = useMemo(
     () => new Map(displays.map((display) => [display.key, display])),
@@ -61,6 +75,7 @@ export function GroupActivityList({
               key={entry.key}
               entry={entry}
               members={members}
+              preservedNames={preservedNames}
               viewerUid={viewerUid}
               onOpen={onOpenExpense}
             />
@@ -73,6 +88,7 @@ export function GroupActivityList({
               key={entry.key}
               entry={entry}
               members={members}
+              preservedNames={preservedNames}
               viewerUid={viewerUid}
               onOpen={onOpenSettlement}
             />

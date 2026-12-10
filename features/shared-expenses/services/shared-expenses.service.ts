@@ -11,7 +11,10 @@ import type {
 } from "../types/shared-expense.types";
 import { sortSharedExpenses } from "../utils/expense-ledger";
 import { SharedExpenseOperationError } from "./shared-expense.errors";
-import { assertSharedExpenseFriendship } from "./shared-expense-persist";
+import {
+  assertSharedExpenseCounterpartyIsLive,
+  assertSharedExpenseFriendship,
+} from "./shared-expense-persist";
 import {
   createSharedExpenseRecord,
   deleteSharedExpenseRecord,
@@ -72,6 +75,12 @@ export class SharedExpensesService {
     const value = validateSharedExpenseOrThrow(input, viewer);
 
     await assertSharedExpenseFriendship(
+      this.friendsRepository,
+      viewer,
+      value.participantIds,
+    );
+
+    await assertSharedExpenseCounterpartyIsLive(
       this.friendsRepository,
       viewer,
       value.participantIds,

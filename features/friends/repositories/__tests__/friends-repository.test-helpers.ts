@@ -2,6 +2,9 @@ import { jest } from "@jest/globals";
 
 export const mockGetDoc = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 export const mockGetDocs = jest.fn<(...args: unknown[]) => Promise<unknown>>();
+export const mockGetDocsFromServer = jest.fn<
+  (...args: unknown[]) => Promise<unknown>
+>();
 export const mockSetDoc = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 export const mockUpdateDoc = jest.fn<
   (...args: unknown[]) => Promise<unknown>
@@ -32,6 +35,7 @@ export const mockLimit = jest.fn<(...args: unknown[]) => unknown>();
 jest.mock("firebase/firestore", () => ({
   getDoc: (...args: unknown[]) => mockGetDoc(...args),
   getDocs: (...args: unknown[]) => mockGetDocs(...args),
+  getDocsFromServer: (...args: unknown[]) => mockGetDocsFromServer(...args),
   setDoc: (...args: unknown[]) => mockSetDoc(...args),
   updateDoc: (...args: unknown[]) => mockUpdateDoc(...args),
   deleteDoc: (...args: unknown[]) => mockDeleteDoc(...args),
@@ -86,7 +90,7 @@ export function missingSnapshot(): {
 }
 
 export function querySnapshot(
-  documents: Array<{ id: string; data: () => unknown }>,
-): { docs: Array<{ id: string; data: () => unknown }> } {
+  documents: Array<{ id: string; data: () => unknown; ref?: unknown }>,
+): { docs: Array<{ id: string; data: () => unknown; ref?: unknown }> } {
   return { docs: documents };
 }

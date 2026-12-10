@@ -32,6 +32,7 @@ const group = {
   description: null,
   defaultCurrency: "EUR" as const,
   joinCode: "ABCD2345",
+  memberNames: { "user-a": "Ana", "former": "Zoe" },
   simplifyDebts: true,
   createdAt: NOW,
   updatedAt: NOW,

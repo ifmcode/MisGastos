@@ -23,6 +23,8 @@ export interface GroupActivitySectionProps {
   settlements: readonly GroupSettlement[];
   activities: readonly GroupActivity[];
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames: Readonly<Record<string, string>>;
   viewerUid: string;
   /** Any of the three sources still resolving its first page. */
   loading: boolean;
@@ -45,6 +47,7 @@ export function GroupActivitySection({
   settlements,
   activities,
   members,
+  preservedNames,
   viewerUid,
   loading,
   error,
@@ -96,6 +99,7 @@ export function GroupActivitySection({
             entries={entries}
             activities={activities}
             members={members}
+            preservedNames={preservedNames}
             viewerUid={viewerUid}
             onOpenExpense={onOpenExpense}
             onOpenSettlement={onOpenSettlement}

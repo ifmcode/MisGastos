@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import {
   useConfirmDialog,
   type UseConfirmDialogResult,
@@ -52,7 +52,7 @@ export function useGroupMemberModeration({
 
   const requestRemove = useCallback(
     (member: GroupMember) => {
-      const name = getFriendDisplayName(member);
+      const name = getFriendDisplayLabel(member, tr("details.deletedUser"));
       if (checkBlocked(member.uid, "member", name)) return;
 
       removeConfirm.open({
@@ -74,7 +74,7 @@ export function useGroupMemberModeration({
   const requestCancelInvitation = useCallback(
     (item: GroupInvitationItem) => {
       const name = item.invitee
-        ? getFriendDisplayName(item.invitee)
+        ? getFriendDisplayLabel(item.invitee, tr("details.deletedUser"))
         : tr("details.unknownInvitee");
       const invitationId = item.invitation.id;
 
@@ -99,7 +99,10 @@ export function useGroupMemberModeration({
       if (!isOwner || member.role === "owner") return;
 
       transferConfirm.open({
-        ...getTransferDialogCopy(getFriendDisplayName(member), tr),
+        ...getTransferDialogCopy(
+          getFriendDisplayLabel(member, tr("details.deletedUser")),
+          tr,
+        ),
         onConfirm: () => {
           void run(
             member.uid,

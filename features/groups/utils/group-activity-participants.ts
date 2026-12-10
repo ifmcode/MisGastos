@@ -6,18 +6,33 @@ function readText(value: string | null | undefined): string {
 }
 
 /**
- * Display name of one member: profile name first, then the email, otherwise
- * `null`. The viewer is not special-cased here; the caller owns the "you" copy.
+ * Display name of one member: profile name first, then the email, then the
+ * caller-provided deleted label when the account was deleted, otherwise `null`.
+ * TICKET-092: a uid that is no longer in `memberIds` falls back to the retained
+ * name map, so former members keep a name in the timeline. The map cannot prove
+ * whether that uid deleted the account, so no deleted tag is inferred here. The
+ * viewer is not special-cased; the caller owns the "you" copy.
  */
 export function resolveGroupMemberName(
   members: readonly GroupMember[],
   uid: string | null | undefined,
+  deletedLabel?: string,
+  preservedNames?: Readonly<Record<string, string>>,
 ): string | null {
   const id = readText(uid);
   if (id.length === 0) return null;
 
   const member = members.find((item) => readText(item.uid) === id);
-  if (!member) return null;
+
+  if (!member) {
+    const preserved = readText(preservedNames?.[id]);
+    return preserved.length > 0 ? preserved : null;
+  }
+
+  if (member.deleted) {
+    const preserved = readText(preservedNames?.[id]);
+    return preserved.length > 0 ? preserved : (deletedLabel ?? null);
+  }
 
   const displayName = readText(member.displayName);
   if (displayName.length > 0) return displayName;
@@ -33,6 +48,10 @@ export interface SettlementPairOptions {
   viewerName: string;
   /** Translated fallback for a uid that is no longer a member. */
   unknownMember: string;
+  /** Translated label of a member whose account was deleted. */
+  deletedMember: string;
+  /** TICKET-092 retained names, used for uids no longer in `memberIds`. */
+  preservedNames?: Readonly<Record<string, string>>;
 }
 
 export interface GroupActivitySettlementPair {
@@ -42,14 +61,17 @@ export interface GroupActivitySettlementPair {
 
 function resolvePairName(
   uid: string | null,
-  { members, viewerUid, viewerName, unknownMember }: SettlementPairOptions,
+  { members, viewerUid, viewerName, unknownMember, deletedMember, preservedNames }: SettlementPairOptions,
 ): string | null {
   const id = readText(uid);
   if (id.length === 0) return null;
 
   if (id === readText(viewerUid)) return viewerName;
 
-  return resolveGroupMemberName(members, id) ?? unknownMember;
+  return (
+    resolveGroupMemberName(members, id, deletedMember, preservedNames) ??
+    unknownMember
+  );
 }
 
 /**

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import type { LocalTableName } from "../local-db.types";
+import { LOCAL_DB_MIGRATIONS } from "../migrations";
 import { MIGRATION_001 } from "../migrations/migration-001";
 import {
   LOCAL_DB_PRIMARY_KEYS,
@@ -49,8 +50,8 @@ const REQUIRED_COLUMNS: Record<LocalTableName, readonly string[]> = {
   ],
   cacheMeta: ["ownerId", "collection", "fetchedAt"],
   friendships: [
-    "id", "ownerId", "memberIds", "requesterId", "recipientId", "createdAt",
-    "updatedAt", "syncStatus",
+    "id", "ownerId", "memberIds", "requesterId", "recipientId",
+    "requesterName", "recipientName", "createdAt", "updatedAt", "syncStatus",
   ],
   friendRequests: [
     "id", "ownerId", "requesterId", "recipientId", "participantIds", "status",
@@ -62,8 +63,8 @@ const REQUIRED_COLUMNS: Record<LocalTableName, readonly string[]> = {
   ],
   groups: [
     "id", "ownerId", "groupOwnerId", "createdBy", "memberIds", "name",
-    "description", "defaultCurrency", "joinCode", "simplifyDebts", "createdAt",
-    "updatedAt", "syncStatus",
+    "description", "defaultCurrency", "joinCode", "simplifyDebts",
+    "memberNames", "createdAt", "updatedAt", "syncStatus",
   ],
   groupInvitations: [
     "id", "ownerId", "groupId", "groupName", "inviterId", "inviteeId",
@@ -177,5 +178,20 @@ describe("current schema contract", () => {
     expect(statements).not.toContain("sharedExpenseId");
     expect(statements).not.toContain("fromWalletName");
     expect(statements).not.toContain("cacheMeta");
+  });
+
+  it("declares migration 006 with the retained-name columns", () => {
+    const migration = LOCAL_DB_MIGRATIONS.find((entry) => entry.version === 6);
+    const statements = migration?.statements.join("\n") ?? "";
+
+    expect(statements).toContain(
+      "ALTER TABLE friendships ADD COLUMN requesterName TEXT",
+    );
+    expect(statements).toContain(
+      "ALTER TABLE friendships ADD COLUMN recipientName TEXT",
+    );
+    expect(statements).toContain(
+      "ALTER TABLE groups ADD COLUMN memberNames TEXT",
+    );
   });
 });

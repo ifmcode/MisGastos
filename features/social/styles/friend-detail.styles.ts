@@ -27,7 +27,14 @@ export const friendDetailStyles = StyleSheet.create({
     flex: 1,
     gap: 2,
   },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
   title: {
+    flexShrink: 1,
     fontSize: 26,
     lineHeight: 32,
   },
@@ -58,6 +65,14 @@ export const friendDetailStyles = StyleSheet.create({
     fontWeight: "600",
   },
 
+  // Deleted-account notice (TICKET-091)
+  deletedNotice: {
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    gap: 6,
+  },
+
   // Orphan debt (TICKET-087)
   orphanCard: {
     borderWidth: 1,
@@ -66,11 +81,16 @@ export const friendDetailStyles = StyleSheet.create({
     gap: 8,
   },
   orphanRow: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: 8,
+    minHeight: 44,
+  },
+  orphanActions: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    minHeight: 44,
+    flexWrap: "wrap",
+    gap: 8,
   },
   orphanAction: {
     alignItems: "center",

@@ -21,6 +21,7 @@ function item(
       displayName: null,
       email: `${requestId}@example.com`,
     },
+    deleted: false,
     status,
     createdAt,
     updatedAt: createdAt,

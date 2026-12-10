@@ -38,6 +38,7 @@ export function getGroupExpensePayerLabel(
   members: readonly GroupMember[],
   viewerUid: string,
   t: Translate,
+  preservedNames?: Readonly<Record<string, string>>,
 ): string {
   if (expense.payerId === viewerUid.trim()) return t("viewerName");
 
@@ -45,6 +46,8 @@ export function getGroupExpensePayerLabel(
     viewerUid,
     viewerLabel: t("viewerName"),
     fallback: t("memberFallback"),
+    deletedMember: t("deletedMember"),
+    preservedNames,
   });
 }
 
@@ -108,6 +111,8 @@ export function getGroupExpenseParticipantFields(
           viewerUid,
           viewerLabel: context.t("viewerName"),
           fallback: context.t("memberFallback"),
+          deletedMember: context.t("deletedMember"),
+          preservedNames: context.preservedNames,
         });
 
     return {

@@ -11,7 +11,10 @@ const friendship: Friendship = {
   memberIds: ["user-a", "user-b"],
   requesterId: "user-a",
   recipientId: "user-b",
+  requesterName: null,
+  recipientName: null,
   createdAt: "2026-11-14T10:00:00.000Z",
+  updatedAt: "2026-11-14T10:00:00.000Z",
 };
 
 function request(overrides: Partial<FriendRequest> = {}): FriendRequest {

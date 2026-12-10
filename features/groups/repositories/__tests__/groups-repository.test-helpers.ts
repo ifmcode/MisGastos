@@ -115,8 +115,8 @@ export function missingSnapshot(): {
 }
 
 export function querySnapshot(
-  documents: Array<{ id: string; data: () => unknown }>,
-): { docs: Array<{ id: string; data: () => unknown }> } {
+  documents: Array<{ id: string; data: () => unknown; ref?: unknown }>,
+): { docs: Array<{ id: string; data: () => unknown; ref?: unknown }> } {
   return { docs: documents };
 }
 

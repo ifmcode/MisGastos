@@ -16,7 +16,10 @@ export interface IFriendsRepository {
   /** Pair resolution for list rows; unknown uids are skipped. */
   getPublicProfiles(uids: readonly string[]): Promise<PublicProfile[]>;
 
-  /** Exact normalized email lookup (`limit(1)`). */
+  /**
+   * Exact normalized email lookup: resolves `emailIndex/{email}` to a uid and
+   * then reads `publicProfiles/{uid}`. A missing index or profile is `null`.
+   */
   findPublicProfileByEmail(email: string): Promise<PublicProfile | null>;
 
   /** Reads by the deterministic pair id. */
@@ -42,6 +45,12 @@ export interface IFriendsRepository {
   getFriendship(friendshipId: string): Promise<Friendship | null>;
 
   getFriendships(uid: string): Promise<Friendship[]>;
+
+  /**
+   * TICKET-092: best-effort refresh of the caller's own name snapshot on every
+   * friendship. Only the caller's field is written, and only when it changed.
+   */
+  syncFriendshipNames(uid: string, displayName: string | null): Promise<void>;
 
   /**
    * Atomically creates the friendship and deletes the pending request. The

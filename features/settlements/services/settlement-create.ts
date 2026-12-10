@@ -66,6 +66,16 @@ export async function createSettlementWithRepository(
     now,
   });
   const isFull = isSettlementFull(balances, value.currency, value.amountCents);
+  const counterpartyProfile = await deps.friendsRepository.getPublicProfile(
+    value.friendUid,
+  );
+
+  if (!counterpartyProfile) {
+    // TICKET-091: the deleted counterparty can never read a notification. The
+    // settlement itself stays allowed (rules keep both participants), and the
+    // creditor still links the income wallet through the DTO.
+    return deps.repository.createSettlement(dto);
+  }
 
   return deps.repository.createSettlement(dto, (settlement) =>
     buildSettlementNotificationInput({

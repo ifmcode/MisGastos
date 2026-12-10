@@ -20,6 +20,8 @@ import {
 export interface GroupDebtRowProps {
   debt: GroupDebt;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   /** True while another orphan debt of the list is being closed. */
   writeOffBusy: boolean;
@@ -36,6 +38,7 @@ export interface GroupDebtRowProps {
 export function GroupDebtRow({
   debt,
   members,
+  preservedNames,
   viewerUid,
   writeOffBusy,
   onSettle,
@@ -48,6 +51,8 @@ export function GroupDebtRow({
     viewerUid,
     viewerLabel: t("groupExpenses:viewerName"),
     fallback: t("groupExpenses:deletedMember"),
+    deletedMember: t("groupExpenses:deletedMember"),
+    preservedNames,
   };
   const from = getGroupMemberName(members, debt.fromUserId, nameOptions);
   const to = getGroupMemberName(members, debt.toUserId, nameOptions);

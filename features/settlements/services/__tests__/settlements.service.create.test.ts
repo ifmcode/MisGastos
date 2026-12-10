@@ -28,12 +28,13 @@ function entry(
 function buildService(
   entries: FriendLedgerEntry[],
   isFriend = true,
+  profile: unknown = { uid: "user-b", displayName: "Bea", email: "bea@example.com" },
 ): SettlementsService {
   repository = new FakeSettlementsRepository();
 
   return new SettlementsService(
     repository,
-    fakeFriendsRepository(isFriend),
+    fakeFriendsRepository(isFriend, profile),
     fakeLedgerRepository(entries),
   );
 }
@@ -124,6 +125,40 @@ describe("createSettlement - creditor records the payment", () => {
       fieldErrors: { walletId: "WALLET_NOT_OWNED" },
     });
     expect(repository.created).toHaveLength(0);
+  });
+});
+
+describe("createSettlement - deleted counterparty", () => {
+  it("creates the settlement without notifying the deleted creditor", async () => {
+    const service = buildService([entry()], true, null);
+
+    const settlement = await service.createSettlement("user-a", input);
+
+    expect(repository.created).toHaveLength(1);
+    expect(repository.created[0].notification).toBeUndefined();
+    expect(settlement.id).toBe("created-1");
+  });
+
+  it("keeps the creditor income link and skips the notification for a deleted debtor", async () => {
+    const service = buildService(
+      [entry({ fromUserId: "user-b", toUserId: "user-a" })],
+      true,
+      null,
+    );
+
+    await service.createSettlement("user-a", {
+      ...input,
+      walletId: "wallet-1",
+      categoryId: "category-1",
+    });
+
+    expect(repository.created[0].dto).toMatchObject({
+      fromUserId: "user-b",
+      toUserId: "user-a",
+      receiverWalletId: "wallet-1",
+      receiverCategoryId: "category-1",
+    });
+    expect(repository.created[0].notification).toBeUndefined();
   });
 });
 

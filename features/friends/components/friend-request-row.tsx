@@ -6,8 +6,19 @@ import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
 import { friendsStyles as styles } from "../styles/friends.styles";
 import type { FriendRequestItem } from "../types/friend.types";
-import { getFriendDisplayName } from "../utils/friend-display";
+import { getFriendDisplayLabel } from "../utils/friend-display";
 import { FriendActionButton } from "./friend-action-button";
+
+/**
+ * TICKET-092 will feed the retained name from the request record. Until the
+ * field is part of the contract, read it defensively so this row is ready and
+ * the type/service stay untouched.
+ */
+function readPreservedName(request: FriendRequestItem): string | undefined {
+  const value = (request as { preservedName?: unknown }).preservedName;
+
+  return typeof value === "string" ? value : undefined;
+}
 
 export interface FriendRequestRowProps {
   request: FriendRequestItem;
@@ -28,7 +39,11 @@ export function FriendRequestRow({
 }: FriendRequestRowProps) {
   const theme = useFormTheme();
   const { t } = useScopedTranslation("friends");
-  const name = getFriendDisplayName(request.profile);
+  const name = getFriendDisplayLabel(
+    request.profile,
+    t("friends.deletedUser"),
+    readPreservedName(request),
+  );
   const incoming = request.direction === "incoming";
   const busy = pendingId !== null;
   const pending = pendingId === request.requestId;

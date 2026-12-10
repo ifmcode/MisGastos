@@ -17,7 +17,13 @@ export interface MovementsFabAction {
   disabled?: boolean;
 }
 
-export type MovementsFriendsState = "loading" | "error" | "none" | "ready";
+export type MovementsFriendsState =
+  | "loading"
+  | "error"
+  | "none"
+  | "ready"
+  /** Friends exist but every one of them deleted their account. */
+  | "unavailable";
 export type MovementsGroupsState = "loading" | "error" | "none" | "ready";
 
 export interface MovementsFabActionsOptions {
@@ -55,7 +61,9 @@ export function getMovementsFabActions(
       hint:
         friendsState === "none"
           ? t("fab.friendExpenseNoFriendsHint")
-          : t("fab.friendExpenseHint"),
+          : friendsState === "unavailable"
+            ? t("fab.friendExpenseUnavailableHint")
+            : t("fab.friendExpenseHint"),
       disabled: friendsState !== "ready",
     },
     {

@@ -1,9 +1,6 @@
 import type { IFriendLedgerRepository } from "../repositories/friend-ledger.repository";
 import type { IFriendsRepository } from "../repositories/friends.repository";
-import {
-  validatePublicProfileInput,
-  validateSendFriendRequestInput,
-} from "../schemas/friend.schema";
+import { validateSendFriendRequestInput } from "../schemas/friend.schema";
 import type {
   FriendRequest,
   FriendSearchResult,
@@ -19,6 +16,11 @@ import {
 } from "./friend-guards";
 import { FriendOperationError, FriendValidationError } from "./friend.errors";
 import { loadFriendsOverview } from "./friend-overview-load";
+import {
+  ensurePublicProfileWithSync,
+  getPublicProfileFor,
+  getPublicProfilesFor,
+} from "./friend-public-profile";
 import { removeFriendWithRepository } from "./friend-remove";
 import {
   cancelFriendRequestWithRepository,
@@ -26,18 +28,17 @@ import {
 } from "./friend-request-transition";
 import { sendFriendRequestWithRepository } from "./friend-request-send";
 import { searchFriendByEmail } from "./friend-search";
+import type { IProfileNameSyncPort } from "./profile-name-sync.port";
 
 export class FriendsService {
   constructor(
     private readonly repository: IFriendsRepository,
     private readonly ledgerRepository: IFriendLedgerRepository,
+    private readonly profileNames: IProfileNameSyncPort | null = null,
   ) {}
 
-  async ensurePublicProfile(input: PublicProfileInput): Promise<PublicProfile> {
-    const validation = validatePublicProfileInput(input);
-    if (!validation.ok) throw new FriendValidationError(validation.error);
-
-    return this.repository.ensurePublicProfile(validation.value);
+  ensurePublicProfile(input: PublicProfileInput): Promise<PublicProfile> {
+    return ensurePublicProfileWithSync(this.repository, this.profileNames, input);
   }
 
   async searchByEmail(
@@ -116,21 +117,13 @@ export class FriendsService {
    * Public name of one actor (the notification banner resolves it). A blank uid
    * returns null without a read, so a payload without an actor never queries.
    */
-  async getPublicProfile(uid: string): Promise<PublicProfile | null> {
-    const target = typeof uid === "string" ? uid.trim() : "";
-    if (target.length === 0) return null;
-
-    return this.repository.getPublicProfile(target);
+  getPublicProfile(uid: string): Promise<PublicProfile | null> {
+    return getPublicProfileFor(this.repository, uid);
   }
 
   /** Batch identity resolution; blank and repeated uids never reach Firestore. */
-  async getPublicProfiles(uids: readonly string[]): Promise<PublicProfile[]> {
-    const targets = [...new Set(uids.map((uid) => uid.trim()))].filter(
-      (uid) => uid.length > 0,
-    );
-    if (targets.length === 0) return [];
-
-    return this.repository.getPublicProfiles(targets);
+  getPublicProfiles(uids: readonly string[]): Promise<PublicProfile[]> {
+    return getPublicProfilesFor(this.repository, uids);
   }
 
   private async requirePendingRequest(

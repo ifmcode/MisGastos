@@ -27,7 +27,6 @@ describe("AccountDeletionService.deleteAccount success order", () => {
       "groups.getGroups:user-a",
       "repository.unlinkRetainedSettlements:user-a",
       `repository.purgeSoleMemberGroup:${own}:user-a`,
-      `repository.anonymizeGroupActivity:${shared}`,
       `groups.leaveGroupForDeletion:user-a:${shared}`,
       "repository.deleteTransactions",
       "repository.deleteTransfers",
@@ -35,12 +34,27 @@ describe("AccountDeletionService.deleteAccount success order", () => {
       "repository.deleteCategories",
       "repository.deleteUserDocuments",
       "repository.deletePublicProfile",
+      "repository.deleteEmailIndex:user-a:a@example.com",
       "repository.deleteNotifications",
       "repository.deleteAppliedMutations",
       "localState.purge:1",
       "auth.deleteCurrentUser",
       "localState.purge:2",
     ]);
+  });
+
+  it("skips the email index when the identity has no email", async () => {
+    const harness = createAccountDeletionHarness();
+    if (harness.auth.identity) {
+      harness.auth.identity = { ...harness.auth.identity, email: null };
+    }
+
+    await harness.service.deleteAccount(CREDENTIALS);
+
+    expect(
+      harness.calls.some((call) => call.startsWith("repository.deleteEmailIndex")),
+    ).toBe(false);
+    expect(harness.calls).toContain("auth.deleteCurrentUser");
   });
 
   it("purges local data before deleting the auth user and again afterwards", async () => {

@@ -40,6 +40,12 @@ export const groupBalancesStyles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 12,
   },
+  memberNameRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexShrink: 1,
+    gap: 6,
+  },
   memberName: {
     flexShrink: 1,
     fontSize: 14,

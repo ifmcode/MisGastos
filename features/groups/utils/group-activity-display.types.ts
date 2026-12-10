@@ -41,6 +41,10 @@ export interface GroupActivityDisplayOptions {
   viewerName: string;
   /** Translated fallback for a member that can no longer be resolved. */
   unknownMember: string;
+  /** Translated label of a member whose account was deleted. */
+  deletedMember: string;
+  /** TICKET-092 retained names for uids no longer in `memberIds`. */
+  preservedNames?: Readonly<Record<string, string>>;
 }
 
 /** Where a pressable activity row leads; membership and settings lead nowhere. */

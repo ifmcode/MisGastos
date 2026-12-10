@@ -21,6 +21,7 @@ export type SharedExpenseOperationCode =
   | "EXPENSE_NOT_FOUND"
   | "NOT_PARTICIPANT"
   | "NOT_FRIEND"
+  | "FRIEND_DELETED"
   | "ALREADY_DELETED"
   | "INSUFFICIENT_BALANCE"
   | "WALLET_NOT_FOUND"

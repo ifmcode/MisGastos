@@ -44,9 +44,6 @@ export async function purgeGroupMembership(
     });
   }
 
-  await runAccountDeletionStep("anonymize-activity", () =>
-    deps.repository.anonymizeGroupActivity(group.id, uid),
-  );
   await runAccountDeletionStep("leave-group", () =>
     deps.groups.leaveGroupForDeletion(uid, group.id),
   );

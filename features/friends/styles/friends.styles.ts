@@ -117,6 +117,14 @@ export const friendsStyles = StyleSheet.create({
     flex: 1,
     gap: 2,
   },
+  friendNameRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  friendName: {
+    flexShrink: 1,
+  },
   friendBalance: {
     fontSize: 13,
     lineHeight: 18,

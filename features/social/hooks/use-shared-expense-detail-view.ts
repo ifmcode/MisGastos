@@ -28,6 +28,8 @@ export interface UseSharedExpenseDetailViewOptions {
   linkedMovement: SharedExpenseDetailLinkedMovement | null;
   locale: ReturnType<typeof useAppLocale>;
   tr: Translate;
+  /** Copy used instead of the uid when a participant profile was deleted. */
+  deletedLabel: string;
 }
 
 /**
@@ -41,6 +43,7 @@ export function useSharedExpenseDetailView({
   linkedMovement,
   locale,
   tr,
+  deletedLabel,
 }: UseSharedExpenseDetailViewOptions): SharedExpenseDetailView | null {
   return useMemo(() => {
     if (!expense) return null;
@@ -48,6 +51,7 @@ export function useSharedExpenseDetailView({
     const context: SharedExpenseDetailContext = {
       viewerUid,
       friends,
+      deletedLabel,
       formatCurrency: locale.formatCurrency,
       formatDate: locale.formatDate,
       formatDateTime: locale.formatDateTime,
@@ -60,5 +64,5 @@ export function useSharedExpenseDetailView({
       fields: buildSharedExpenseDetailFields(expense, context),
       participants: getSharedExpenseParticipantFields(expense, context),
     };
-  }, [expense, friends, linkedMovement, locale, tr, viewerUid]);
+  }, [deletedLabel, expense, friends, linkedMovement, locale, tr, viewerUid]);
 }

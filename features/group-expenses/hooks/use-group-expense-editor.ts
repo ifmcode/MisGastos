@@ -129,6 +129,7 @@ export function useGroupExpenseEditor({
     groupPickerVisible,
     groups,
     members: membersState.members,
+    memberNames: group?.memberNames ?? {},
     memberIds: membersState.memberIds,
     membersLoading: membersState.loading,
     membersError: membersState.error,

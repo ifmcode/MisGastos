@@ -8,6 +8,8 @@ import { getGroupMemberName } from "../utils/group-expense-members";
 
 export interface GroupSettlementDetailFieldContext {
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   groupName: string;
   viewerUid: string;
   /** Resolved name of the creditor's income wallet, or null. */
@@ -31,6 +33,8 @@ export function buildGroupSettlementDetailFields(
       viewerUid: context.viewerUid,
       viewerLabel: context.tr("groupExpenses:viewerName"),
       fallback: context.tr("groupExpenses:memberFallback"),
+      deletedMember: context.tr("groupExpenses:deletedMember"),
+      preservedNames: context.preservedNames,
     });
   const fields: DetailField[] = [
     {

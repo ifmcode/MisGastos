@@ -69,6 +69,8 @@ describe("FriendsService.getOverview", () => {
           { currency: "EUR", netBalanceCents: 1500 },
           { currency: "USD", netBalanceCents: 700 },
         ],
+        deleted: false,
+        preservedName: null,
         since: "2026-11-01T10:00:00.000Z",
       },
       {
@@ -76,13 +78,15 @@ describe("FriendsService.getOverview", () => {
         displayName: "Cid",
         email: "cid@example.com",
         balances: [{ currency: "EUR", netBalanceCents: -2400 }],
+        deleted: false,
+        preservedName: null,
         since: "2026-11-02T10:00:00.000Z",
       },
     ]);
     expect(repository.profileBatchCalls).toEqual([["user-b", "user-c"]]);
   });
 
-  it("falls back to the uid when the profile is missing", async () => {
+  it("keeps a missing profile without a name and sorts it by uid", async () => {
     const { repository, service } = createService();
     repository.seedFriendship("user-a", "user-b");
     repository.seedProfile("user-c", "Cid", "cid@example.com");
@@ -91,14 +95,15 @@ describe("FriendsService.getOverview", () => {
     const overview = await service.getOverview("user-a");
 
     expect(overview.friends.map((friend) => friend.uid)).toEqual([
-      "user-c",
       "user-b",
+      "user-c",
     ]);
-    expect(overview.friends[1]).toMatchObject({
+    expect(overview.friends[0]).toMatchObject({
       uid: "user-b",
       displayName: null,
       email: "",
       balances: [],
+      deleted: true,
     });
   });
 

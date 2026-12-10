@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { ThemedText } from "@/components/themed-text";
 import { centsToAmount } from "@/features/friends/utils/friend-balance";
 import type { GroupMember } from "@/features/groups/types/group.types";
+import { DeletedAccountTag } from "@/shared/components/molecules/deleted-account-tag";
 import { useAppLocale } from "@/shared/hooks/use-app-locale";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
@@ -16,6 +17,8 @@ export interface GroupMemberBalanceListProps {
   /** Raw per-member nets, one block per currency. */
   currencies: readonly GroupCurrencyBalances[];
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
 }
 
@@ -26,6 +29,7 @@ export interface GroupMemberBalanceListProps {
 export function GroupMemberBalanceList({
   currencies,
   members,
+  preservedNames,
   viewerUid,
 }: GroupMemberBalanceListProps) {
   const theme = useFormTheme();
@@ -55,7 +59,20 @@ export function GroupMemberBalanceList({
               viewerUid,
               viewerLabel: t("groupExpenses:viewerName"),
               fallback: t("groupExpenses:memberFallback"),
+              deletedMember: t("groupExpenses:deletedMember"),
+              preservedNames,
             });
+            // A former uid keeps its retained name but cannot prove deletion,
+            // so only a current member carries the red tag.
+            const member = members.find(
+              (item) => item.uid.trim() === balance.userId.trim(),
+            );
+            const deleted = member?.deleted ?? false;
+            // The retained map decides the layout, not the resolved label: a
+            // retained name equal to the deleted copy still keeps its name.
+            const hasRetainedName =
+              (preservedNames?.[balance.userId.trim()]?.trim() ?? "").length > 0;
+            const showName = !deleted || hasRetainedName;
             const amount = locale.formatCurrency(
               centsToAmount(Math.abs(balance.netCents)),
               entry.currency,
@@ -67,9 +84,18 @@ export function GroupMemberBalanceList({
 
             return (
               <View key={balance.userId} style={styles.memberRow}>
-                <ThemedText style={styles.memberName} numberOfLines={1}>
-                  {name}
-                </ThemedText>
+                <View style={styles.memberNameRow}>
+                  {showName ? (
+                    <ThemedText style={styles.memberName} numberOfLines={1}>
+                      {name}
+                    </ThemedText>
+                  ) : null}
+                  {deleted ? (
+                    <DeletedAccountTag
+                      label={t("groupExpenses:deletedMember")}
+                    />
+                  ) : null}
+                </View>
                 <ThemedText
                   style={[
                     styles.memberAmount,

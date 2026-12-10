@@ -1,15 +1,16 @@
 import type {
-  Friend,
-  FriendLedgerEntry,
-  FriendProfile,
   FriendRequest,
   FriendRequestItem,
+  FriendProfile,
+  FriendLedgerEntry,
   Friendship,
   FriendsOverview,
 } from "../types/friend.types";
-import { calculateFriendBalances } from "../utils/friend-balance";
-import { getFriendDisplayName } from "../utils/friend-display";
+import { isMissingFriendProfile } from "../utils/friend-display";
 import { getOtherMemberId } from "../utils/friend-pair";
+import { buildFriends } from "./friend-overview.friends";
+
+export { compareFriends } from "./friend-overview.friends";
 
 export interface FriendsOverviewInput {
   viewerUid: string;
@@ -31,49 +32,6 @@ function toProfile(
   return profileById.get(uid) ?? { uid, ...FALLBACK_PROFILE };
 }
 
-// Fixed collation so the order of the friends list does not depend on the
-// device locale; the uid tie-breaker keeps it fully deterministic.
-export function compareFriends(left: Friend, right: Friend): number {
-  const byName = getFriendDisplayName(left).localeCompare(
-    getFriendDisplayName(right),
-    "en",
-    { sensitivity: "base" },
-  );
-  if (byName !== 0) return byName;
-
-  return left.uid.localeCompare(right.uid);
-}
-
-function buildFriends(
-  viewerUid: string,
-  friendships: readonly Friendship[],
-  ledgerEntries: readonly FriendLedgerEntry[],
-  profileById: ReadonlyMap<string, FriendProfile>,
-): Friend[] {
-  const friends = new Map<string, Friend>();
-
-  for (const friendship of friendships) {
-    const uid = getOtherMemberId(friendship.memberIds, viewerUid);
-    if (!uid || friends.has(uid)) continue;
-
-    const profile = toProfile(uid, profileById);
-
-    friends.set(uid, {
-      uid,
-      displayName: profile.displayName,
-      email: profile.email,
-      balances: calculateFriendBalances(
-        ledgerEntries,
-        viewerUid,
-        uid,
-      ),
-      since: friendship.createdAt,
-    });
-  }
-
-  return Array.from(friends.values()).sort(compareFriends);
-}
-
 function buildRequestItem(
   viewerUid: string,
   request: FriendRequest,
@@ -81,10 +39,12 @@ function buildRequestItem(
 ): FriendRequestItem | null {
   const uid = getOtherMemberId(request.participantIds, viewerUid);
   if (!uid) return null;
+  const profile = toProfile(uid, profileById);
 
   return {
     requestId: request.id,
-    profile: toProfile(uid, profileById),
+    profile,
+    deleted: isMissingFriendProfile(profile),
     status: request.status,
     createdAt: request.createdAt,
     updatedAt: request.updatedAt,

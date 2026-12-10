@@ -25,10 +25,16 @@ const group = documentSnapshot(GROUP_ID, {
   memberIds: ["user-a"],
 });
 
-function respondWith(invitationSnapshot: unknown, groupSnapshot: unknown) {
+function respondWith(
+  invitationSnapshot: unknown,
+  groupSnapshot: unknown,
+  profileSnapshot: unknown = missingSnapshot(),
+) {
+  mockTransactionGet.mockReset();
   mockTransactionGet
     .mockResolvedValueOnce(invitationSnapshot)
-    .mockResolvedValueOnce(groupSnapshot);
+    .mockResolvedValueOnce(groupSnapshot)
+    .mockResolvedValueOnce(profileSnapshot);
 }
 
 describe("acceptGroupInvitationOperation", () => {
@@ -57,6 +63,25 @@ describe("acceptGroupInvitationOperation", () => {
         targetUserId: "user-b",
       }),
     );
+  });
+
+  it("retains the invitee name read from the public profile", async () => {
+    respondWith(
+      invitation,
+      group,
+      documentSnapshot("user-b", { displayName: " Bea " }),
+    );
+
+    const result = await acceptGroupInvitationOperation(
+      "user-b",
+      INVITATION_ID,
+    );
+
+    expect(result.memberNames).toEqual({ "user-b": "Bea" });
+    expect(mockTransactionUpdate.mock.calls[1][1]).toMatchObject({
+      memberIds: ["user-a", "user-b"],
+      memberNames: { "user-b": "Bea" },
+    });
   });
 
   it("rejects a caller that is not the invitee", async () => {

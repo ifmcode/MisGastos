@@ -18,6 +18,36 @@ export function readStringList(value: unknown): string[] | null {
   return list.every((item) => item.length > 0) ? list : null;
 }
 
+/** TICKET-092 cap, mirrored by `firestore.rules` (`memberNames.size() <= 50`). */
+export const GROUP_MEMBER_NAMES_MAX = 50;
+
+/**
+ * Retained display-name map. Absent or malformed legacy data maps to `{}` so a
+ * group is never dropped; entries without a uid or a name are skipped and the
+ * map is capped at 50, the same bound the rules enforce.
+ */
+export function readMemberNames(value: unknown): Record<string, string> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return {};
+  }
+
+  const names: Record<string, string> = {};
+  let count = 0;
+
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (count >= GROUP_MEMBER_NAMES_MAX) break;
+
+    const uid = readText(key);
+    const name = readText(entry);
+    if (uid.length === 0 || name.length === 0) continue;
+
+    names[uid] = name;
+    count += 1;
+  }
+
+  return names;
+}
+
 export function readDescription(value: unknown): string | null | undefined {
   if (value === null || value === undefined) return null;
   if (typeof value !== "string") return undefined;

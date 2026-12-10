@@ -39,6 +39,8 @@ export function GroupInviteeSelector({
   const { t } = useScopedTranslation("groups");
   const atLimit = selectedIds.length >= maxSelected;
   const remaining = Math.max(maxSelected - selectedIds.length, 0);
+  // TICKET-091: a deleted account can never be invited, so it is never offered.
+  const options = friends.filter((friend) => !friend.deleted);
   const count = joinMetaParts([
     t("form.inviteesSelected", { count: selectedIds.length }),
     remaining === 0
@@ -66,13 +68,13 @@ export function GroupInviteeSelector({
         {helper ?? t("form.inviteesHelper")}
       </ThemedText>
 
-      {friends.length === 0 ? (
+      {options.length === 0 ? (
         <ThemedText style={[styles.helper, { color: theme.muted }]}>
           {t("form.inviteesEmptyFriends")}
         </ThemedText>
       ) : (
         <View style={styles.inviteeList}>
-          {friends.map((friend) => (
+          {options.map((friend) => (
             <GroupInviteeRow
               key={friend.uid}
               friend={friend}

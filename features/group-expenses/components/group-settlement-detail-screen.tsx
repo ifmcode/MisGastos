@@ -51,6 +51,7 @@ export function GroupSettlementDetailScreen({
   const view = useGroupSettlementDetailView({
     settlement,
     members: screen.detail?.members ?? [],
+    preservedNames: screen.detail?.memberNames ?? {},
     groupName: screen.detail?.group.name ?? "",
     viewerUid: screen.viewerUid,
     walletName: screen.walletName,

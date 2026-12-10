@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
@@ -28,7 +28,7 @@ export function GroupPendingInvitationRow({
   const theme = useFormTheme();
   const { t } = useScopedTranslation("groups");
   const name = item.invitee
-    ? getFriendDisplayName(item.invitee)
+    ? getFriendDisplayLabel(item.invitee, t("details.deletedUser"))
     : t("details.unknownInvitee");
 
   return (

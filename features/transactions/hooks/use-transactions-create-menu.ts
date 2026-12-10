@@ -83,14 +83,17 @@ export function useTransactionsCreateMenu({
 
   // Cached lists win over a failed background refresh: data already loaded must
   // not disable an action just because its refresh failed.
+  const liveFriends = friends.filter((friend) => !friend.deleted);
   const friendsState: MovementsFriendsState =
-    friends.length > 0
+    liveFriends.length > 0
       ? "ready"
-      : overview.loading
-        ? "loading"
-        : overview.error
-          ? "error"
-          : "none";
+      : friends.length > 0
+        ? "unavailable"
+        : overview.loading
+          ? "loading"
+          : overview.error
+            ? "error"
+            : "none";
   const groupsState: MovementsGroupsState =
     groups.length > 0
       ? "ready"

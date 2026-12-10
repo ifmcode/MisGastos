@@ -3,7 +3,7 @@ import { Modal, Pressable, ScrollView, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import type { Friend } from "@/features/friends/types/friend.types";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
@@ -29,7 +29,10 @@ export function SharedExpenseFriendPickerDialog({
   onClose,
 }: SharedExpenseFriendPickerDialogProps) {
   const theme = useFormTheme();
-  const { t } = useScopedTranslation("sharedExpenses");
+  const { t } = useScopedTranslation(["sharedExpenses", "friends"]);
+  // TICKET-091: the parent already hides deleted friends, but the dialog must
+  // never offer one even if it is mounted from another entry point.
+  const options = friends.filter((friend) => !friend.deleted);
 
   return (
     <Modal
@@ -78,15 +81,19 @@ export function SharedExpenseFriendPickerDialog({
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {friends.length === 0 ? (
+            {options.length === 0 ? (
               <ThemedText style={[styles.helper, { color: theme.muted }]}>
                 {t("form.pickerEmpty")}
               </ThemedText>
             ) : null}
 
-            {friends.map((friend) => {
+            {options.map((friend) => {
               const selected = selectedUid === friend.uid;
-              const name = getFriendDisplayName(friend);
+              const name = getFriendDisplayLabel(
+                friend,
+                t("friends:friends.deletedUser"),
+                friend.preservedName,
+              );
 
               return (
                 <Pressable

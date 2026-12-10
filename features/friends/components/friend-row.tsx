@@ -2,9 +2,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
+import { DeletedAccountTag } from "@/shared/components/molecules/deleted-account-tag";
 import { useAppLocale } from "@/shared/hooks/use-app-locale";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
+import { joinMetaParts } from "@/shared/utils/join-meta";
 
 import { friendsStyles as styles } from "../styles/friends.styles";
 import type { Friend } from "../types/friend.types";
@@ -12,10 +14,7 @@ import {
   centsToAmount,
   getFriendBalanceDirection,
 } from "../utils/friend-balance";
-import {
-  getFriendDisplayName,
-  isMissingFriendProfile,
-} from "../utils/friend-display";
+import { getFriendDisplayLabel } from "../utils/friend-display";
 
 export interface FriendRowProps {
   friend: Friend;
@@ -31,15 +30,27 @@ export function FriendRow({ friend, onOpen }: FriendRowProps) {
   const theme = useFormTheme();
   const locale = useAppLocale();
   const { t } = useScopedTranslation("friends");
-  const deleted = isMissingFriendProfile(friend);
-  const name = deleted
-    ? t("friends.deletedUser")
-    : getFriendDisplayName(friend);
+  const deletedLabel = t("friends.deletedUser");
+  const name = getFriendDisplayLabel(
+    friend,
+    deletedLabel,
+    friend.preservedName,
+  );
+  // The retained name decides the layout, never the resolved label: a retained
+  // name equal to "Cuenta eliminada" still keeps its name plus the red tag.
+  const hasRetainedName =
+    friend.deleted && Boolean(friend.preservedName?.trim());
+  const showName = !friend.deleted || hasRetainedName;
+  // Without a retained name only the tag is rendered. The pressable label
+  // replaces its children, so the tag is announced here.
+  const spokenName = hasRetainedName
+    ? joinMetaParts([name, deletedLabel], ", ")
+    : name;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={t("friends.openAccessibility", { name })}
+      accessibilityLabel={t("friends.openAccessibility", { name: spokenName })}
       accessibilityHint={t("friends.openHint")}
       onPress={() => onOpen(friend)}
       style={({ pressed }) => [
@@ -49,10 +60,21 @@ export function FriendRow({ friend, onOpen }: FriendRowProps) {
       ]}
     >
       <View style={styles.friendBody}>
-        <ThemedText type="defaultSemiBold" numberOfLines={1}>
-          {name}
-        </ThemedText>
-        {friend.email ? (
+        <View style={styles.friendNameRow}>
+          {showName ? (
+            <ThemedText
+              type="defaultSemiBold"
+              style={styles.friendName}
+              numberOfLines={1}
+            >
+              {name}
+            </ThemedText>
+          ) : null}
+          {friend.deleted ? (
+            <DeletedAccountTag label={deletedLabel} />
+          ) : null}
+        </View>
+        {!friend.deleted && friend.email ? (
           <ThemedText
             style={[styles.rowMeta, { color: theme.muted }]}
             numberOfLines={1}

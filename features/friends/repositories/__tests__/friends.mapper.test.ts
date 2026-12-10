@@ -114,21 +114,40 @@ describe("mapFriendRequestDocument", () => {
 });
 
 describe("mapFriendshipDocument", () => {
-  it("maps a stored friendship", () => {
+  it("maps a stored friendship with both retained names", () => {
     expect(
       mapFriendshipDocument("user-a__user-b", {
         memberIds: ["user-a", "user-b"],
         requesterId: "user-b",
         recipientId: "user-a",
+        requesterName: "Bea",
+        recipientName: " Ada ",
         createdAt: "2026-11-14T10:00:00.000Z",
+        updatedAt: "2026-11-15T10:00:00.000Z",
       }),
     ).toEqual({
       id: "user-a__user-b",
       memberIds: ["user-a", "user-b"],
       requesterId: "user-b",
       recipientId: "user-a",
+      requesterName: "Bea",
+      recipientName: "Ada",
+      createdAt: "2026-11-14T10:00:00.000Z",
+      updatedAt: "2026-11-15T10:00:00.000Z",
+    });
+  });
+
+  it("maps a legacy friendship to null names and the creation stamp", () => {
+    const friendship = mapFriendshipDocument("user-a__user-b", {
+      memberIds: ["user-a", "user-b"],
+      requesterId: "user-a",
+      recipientId: "user-b",
       createdAt: "2026-11-14T10:00:00.000Z",
     });
+
+    expect(friendship?.requesterName).toBeNull();
+    expect(friendship?.recipientName).toBeNull();
+    expect(friendship?.updatedAt).toBe("2026-11-14T10:00:00.000Z");
   });
 
   it("rebuilds missing members and falls back to the member order", () => {

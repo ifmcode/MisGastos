@@ -28,6 +28,7 @@ function buildGroup(overrides: Partial<Group> = {}): Group {
     description: null,
     defaultCurrency: "EUR",
     joinCode: null,
+    memberNames: {},
     simplifyDebts: true,
     createdAt: NOW,
     updatedAt: NOW,
@@ -44,6 +45,7 @@ function buildMember(
     displayName: uid,
     email: `${uid}@example.com`,
     role,
+    deleted: false,
   };
 }
 

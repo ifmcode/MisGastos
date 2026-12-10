@@ -12,6 +12,8 @@ export interface GroupExpenseDetailLinkedMovement {
 export interface GroupExpenseDetailContext {
   viewerUid: string;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   formatCurrency: (value: number, currency: CurrencyCode) => string;
   formatDate: (isoDate: string) => string;
   t: Translate;

@@ -4,6 +4,8 @@ import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import type { FriendDetailHeader as FriendDetailHeaderData } from "@/features/friends/utils/friend-detail";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
+import { DeletedAccountTag } from "@/shared/components/molecules/deleted-account-tag";
 import { useAppLocale } from "@/shared/hooks/use-app-locale";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 
@@ -43,12 +45,18 @@ export function FriendDetailHeader({
   const removeHint = removing
     ? t("friends:friends.removingHint")
     : t("friends:friends.removeHint");
-  const displayName = header.deleted
-    ? t("friends:friends.deletedUser")
-    : header.name;
+  const deletedLabel = t("friends:friends.deletedUser");
+  const displayName = getFriendDisplayLabel(
+    { uid: header.uid, displayName: header.name, email: header.email },
+    deletedLabel,
+    header.preservedName,
+  );
   // Removing the friendship would hide the only place to close an orphan debt,
   // so it stays until the deleted counterparty's balances are written off.
   const orphanDebt = header.deleted && header.balances.length > 0;
+  // Without a retained name the red tag is the whole identity, never a title
+  // that repeats "Cuenta eliminada" next to it.
+  const showName = !header.deleted || Boolean(header.preservedName?.trim());
 
   return (
     <View style={styles.header}>
@@ -69,15 +77,22 @@ export function FriendDetailHeader({
         </Pressable>
 
         <View style={styles.identity}>
-          <ThemedText
-            type="title"
-            style={styles.title}
-            numberOfLines={2}
-            accessibilityRole="header"
-          >
-            {displayName}
-          </ThemedText>
-          {header.email ? (
+          <View style={styles.titleRow}>
+            {showName ? (
+              <ThemedText
+                type="title"
+                style={styles.title}
+                numberOfLines={2}
+                accessibilityRole="header"
+              >
+                {displayName}
+              </ThemedText>
+            ) : null}
+            {header.deleted ? (
+              <DeletedAccountTag label={deletedLabel} />
+            ) : null}
+          </View>
+          {!header.deleted && header.email ? (
             <ThemedText
               style={[styles.meta, { color: theme.muted }]}
               numberOfLines={1}

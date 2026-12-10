@@ -3,7 +3,7 @@
   "blocks": [
     {
       "kind": "paragraph",
-      "text": "Android V1 · Version 1.0"
+      "text": "Android V1 · Version 1.1"
     },
     {
       "kind": "paragraph",
@@ -11,7 +11,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)"
+      "text": "Version: 1.1 · Last updated: 10 December 2026 · Language: English translation (the Spanish version is binding)"
     },
     {
       "kind": "paragraph",
@@ -33,7 +33,7 @@
         "You do not need to settle your debts to delete the account. Financial obligations with other participants do not disappear because you delete your account.",
         "If you own a group with other members, you choose a successor before deleting; ownership is transferred and then you leave the group.",
         "You must reauthenticate with your password or Google and be online; the flow does not work offline or with pending changes.",
-        "Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is replaced with “Usuario eliminado”.",
+        "Your account, personal data, local data and push token are deleted. Shared-ledger amounts, dates and your last display name are retained for the other participants with the “Cuenta eliminada” tag; your email and public profile are deleted.",
         "The affected participant can close the outstanding balance with Cerrar saldo, which records the write-off without moving money.",
         "If you cannot use the app, you can request deletion by email at ifmcode@gmail.com."
       ]
@@ -70,7 +70,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Financial obligations you may have with other participants do not disappear because you delete your account. Amounts and dates remain in the shared ledger and your identity is replaced with “Usuario eliminado”; the affected participant can close that balance with Cerrar saldo, which records the write-off without moving money."
+      "text": "Financial obligations you may have with other participants do not disappear because you delete your account. Amounts, dates and your last display name remain in the shared ledger with the “Cuenta eliminada” tag; your email and public profile are deleted. The affected participant can close that balance with Cerrar saldo, which records the write-off without moving money."
     },
     {
       "kind": "paragraph",
@@ -87,7 +87,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "A group where you are the only member is deleted as part of the account deletion. In groups you do not own, your shared records are retained and your identity is replaced with “Usuario eliminado”."
+      "text": "A group where you are the only member is deleted as part of the account deletion. In groups you do not own, your shared records are retained with your last display name and the “Cuenta eliminada” tag; your email and public profile are deleted."
     },
     {
       "kind": "heading",
@@ -130,7 +130,7 @@
         "Revoke the device's push token so notices stop.",
         "Cancel or delete pending friend requests, group invitations and join requests.",
         "Transfer ownership to the chosen successor, leave the groups or delete the groups where you are the only member.",
-        "Retain the shared-ledger entries that also belong to other people and replace your identity with “Usuario eliminado”; free-text notes may still contain personal data and are retained as personal data.",
+        "Retain the shared-ledger entries that also belong to other people, together with your last display name and the “Cuenta eliminada” tag; your email and public profile are deleted. Free-text notes may still contain personal data and are retained as personal data.",
         "Delete your personal collections: wallets, movements, transfers, categories, profile, public profile, notifications and device tokens.",
         "Delete the Firebase Authentication user.",
         "Delete the local SQLite database, queue, conflicts and AsyncStorage preferences, and return to the sign-in screen."
@@ -153,14 +153,14 @@
       "kind": "list",
       "items": [
         "Amounts, dates and other shared-ledger data are retained because the other participants need them to keep their balances and history.",
-        "Your profile, public profile, display name and discoverable identity are deleted. You will appear as “Usuario eliminado”.",
-        "Name snapshots in group activity and friend references are reviewed so they do not expose your identity.",
+        "Your profile, public profile, email and discoverable identity are deleted. You will not appear in searches.",
+        "Only your last display name is retained for the people who already had you as a friend or shared a group with you, next to the “Cuenta eliminada” tag, so they can identify the shared history; your email and public profile are not retained.",
         "Free-text descriptions and notes you entered may contain your name or other personal data. They are retained as personal data, are not presented as anonymous and are not automatically rewritten, so the economic record other people see is not altered."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "The identifier kept in the shared ledger is a pseudonymous reference: it does not resolve to your profile or your account. Retention is limited to keeping the other participants' history and balances and to formulating, exercising or defending claims; we review its necessity and keep it limited to that purpose. The affected participant can close the outstanding balance with Cerrar saldo, without moving money."
+      "text": "The identifier kept in the shared ledger is a pseudonymous reference: it does not resolve to your profile or your account. Retention is limited to keeping the other participants' history and balances and to formulating, exercising or defending claims; we review its necessity and keep it limited to that purpose. The retained name is not used for searches or new interactions. The affected participant can close the outstanding balance with Cerrar saldo, without moving money."
     },
     {
       "kind": "heading",

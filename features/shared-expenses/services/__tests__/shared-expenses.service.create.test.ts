@@ -3,6 +3,7 @@ import { describe, expect, it } from "@jest/globals";
 import { FakeFriendsRepository } from "@/features/friends/services/__tests__/friends-service.fakes";
 
 import { buildInput } from "../../schemas/__tests__/shared-expense-input.test-helpers";
+import { buildSharedExpense } from "../../utils/__tests__/shared-expense.fixtures";
 import { SharedExpenseValidationError } from "../shared-expense.errors";
 import { SharedExpensesService } from "../shared-expenses.service";
 import {
@@ -16,6 +17,7 @@ function createService() {
   const friendsRepository = new FakeFriendsRepository();
   const linkRepository = new FakeSharedExpenseLinkRepository();
   const categoryRepository = new FakeSharedExpenseCategoryRepository();
+  friendsRepository.seedProfile("user-b", "Bea", "bea@example.com");
 
   return {
     repository,
@@ -106,6 +108,52 @@ describe("SharedExpensesService.createExpense", () => {
     ).rejects.toMatchObject({ code: "SIGN_IN_REQUIRED" });
     expect(friendsRepository.friendships.size).toBe(0);
     expect(repository.createCalls).toEqual([]);
+  });
+});
+
+describe("SharedExpensesService.createExpense with a deleted counterparty", () => {
+  it("allows a new expense when the counterparty keeps a public profile", async () => {
+    const { repository, friendsRepository, service } = createService();
+    friendsRepository.seedFriendship("user-a", "user-b");
+
+    const expense = await service.createExpense(
+      "user-a",
+      buildInput({ walletId: "", categoryId: "", registerInWallet: false }),
+    );
+
+    expect(friendsRepository.publicProfileReads).toContain("user-b");
+    expect(expense.id).toBe("expense-1");
+    expect(repository.createCalls).toHaveLength(1);
+  });
+
+  it("rejects a new expense with FRIEND_DELETED when the profile is gone", async () => {
+    const { repository, friendsRepository, service } = createService();
+    friendsRepository.seedFriendship("user-a", "user-b");
+    friendsRepository.profiles.delete("user-b");
+
+    await expect(
+      service.createExpense(
+        "user-a",
+        buildInput({ walletId: "", categoryId: "", registerInWallet: false }),
+      ),
+    ).rejects.toMatchObject({ code: "FRIEND_DELETED" });
+    expect(repository.createCalls).toEqual([]);
+  });
+
+  it("keeps updating a historical expense with a missing profile", async () => {
+    const { repository, friendsRepository, service } = createService();
+    friendsRepository.seedFriendship("user-a", "user-b");
+    friendsRepository.profiles.delete("user-b");
+    repository.seed(buildSharedExpense());
+
+    const updated = await service.updateExpense(
+      "user-a",
+      "expense-1",
+      buildInput({ walletId: "", categoryId: "", registerInWallet: false }),
+    );
+
+    expect(updated.id).toBe("expense-1");
+    expect(repository.updateCalls).toHaveLength(1);
   });
 });
 

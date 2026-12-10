@@ -3,7 +3,7 @@
   "retryAccessibility": "Retry loading the group expenses",
   "viewerName": "You",
   "memberFallback": "Member",
-  "deletedMember": "Deleted user",
+  "deletedMember": "Deleted account",
   "writeOff": {
     "dialogTitle": "Close pending balance",
     "dialogMessage": "No money will move. The {{amount}} debt with {{name}} will be closed because that account no longer exists.",

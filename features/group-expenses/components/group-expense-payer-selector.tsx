@@ -10,6 +10,8 @@ import { groupExpensesStyles as styles } from "../styles/group-expenses.styles";
 
 export interface GroupExpensePayerSelectorProps {
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   payerId: string;
   errorText: string | null;
@@ -23,6 +25,7 @@ export interface GroupExpensePayerSelectorProps {
  */
 export function GroupExpensePayerSelector({
   members,
+  preservedNames,
   viewerUid,
   payerId,
   errorText,
@@ -41,6 +44,8 @@ export function GroupExpensePayerSelector({
             viewerUid,
             viewerLabel: t("viewerName"),
             fallback: t("memberFallback"),
+            deletedMember: t("deletedMember"),
+            preservedNames,
           });
           const selected = payerId === member.uid;
 

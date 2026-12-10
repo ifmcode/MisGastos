@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import type { Friend } from "@/features/friends/types/friend.types";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
@@ -26,7 +26,7 @@ export function GroupInviteeRow({
 }: GroupInviteeRowProps) {
   const theme = useFormTheme();
   const { t } = useScopedTranslation("groups");
-  const name = getFriendDisplayName(friend);
+  const name = getFriendDisplayLabel(friend, t("details.deletedUser"));
 
   return (
     <Pressable

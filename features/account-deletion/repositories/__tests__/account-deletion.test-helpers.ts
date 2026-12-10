@@ -4,6 +4,7 @@ export const mockCollection = jest.fn<(...args: unknown[]) => unknown>();
 export const mockQuery = jest.fn<(...args: unknown[]) => unknown>();
 export const mockWhere = jest.fn<(...args: unknown[]) => unknown>();
 export const mockDoc = jest.fn<(...args: unknown[]) => unknown>();
+export const mockGetDoc = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 export const mockGetDocs = jest.fn<(...args: unknown[]) => Promise<unknown>>();
 export const mockDeleteDoc = jest.fn<
   (...args: unknown[]) => Promise<unknown>
@@ -22,6 +23,7 @@ jest.mock("firebase/firestore", () => ({
   query: (...args: unknown[]) => mockQuery(...args),
   where: (...args: unknown[]) => mockWhere(...args),
   doc: (...args: unknown[]) => mockDoc(...args),
+  getDoc: (...args: unknown[]) => mockGetDoc(...args),
   getDocs: (...args: unknown[]) => mockGetDocs(...args),
   deleteDoc: (...args: unknown[]) => mockDeleteDoc(...args),
   writeBatch: () => {
@@ -57,6 +59,7 @@ export function setupAccountDeletionMocks(): void {
     id: args[2],
   }));
   mockGetDocs.mockResolvedValue({ docs: [] });
+  mockGetDoc.mockResolvedValue({ exists: () => false, data: () => undefined });
   mockDeleteDoc.mockResolvedValue(undefined);
 }
 

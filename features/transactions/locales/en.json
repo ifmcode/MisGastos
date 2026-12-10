@@ -19,6 +19,7 @@
     "friendExpense": "Expense with a friend",
     "friendExpenseHint": "Split an expense with one of your accepted friends.",
     "friendExpenseNoFriendsHint": "Add a friend in the Social tab to share expenses.",
+    "friendExpenseUnavailableHint": "Your friends deleted their account; you cannot create a shared expense.",
     "groupExpense": "Group expense",
     "groupExpenseHint": "Record an expense and split it between the members of a group.",
     "groupExpenseNoGroupsHint": "Create a group in Social to record group expenses."

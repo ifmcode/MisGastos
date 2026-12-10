@@ -13,6 +13,8 @@ import { joinMetaParts } from "@/shared/utils/join-meta";
 export interface GroupTimelineSettlementRowProps {
   entry: Extract<GroupActivityEntry, { kind: "settlement" }>;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   onOpen: (settlementId: string) => void;
 }
@@ -25,6 +27,7 @@ export interface GroupTimelineSettlementRowProps {
 export function GroupTimelineSettlementRow({
   entry,
   members,
+  preservedNames,
   viewerUid,
   onOpen,
 }: GroupTimelineSettlementRowProps) {
@@ -37,6 +40,8 @@ export function GroupTimelineSettlementRow({
     viewerUid,
     viewerLabel: t("viewerName"),
     fallback: t("deletedMember"),
+    deletedMember: t("deletedMember"),
+    preservedNames,
   };
   const from = getGroupMemberName(members, settlement.fromUserId, nameOptions);
   const to = getGroupMemberName(members, settlement.toUserId, nameOptions);

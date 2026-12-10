@@ -11,6 +11,7 @@ import { MIGRATION_002 } from "../migrations/migration-002";
 import { MIGRATION_003 } from "../migrations/migration-003";
 import { MIGRATION_004 } from "../migrations/migration-004";
 import { MIGRATION_005 } from "../migrations/migration-005";
+import { MIGRATION_006 } from "../migrations/migration-006";
 
 import { buildRow } from "./db.fixtures";
 
@@ -66,6 +67,7 @@ describe("migrateLocalDatabase", () => {
       ...MIGRATION_003.statements,
       ...MIGRATION_004.statements,
       ...MIGRATION_005.statements,
+      ...MIGRATION_006.statements,
     ]);
   });
 

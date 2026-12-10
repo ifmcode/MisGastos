@@ -86,7 +86,9 @@ export function mapFriendRequestDocument(
 
 /**
  * Converts a `friendships` document. `memberIds` is the only required field;
- * the requester/recipient pair falls back to the stored member order.
+ * the requester/recipient pair falls back to the stored member order. TICKET-092
+ * adds the two optional name snapshots; a legacy document maps them to `null`
+ * and falls back to `createdAt` for `updatedAt`.
  */
 export function mapFriendshipDocument(
   id: string,
@@ -99,12 +101,16 @@ export function mapFriendshipDocument(
   }
 
   if (!isValidFriendPair(memberIds)) return null;
+  const createdAt = readText(data.createdAt);
 
   return {
     id: id.trim(),
     memberIds,
     requesterId: readText(data.requesterId) || memberIds[0],
     recipientId: readText(data.recipientId) || memberIds[1],
-    createdAt: readText(data.createdAt),
+    requesterName: readTextOrNull(data.requesterName),
+    recipientName: readTextOrNull(data.recipientName),
+    createdAt,
+    updatedAt: readText(data.updatedAt) || createdAt,
   };
 }

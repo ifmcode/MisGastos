@@ -69,6 +69,7 @@ export class FakeGroupsRepository implements IGroupsRepository {
   readonly denied: string[] = [];
   /** Seeded history per group, newest first. */
   readonly activity = new Map<string, GroupActivity[]>();
+  readonly syncedNames: Array<{ uid: string; displayName: string | null }> = [];
   failure: Error | null = null;
   private nextGroupId = 1;
 
@@ -86,6 +87,7 @@ export class FakeGroupsRepository implements IGroupsRepository {
       description: null,
       defaultCurrency: "EUR",
       joinCode: "ABCD2345",
+      memberNames: {},
       simplifyDebts: true,
       createdAt: NOW,
       updatedAt: NOW,
@@ -199,6 +201,14 @@ export class FakeGroupsRepository implements IGroupsRepository {
     }
 
     return this.groups.get(groupId) ?? null;
+  }
+
+  async syncMemberNames(
+    uid: string,
+    displayName: string | null,
+  ): Promise<void> {
+    this.guard();
+    this.syncedNames.push({ uid, displayName });
   }
 
   async updateGroup(

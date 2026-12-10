@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import type { GroupMember } from "@/features/groups/types/group.types";
+import type { GroupDetail } from "@/features/groups/types/group.types";
 import type { GroupExpense } from "@/features/group-expenses/types/group-expense.types";
 import {
   getGroupExpenseDetailSummary,
@@ -25,7 +25,8 @@ export interface UseGroupExpenseDetailViewOptions {
   expense: GroupExpense | null;
   groupName: string;
   viewerUid: string;
-  members: readonly GroupMember[];
+  /** Loaded group: its members and retained names feed the resolved rows. */
+  detail: GroupDetail | null;
   linkedMovement: GroupExpenseDetailLinkedMovement | null;
   locale: ReturnType<typeof useAppLocale>;
   tr: Translate;
@@ -39,7 +40,7 @@ export function useGroupExpenseDetailView({
   expense,
   groupName,
   viewerUid,
-  members,
+  detail,
   linkedMovement,
   locale,
   tr,
@@ -49,7 +50,8 @@ export function useGroupExpenseDetailView({
 
     const context: GroupExpenseDetailContext = {
       viewerUid,
-      members,
+      members: detail?.members ?? [],
+      preservedNames: detail?.memberNames ?? {},
       formatCurrency: locale.formatCurrency,
       formatDate: locale.formatDate,
       t: tr,
@@ -61,5 +63,13 @@ export function useGroupExpenseDetailView({
       fields: buildGroupExpenseDetailFields(expense, groupName, context),
       participants: getGroupExpenseParticipantFields(expense, context),
     };
-  }, [expense, groupName, linkedMovement, locale, members, tr, viewerUid]);
+  }, [
+    detail,
+    expense,
+    groupName,
+    linkedMovement,
+    locale,
+    tr,
+    viewerUid,
+  ]);
 }

@@ -3,7 +3,7 @@
   "blocks": [
     {
       "kind": "paragraph",
-      "text": "Legal document · Version 1.0"
+      "text": "Legal document · Version 1.1"
     },
     {
       "kind": "paragraph",
@@ -11,7 +11,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)"
+      "text": "Version: 1.1 · Last updated: 10 December 2026 · Language: English translation (the Spanish version is binding)"
     },
     {
       "kind": "paragraph",
@@ -218,7 +218,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Shared data is retained with your identity replaced with “Usuario eliminado”; free-text notes may be retained as personal data, under the privacy policy. Once deletion is complete, you cannot sign in with that account or recover it. If you register again with the same email, it will be a new account without the previous data."
+      "text": "Shared data is retained; your email and public profile are deleted and your last display name is retained for the people who already saw it (friends and members of your groups), with the “Cuenta eliminada” tag, so they can identify the history. Free-text notes may be retained as personal data, under the privacy policy. Once deletion is complete, you cannot sign in with that account or recover it. If you register again with the same email, it will be a new account without the previous data."
     },
     {
       "kind": "heading",

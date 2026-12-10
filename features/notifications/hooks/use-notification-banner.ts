@@ -1,8 +1,6 @@
 import { usePathname, useRouter, type Href } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
-import { useFriendsService } from "@/features/friends/hooks/use-friends-service";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
 import { useAuth } from "@/hooks/use-auth";
 import { useAppLocale } from "@/shared/hooks/use-app-locale";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
@@ -17,6 +15,7 @@ import {
   buildNotificationTargetHref,
   resolveNotificationTarget,
 } from "../utils/notifications.utils";
+import { useNotificationActorName } from "./use-notification-actor-name";
 import { useNotificationArrivals } from "./use-notification-arrivals";
 import { useNotificationQueue } from "./use-notification-queue";
 import { useNotificationsService } from "./use-notifications-service";
@@ -48,7 +47,6 @@ export function useNotificationBanner(): NotificationBannerController {
   const pathname = usePathname();
   const { user } = useAuth();
   const service = useNotificationsService();
-  const friendsService = useFriendsService();
   const locale = useAppLocale();
   const { tr } = useScopedTranslation("notifications");
   const queue = useNotificationQueue();
@@ -56,7 +54,6 @@ export function useNotificationBanner(): NotificationBannerController {
   const current = queue.current;
   const viewerUid = user?.uid;
   const suppressed = isSuppressedNotificationRoute(pathname);
-  const [actorName, setActorName] = useState<string | null>(null);
 
   useNotificationArrivals({ viewerUid, onArrived: enqueue });
 
@@ -72,24 +69,7 @@ export function useNotificationBanner(): NotificationBannerController {
   }, [clear, suppressed]);
 
   const actorUid = readActorUid(current);
-
-  useEffect(() => {
-    setActorName(null);
-    if (!actorUid) return;
-
-    let active = true;
-
-    void friendsService
-      .getPublicProfile(actorUid)
-      .then((profile) => {
-        if (active && profile) setActorName(getFriendDisplayName(profile));
-      })
-      .catch(() => undefined);
-
-    return () => {
-      active = false;
-    };
-  }, [actorUid, friendsService]);
+  const actorName = useNotificationActorName(actorUid, tr);
 
   const banner = useMemo(
     () =>

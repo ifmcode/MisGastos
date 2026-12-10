@@ -37,6 +37,7 @@ export function getSharedExpensePayerLabel(
   friends: readonly Friend[],
   viewerUid: string,
   t: Translate,
+  deletedLabel: string,
 ): string {
   if (expense.payerId === viewerUid) return t("viewerName");
 
@@ -44,6 +45,7 @@ export function getSharedExpensePayerLabel(
     friends,
     expense.payerId,
     t("friendFallback"),
+    deletedLabel,
   );
 }
 
@@ -105,6 +107,7 @@ export function getSharedExpenseParticipantFields(
           context.friends,
           participant.userId,
           context.t("friendFallback"),
+          context.deletedLabel,
         ),
     value: getParticipantShareValue(participant, expense, context),
   }));

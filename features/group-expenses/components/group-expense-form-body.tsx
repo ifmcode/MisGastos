@@ -71,6 +71,7 @@ export function GroupExpenseFormBody({
 
       <GroupExpenseParticipantsField
         members={editor.members}
+        preservedNames={editor.memberNames}
         viewerUid={values.viewerUid}
         participantIds={values.participantIds}
         disabled={submitting}
@@ -80,6 +81,7 @@ export function GroupExpenseFormBody({
 
       <GroupExpensePayerSelector
         members={editor.members}
+        preservedNames={editor.memberNames}
         viewerUid={values.viewerUid}
         payerId={values.payerId}
         errorText={errorText(errors.payerId)}
@@ -92,6 +94,7 @@ export function GroupExpenseFormBody({
         currency={values.currency}
         amountText={values.amount}
         members={editor.members}
+        preservedNames={editor.memberNames}
         viewerUid={values.viewerUid}
         participantIds={values.participantIds}
         values={values.splitValues[values.splitMode]}

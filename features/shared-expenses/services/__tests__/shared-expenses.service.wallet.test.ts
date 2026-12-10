@@ -23,6 +23,7 @@ function createService() {
   const friendsRepository = new FakeFriendsRepository();
   const linkRepository = new FakeSharedExpenseLinkRepository();
   friendsRepository.seedFriendship("user-a", "user-b");
+  friendsRepository.seedProfile("user-b", "Bea", "bea@example.com");
 
   return {
     repository,

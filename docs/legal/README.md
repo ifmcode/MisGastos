@@ -5,7 +5,7 @@ Static legal site for MisGastos, prepared for **TICKET-081** and published under
 privacy policy, terms of use, legal notice and the public account-deletion page in
 Spanish and English, plus the Play **Data safety** mapping.
 
-> **Status: published as version 1.0; legal review accepted on 09/12/2026.**
+> **Status: version 1.1 was reviewed by counsel and published on 10/12/2026. It adds the deleted-account display-name retention with the «Cuenta eliminada» tag; version 1.0 remains the previous published version.**
 > The controller is **Isaac Fernández** (persona física, NIF 44733503K). Qualified legal
 > counsel reviewed and accepted the published texts, the shared-data retention and the
 > `targetName` policy, with no text changes requested. The pages are live at
@@ -44,7 +44,7 @@ Play Console.
 | Domicilio | Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas, España |
 | Correo de contacto | ifmcode@gmail.com (privacidad, soporte y eliminación de cuenta) |
 | Jurisdicción | Legislación española y tribunales del domicilio del titular |
-| Versión y fecha | 1.0 · 08/12/2026 |
+| Versión y fecha | 1.1 · 10/12/2026 (published); 1.0 published 08/12/2026 |
 
 Decisions taken for v1.0:
 
@@ -204,10 +204,11 @@ the Play Console declarations are **not** done yet.
 5. State that deletion is available with pending 1:1 or group balances, that no
    settled-balance condition applies, that a group owner chooses a successor and the
    ownership is transferred before leaving, that the flow requires reauthentication and
-   is online-only, and that shared ledger amounts and dates are retained for the other
-   participants while the deleted user's identity is replaced with “Usuario eliminado”
-   (the free-text notes may remain as personal data). Mention that the affected
-   participant can close an orphan balance with a write-off.
+   is online-only, and that shared ledger amounts, dates and the last display name are
+   retained for the other participants under the “Cuenta eliminada” tag while the email,
+   the public profile and the discoverable identity are deleted (the free-text notes may
+   remain as personal data). Mention that the affected participant can close an orphan
+   balance with a write-off.
 6. Provide the email fallback: `ifmcode@gmail.com`.
 7. Do not claim that all data is deleted immediately if the shared-ledger retention
    remains in the policy.
@@ -322,7 +323,7 @@ info.
 | --- | --- |
 | Controller legal identity | **Individual** (persona física) |
 | Legal name, NIF, address, contact email, jurisdiction | Published: Isaac Fernández · 44733503K · Calle Pedro Marichal, 7, 35400 Arucas, Las Palmas · ifmcode@gmail.com · Spanish law |
-| Publication date | Published 08/12/2026 (v1.0) |
+| Publication date | v1.0 published 08/12/2026; v1.1 reviewed and published 10/12/2026 |
 | Age policy | **14+** |
 | Price / free / in-app purchases | Free in v1.0; future paid features require a prior text update |
 | Hosting choice | **GitHub Pages via GitHub Actions**, only `docs/legal/` |

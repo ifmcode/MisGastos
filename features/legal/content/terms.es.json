@@ -3,7 +3,7 @@
   "blocks": [
     {
       "kind": "paragraph",
-      "text": "Documento legal · Versión 1.0"
+      "text": "Documento legal · Versión 1.1"
     },
     {
       "kind": "paragraph",
@@ -11,7 +11,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.1 · Última actualización: 10/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
@@ -218,7 +218,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Los datos compartidos se conservan con tu identidad sustituida por «Usuario eliminado»; las notas libres pueden conservarse como dato personal, según la política de privacidad. Una vez completada la eliminación, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores."
+      "text": "Los datos compartidos se conservan; tu correo y tu perfil público se eliminan y tu último nombre visible se conserva para las personas que ya lo veían (amigos y miembros de tus grupos), con la etiqueta «Cuenta eliminada», para que puedan identificar el historial. Las notas libres pueden conservarse como dato personal, según la política de privacidad. Una vez completada la eliminación, no podrás iniciar sesión con esa cuenta ni recuperarla. Si te registras de nuevo con el mismo correo, será una cuenta nueva sin los datos anteriores."
     },
     {
       "kind": "heading",

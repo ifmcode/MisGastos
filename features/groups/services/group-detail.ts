@@ -37,6 +37,7 @@ export async function loadGroupDetail(
       displayName: profile?.displayName ?? null,
       email: profile?.email ?? "",
       role: uid === group.ownerId ? "owner" : "member",
+      deleted: profile === undefined,
     };
   });
 
@@ -46,7 +47,7 @@ export async function loadGroupDetail(
       ? await loadGroupInvitationItems(repository, friendsRepository, group)
       : [];
 
-  return { group, members, invitations };
+  return { group, members, memberNames: group.memberNames, invitations };
 }
 
 /** Pending invitations of one group; only the owner ever asks for them. */

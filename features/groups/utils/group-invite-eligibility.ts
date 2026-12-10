@@ -25,11 +25,13 @@ export function getGroupInviteePool(
 
   return friends.filter(
     (friend) =>
+      !friend.deleted &&
       isEligibleGroupInvitee(friend.uid, {
         viewerUid,
         memberIds,
         friendUids,
-      }) && !pendingInviteeIds.includes(friend.uid),
+      }) &&
+      !pendingInviteeIds.includes(friend.uid),
   );
 }
 

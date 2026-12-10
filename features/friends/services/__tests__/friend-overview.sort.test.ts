@@ -11,6 +11,8 @@ function friend(overrides: Partial<Friend> = {}): Friend {
     displayName: "Ada",
     email: "b@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: createdAt,
     ...overrides,
   };
@@ -24,7 +26,10 @@ function friendship(
     memberIds,
     requesterId: memberIds[0],
     recipientId: memberIds[1],
+    requesterName: null,
+    recipientName: null,
     createdAt,
+    updatedAt: createdAt,
   };
 }
 

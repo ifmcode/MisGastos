@@ -26,7 +26,10 @@ const friendship = {
   memberIds: ["user-a", "user-b"],
   requesterId: "user-a",
   recipientId: "user-b",
+  requesterName: "Ana",
+  recipientName: "Bea",
   createdAt: NOW,
+  updatedAt: NOW,
 };
 
 const request = {

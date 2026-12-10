@@ -65,12 +65,53 @@ describe("GroupsService.getGroupDetail", () => {
     const detail = await service.getGroupDetail("user-a", group.id);
 
     expect(detail.members).toEqual([
-      { uid: "user-a", displayName: "Ana", email: "user-a@example.com", role: "owner" },
-      { uid: "user-b", displayName: "Bea", email: "user-b@example.com", role: "member" },
+      {
+        uid: "user-a",
+        displayName: "Ana",
+        email: "user-a@example.com",
+        role: "owner",
+        deleted: false,
+      },
+      {
+        uid: "user-b",
+        displayName: "Bea",
+        email: "user-b@example.com",
+        role: "member",
+        deleted: false,
+      },
     ]);
     expect(detail.invitations).toHaveLength(1);
     expect(detail.invitations[0].invitee).toMatchObject({ uid: "user-c" });
     expect(friends.profileBatchCalls).toContainEqual(["user-c"]);
+  });
+
+  it("marks a member without a public profile as deleted", async () => {
+    const { repository, friends, service } = createGroupsHarness();
+    const group = repository.seedGroup({ memberIds: ["user-a", "user-z"] });
+    friends.seedProfile("user-a", "Ana", "user-a@example.com");
+
+    const detail = await service.getGroupDetail("user-a", group.id);
+
+    expect(detail.members[1]).toEqual({
+      uid: "user-z",
+      displayName: null,
+      email: "",
+      role: "member",
+      deleted: true,
+    });
+  });
+
+  it("exposes retained names of members that already left", async () => {
+    const { repository, friends, service } = createGroupsHarness();
+    const group = repository.seedGroup({
+      memberIds: ["user-a"],
+      memberNames: { "user-a": "Ana", "user-z": "Zoe" },
+    });
+    friends.seedProfile("user-a", "Ana", "user-a@example.com");
+
+    const detail = await service.getGroupDetail("user-a", group.id);
+
+    expect(detail.memberNames).toEqual({ "user-a": "Ana", "user-z": "Zoe" });
   });
 
   it("hides the invitations from a member who is not the owner", async () => {

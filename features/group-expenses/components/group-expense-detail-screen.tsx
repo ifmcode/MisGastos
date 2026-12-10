@@ -61,7 +61,7 @@ export function GroupExpenseDetailScreen() {
     expense,
     groupName: detail?.group.name ?? "",
     viewerUid: screen.viewerUid,
-    members: detail?.members ?? [],
+    detail,
     linkedMovement: screen.linkedMovement,
     locale,
     tr,

@@ -60,3 +60,25 @@ export async function loadProfilesByUid(
 
   return toProfileMap(profiles);
 }
+
+/**
+ * TICKET-091: a deleted account keeps the friendship but loses its public
+ * profile, so it cannot answer or pay an invitation. One batched read covers the
+ * whole invite list. The `groupInvitations` create rule cannot repeat it: a full
+ * batch is 19 creates and each already spends one friendship read, so a per
+ * invitation `publicProfiles` read would exceed the rules document-read budget.
+ * The accepted gap is that a hand-crafted invitation can still be written to a
+ * deleted account; the service and the picker refuse it first.
+ */
+export async function assertInviteesHaveLiveProfiles(
+  friendsRepository: IFriendsRepository,
+  inviteeIds: readonly string[],
+): Promise<void> {
+  const profiles = await loadProfilesByUid(friendsRepository, inviteeIds);
+
+  for (const inviteeId of inviteeIds) {
+    if (!profiles.has(inviteeId.trim())) {
+      throw new GroupOperationError("FRIEND_DELETED");
+    }
+  }
+}

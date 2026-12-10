@@ -42,20 +42,18 @@ describe("AccountDeletionService.deleteAccount stage failures", () => {
     );
   });
 
-  it("wraps an activity anonymization failure before leaving", async () => {
+  it("leaves a shared group without touching the retained activity names", async () => {
     const harness = createAccountDeletionHarness();
     const { shared } = seedAccountDeletionGroups(harness);
-    const cause = new Error("denied");
-    harness.repository.failures.set("anonymizeGroupActivity", cause);
 
-    await expect(harness.service.deleteAccount(CREDENTIALS)).rejects.toMatchObject({
-      code: "DELETE_FAILED",
-      step: "anonymize-activity",
-      cause,
-    });
-    expect(harness.calls).not.toContain(
+    await harness.service.deleteAccount(CREDENTIALS);
+
+    expect(harness.calls).toContain(
       `groups.leaveGroupForDeletion:user-a:${shared}`,
     );
+    expect(
+      harness.calls.some((call) => call.startsWith("repository.anonymize")),
+    ).toBe(false);
   });
 
   it("wraps a group leave failure", async () => {

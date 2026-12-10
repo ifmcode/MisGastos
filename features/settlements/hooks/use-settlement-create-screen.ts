@@ -4,9 +4,10 @@ import { useCallback, useMemo } from "react";
 import { useCategories } from "@/features/categories/hooks/use-categories";
 import { useFriendsOverview } from "@/features/friends/hooks/use-friends-overview";
 import { findFriendByUid } from "@/features/friends/utils/friend-detail";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useWallets } from "@/features/wallets/hooks/use-wallets";
 import { useAuth } from "@/hooks/use-auth";
+import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 import { getTodayIsoDate } from "@/shared/utils/date";
 
 import type { SettlementInput } from "../types/settlement.types";
@@ -40,6 +41,7 @@ export function useSettlementCreateScreen({
 }: UseSettlementCreateScreenOptions): SettlementCreateScreenController {
   const router = useRouter();
   const { user } = useAuth();
+  const { tr } = useScopedTranslation("friends");
   const viewerUid = user?.uid ?? "";
   const overview = useFriendsOverview({ viewerUid: user?.uid });
   const walletsState = useWallets();
@@ -108,7 +110,13 @@ export function useSettlementCreateScreen({
 
   return {
     status,
-    friendName: friend ? getFriendDisplayName(friend) : "",
+    friendName: friend
+      ? getFriendDisplayLabel(
+          friend,
+          tr("friends.deletedUser"),
+          friend.preservedName,
+        )
+      : "",
     options,
     selectedOption: step.selectedOption,
     initialValues,

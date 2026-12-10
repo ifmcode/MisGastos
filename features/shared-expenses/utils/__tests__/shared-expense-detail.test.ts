@@ -24,6 +24,8 @@ function buildFriend(overrides: Partial<Friend> = {}): Friend {
     displayName: "Bea",
     email: "bea@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-11-01T10:00:00.000Z",
     ...overrides,
   };
@@ -43,6 +45,7 @@ function buildContext(
   return {
     viewerUid: "user-a",
     friends: [buildFriend()],
+    deletedLabel: "deletedUser",
     formatCurrency,
     formatDate,
     formatDateTime,
@@ -76,8 +79,15 @@ describe("getSharedExpenseDetailSummary", () => {
 
 describe("getSharedExpensePayerLabel", () => {
   it("labels the viewer as the payer", () => {
-    expect(getSharedExpensePayerLabel(buildSharedExpense({}), [], "user-a", t))
-      .toBe("viewerName");
+    expect(
+      getSharedExpensePayerLabel(
+        buildSharedExpense({}),
+        [],
+        "user-a",
+        t,
+        "deletedUser",
+      ),
+    ).toBe("viewerName");
   });
 
   it("resolves the friend name of the payer", () => {
@@ -87,6 +97,7 @@ describe("getSharedExpensePayerLabel", () => {
         [buildFriend()],
         "user-a",
         t,
+        "deletedUser",
       ),
     ).toBe("Bea");
   });
@@ -98,6 +109,7 @@ describe("getSharedExpensePayerLabel", () => {
         [],
         "user-a",
         t,
+        "deletedUser",
       ),
     ).toBe("friendFallback");
   });

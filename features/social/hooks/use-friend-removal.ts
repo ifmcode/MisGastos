@@ -3,7 +3,7 @@ import { useCallback } from "react";
 
 import { useFriendActions } from "@/features/friends/hooks/use-friend-actions";
 import type { Friend } from "@/features/friends/types/friend.types";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import {
   useConfirmDialog,
   type UseConfirmDialogResult,
@@ -64,7 +64,11 @@ export function useFriendRemoval({
     open({
       title: t("removeDialog.title"),
       message: t("removeDialog.message", {
-        name: getFriendDisplayName(friend),
+        name: getFriendDisplayLabel(
+          friend,
+          t("friends.deletedUser"),
+          friend.preservedName,
+        ),
       }),
       confirmLabel: t("removeDialog.confirm"),
       cancelLabel: t("removeDialog.cancel"),

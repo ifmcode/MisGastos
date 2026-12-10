@@ -23,6 +23,8 @@ import { buildGroupSettlementDetailFields } from "./group-settlement-detail-fiel
 export interface UseGroupSettlementDetailViewOptions {
   settlement: GroupSettlement | null;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   groupName: string;
   viewerUid: string;
   /** Resolved name of the creditor's income wallet, or null. */
@@ -48,6 +50,7 @@ export interface GroupSettlementDetailView {
 export function useGroupSettlementDetailView({
   settlement,
   members,
+  preservedNames,
   groupName,
   viewerUid,
   walletName,
@@ -81,6 +84,8 @@ export function useGroupSettlementDetailView({
         viewerUid,
         viewerLabel: tr("groupExpenses:viewerName"),
         fallback: tr("groupExpenses:memberFallback"),
+        deletedMember: tr("groupExpenses:deletedMember"),
+        preservedNames,
       });
 
     return {
@@ -97,6 +102,7 @@ export function useGroupSettlementDetailView({
       },
       fields: buildGroupSettlementDetailFields(settlement, {
         members,
+        preservedNames,
         groupName,
         viewerUid,
         walletName,
@@ -114,6 +120,7 @@ export function useGroupSettlementDetailView({
     locale,
     members,
     pending,
+    preservedNames,
     settlement,
     tr,
     viewerUid,

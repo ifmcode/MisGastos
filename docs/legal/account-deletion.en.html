@@ -33,10 +33,10 @@
   <main id="content">
     <article>
       <header class="doc-header">
-        <p class="eyebrow">Android V1 · Version 1.0</p>
+        <p class="eyebrow">Android V1 · Version 1.1</p>
         <h1>Delete your account</h1>
         <p class="lede">This page explains how to permanently delete your MisGastos account, what is deleted, what is retained because it affects other people and how to close a debt whose counterparty no longer exists.</p>
-        <p class="meta">Version: 1.0 · Last updated: 8 December 2026 · Language: English translation (the Spanish version is binding)</p>
+        <p class="meta">Version: 1.1 · Last updated: 10 December 2026 · Language: English translation (the Spanish version is binding)</p>
       </header>
 
       <div class="callout callout--warning">
@@ -54,7 +54,7 @@
           <li><strong>You do not need to settle your debts</strong> to delete the account. Financial obligations with other participants do not disappear because you delete your account.</li>
           <li>If you own a group with other members, you choose a successor before deleting; ownership is transferred and then you leave the group.</li>
           <li>You must reauthenticate with your password or Google and be online; the flow does not work offline or with pending changes.</li>
-          <li>Your account, personal data, local data and push token are deleted. Shared-ledger amounts and dates are retained for the other participants and your identity is replaced with “Usuario eliminado”.</li>
+          <li>Your account, personal data, local data and push token are deleted. Shared-ledger amounts, dates and your last display name are retained for the other participants with the “Cuenta eliminada” tag; your email and public profile are deleted.</li>
           <li>The affected participant can close the outstanding balance with <strong>Cerrar saldo</strong>, which records the write-off without moving money.</li>
           <li>If you cannot use the app, you can request deletion by email at <a href="mailto:ifmcode@gmail.com">ifmcode@gmail.com</a>.</li>
         </ul>
@@ -77,14 +77,14 @@
       <section aria-labelledby="settled">
         <h2 id="settled">2. You can delete with outstanding debts</h2>
         <p>You can request deletion at any time from <strong>Settings → Delete account</strong> or through the external procedure on this page. Deletion is <strong>not conditioned</strong> on your friend or group balances being settled.</p>
-        <p>Financial obligations you may have with other participants do not disappear because you delete your account. Amounts and dates remain in the shared ledger and your identity is replaced with “Usuario eliminado”; the affected participant can close that balance with <strong>Cerrar saldo</strong>, which records the write-off without moving money.</p>
+        <p>Financial obligations you may have with other participants do not disappear because you delete your account. Amounts, dates and your last display name remain in the shared ledger with the “Cuenta eliminada” tag; your email and public profile are deleted. The affected participant can close that balance with <strong>Cerrar saldo</strong>, which records the write-off without moving money.</p>
         <p>Currencies are not converted and one currency is not offset against another. Each outstanding debt keeps its currency and amount.</p>
       </section>
 
       <section aria-labelledby="groups">
         <h2 id="groups">3. Group ownership</h2>
         <p>If you own a group with other members, the app asks you to choose a <strong>successor</strong> before deleting. Ownership is transferred to that person and then you leave the group, so no group is left without an owner.</p>
-        <p>A group where you are the only member is deleted as part of the account deletion. In groups you do not own, your shared records are retained and your identity is replaced with “Usuario eliminado”.</p>
+        <p>A group where you are the only member is deleted as part of the account deletion. In groups you do not own, your shared records are retained with your last display name and the “Cuenta eliminada” tag; your email and public profile are deleted.</p>
       </section>
 
       <section aria-labelledby="reauth">
@@ -106,7 +106,7 @@
           <li>Revoke the device's push token so notices stop.</li>
           <li>Cancel or delete pending friend requests, group invitations and join requests.</li>
           <li>Transfer ownership to the chosen successor, leave the groups or delete the groups where you are the only member.</li>
-          <li>Retain the shared-ledger entries that also belong to other people and replace your identity with “Usuario eliminado”; free-text notes may still contain personal data and are retained as personal data.</li>
+          <li>Retain the shared-ledger entries that also belong to other people, together with your last display name and the “Cuenta eliminada” tag; your email and public profile are deleted. Free-text notes may still contain personal data and are retained as personal data.</li>
           <li>Delete your personal collections: wallets, movements, transfers, categories, profile, public profile, notifications and device tokens.</li>
           <li>Delete the Firebase Authentication user.</li>
           <li>Delete the local SQLite database, queue, conflicts and AsyncStorage preferences, and return to the sign-in screen.</li>
@@ -119,11 +119,11 @@
         <p>If you have participated in shared expenses, settlements, groups, group expenses or group settlements, some of those records also belong to other people. The policy is:</p>
         <ul>
           <li><strong>Amounts, dates and other shared-ledger data are retained</strong> because the other participants need them to keep their balances and history.</li>
-          <li><strong>Your profile, public profile, display name and discoverable identity are deleted.</strong> You will appear as <strong>“Usuario eliminado”</strong>.</li>
-          <li><strong>Name snapshots in group activity and friend references are reviewed</strong> so they do not expose your identity.</li>
+          <li><strong>Your profile, public profile, email and discoverable identity are deleted.</strong> You will not appear in searches.</li>
+          <li><strong>Only your last display name is retained</strong> for the people who already had you as a friend or shared a group with you, next to the <strong>“Cuenta eliminada” tag</strong>, so they can identify the shared history; your email and public profile are not retained.</li>
           <li>Free-text descriptions and notes you entered may contain your name or other personal data. They are retained as <strong>personal data</strong>, are not presented as anonymous and are not automatically rewritten, so the economic record other people see is not altered.</li>
         </ul>
-        <p>The identifier kept in the shared ledger is a pseudonymous reference: it does not resolve to your profile or your account. Retention is limited to keeping the other participants' history and balances and to formulating, exercising or defending claims; we review its necessity and keep it limited to that purpose. The affected participant can close the outstanding balance with <strong>Cerrar saldo</strong>, without moving money.</p>
+        <p>The identifier kept in the shared ledger is a pseudonymous reference: it does not resolve to your profile or your account. Retention is limited to keeping the other participants' history and balances and to formulating, exercising or defending claims; we review its necessity and keep it limited to that purpose. The retained name is not used for searches or new interactions. The affected participant can close the outstanding balance with <strong>Cerrar saldo</strong>, without moving money.</p>
       </section>
 
       <section aria-labelledby="after">

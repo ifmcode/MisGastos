@@ -11,6 +11,7 @@ import {
   deleteFriendshipOperation,
   getFriendshipOperation,
   getFriendshipsOperation,
+  syncFriendshipNamesOperation,
 } from "./friends-friendship.operations";
 import {
   ensurePublicProfileOperation,
@@ -73,6 +74,10 @@ export class FirebaseFriendsRepository implements IFriendsRepository {
 
   getFriendships(uid: string): Promise<Friendship[]> {
     return getFriendshipsOperation(uid);
+  }
+
+  syncFriendshipNames(uid: string, displayName: string | null): Promise<void> {
+    return syncFriendshipNamesOperation(uid, displayName);
   }
 
   acceptFriendRequest(

@@ -67,6 +67,7 @@ export function GroupSettlementScreen(props: GroupSettlementScreenProps) {
           debts={screen.debts}
           orphanDebts={screen.orphanDebts}
           members={screen.detail?.members ?? []}
+          preservedNames={screen.detail?.memberNames ?? {}}
           viewerUid={screen.viewerUid}
           simplifyDebts={screen.simplifyDebts}
           writeOffBusy={screen.writeOff.busy}

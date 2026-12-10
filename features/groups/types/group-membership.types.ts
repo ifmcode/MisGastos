@@ -9,12 +9,19 @@ export interface GroupMember {
   displayName: string | null;
   email: string;
   role: GroupMemberRole;
+  /** True when the public profile is gone (deleted account). */
+  deleted: boolean;
 }
 
 /** Group plus its member-resolved detail, used by the detail screen. */
 export interface GroupDetail {
   group: Group;
   members: GroupMember[];
+  /**
+   * TICKET-092: retained names, including former members that are no longer in
+   * `memberIds`. Activity and timeline helpers resolve a missing member here.
+   */
+  memberNames: Record<string, string>;
   invitations: GroupInvitationItem[];
 }
 

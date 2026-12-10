@@ -19,6 +19,7 @@
     "friendExpense": "Gasto con amigo",
     "friendExpenseHint": "Reparte un gasto con uno de tus amigos aceptados.",
     "friendExpenseNoFriendsHint": "Añade un amigo en la pestaña Social para poder compartir gastos.",
+    "friendExpenseUnavailableHint": "Tus amigos han eliminado su cuenta; no puedes crear un gasto compartido.",
     "groupExpense": "Gasto de grupo",
     "groupExpenseHint": "Registra un gasto y repártelo entre los miembros de un grupo.",
     "groupExpenseNoGroupsHint": "Crea un grupo en Social para poder registrar gastos de grupo."

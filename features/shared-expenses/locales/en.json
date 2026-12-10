@@ -162,6 +162,7 @@
     "EXPENSE_NOT_FOUND": "This expense no longer exists.",
     "NOT_PARTICIPANT": "You do not take part in this expense.",
     "NOT_FRIEND": "You can only share expenses with accepted friends.",
+    "FRIEND_DELETED": "The other person has deleted their account; you cannot create a new expense with them.",
     "ALREADY_DELETED": "This expense has already been deleted.",
     "INSUFFICIENT_BALANCE": "The wallet does not have enough balance for this expense.",
     "WALLET_NOT_FOUND": "The selected wallet no longer exists.",

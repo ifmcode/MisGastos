@@ -84,6 +84,7 @@ export function GroupDetailsModal({
 
           <GroupDetailsMembers
             members={members}
+            memberNames={detail?.memberNames ?? {}}
             isOwner={isOwner}
             busy={busy}
             memberActions={memberActions}

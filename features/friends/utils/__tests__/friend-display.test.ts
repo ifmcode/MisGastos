@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 
 import {
+  getFriendDisplayLabel,
   getFriendDisplayName,
   getFriendRelationNoteKey,
   isMissingFriendProfile,
@@ -34,13 +35,82 @@ describe("getFriendDisplayName", () => {
     ).toBe("ana@example.com");
   });
 
-  it("falls back to the uid when there is no public profile", () => {
+  it("never falls back to the uid when there is no public profile", () => {
     expect(
       getFriendDisplayName({ uid: "user-a", displayName: null, email: "" }),
-    ).toBe("user-a");
+    ).toBe("");
     expect(
       getFriendDisplayName({ uid: "user-a", displayName: "  ", email: " " }),
-    ).toBe("user-a");
+    ).toBe("");
+  });
+});
+
+describe("getFriendDisplayLabel", () => {
+  it("returns the deleted label when the public profile is missing", () => {
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: null, email: "" },
+        "Cuenta eliminada",
+      ),
+    ).toBe("Cuenta eliminada");
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: "  ", email: " " },
+        "Cuenta eliminada",
+      ),
+    ).toBe("Cuenta eliminada");
+  });
+
+  it("prefers the preserved name of a deleted account", () => {
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: null, email: "" },
+        "Cuenta eliminada",
+        "  Ana  ",
+      ),
+    ).toBe("Ana");
+  });
+
+  it("falls back to the deleted label when the preserved name is blank", () => {
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: null, email: "" },
+        "Cuenta eliminada",
+        "   ",
+      ),
+    ).toBe("Cuenta eliminada");
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: null, email: "" },
+        "Cuenta eliminada",
+        null,
+      ),
+    ).toBe("Cuenta eliminada");
+  });
+
+  it("returns the normal name when the profile exists", () => {
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: "Ana", email: "ana@example.com" },
+        "Cuenta eliminada",
+      ),
+    ).toBe("Ana");
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: null, email: "ana@example.com" },
+        "Cuenta eliminada",
+      ),
+    ).toBe("ana@example.com");
+  });
+
+  it("ignores the preserved name while the profile is live", () => {
+    expect(
+      getFriendDisplayLabel(
+        { uid: "user-a", displayName: "Ana", email: "ana@example.com" },
+        "Cuenta eliminada",
+        "Nombre antiguo",
+      ),
+    ).toBe("Ana");
   });
 });
 

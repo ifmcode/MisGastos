@@ -78,6 +78,7 @@ export function GroupDetailContent({
       <GroupBalancesSection
         balances={balances.balances}
         members={detail.members}
+        preservedNames={detail.memberNames}
         viewerUid={viewerUid}
         loading={balances.loading}
         error={balances.error}
@@ -90,6 +91,7 @@ export function GroupDetailContent({
         settlements={settlements.settlements}
         activities={activity.items}
         members={detail.members}
+        preservedNames={detail.memberNames}
         viewerUid={viewerUid}
         loading={expenses.loading || settlements.loading || activity.loading}
         error={expenses.error ?? settlements.error ?? activity.error}

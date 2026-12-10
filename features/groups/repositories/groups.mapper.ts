@@ -11,6 +11,7 @@ import { createGroupInvitationId, groupIdBelongsToOwner, readGroupDocumentOwner 
 import {
   readDescription,
   readJoinCode,
+  readMemberNames,
   readSimplifyDebts,
   readStatus,
   readStringList,
@@ -52,6 +53,7 @@ export function mapGroupDocument(
   const updatedAt = readText(data.updatedAt);
   const joinCode = readJoinCode(data.joinCode);
   const simplifyDebts = readSimplifyDebts(data.simplifyDebts);
+  const memberNames = readMemberNames(data.memberNames);
 
   if (groupId.length === 0 || ownerId.length === 0) return null;
   // The id prefix always belongs to the immutable creator, never to a promoted
@@ -77,6 +79,7 @@ export function mapGroupDocument(
     defaultCurrency: currency,
     joinCode,
     simplifyDebts,
+    memberNames,
     createdAt,
     updatedAt,
   };

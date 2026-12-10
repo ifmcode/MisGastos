@@ -9,6 +9,8 @@ export const friends: Friend[] = [
     displayName: "Ana",
     email: "ana@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-01-01",
   },
 ];

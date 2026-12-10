@@ -7,6 +7,7 @@ import {
   mockCollection,
   mockDeleteDoc,
   mockDoc,
+  mockGetDoc,
   mockGetDocs,
   mockQuery,
   mockWhere,
@@ -17,6 +18,7 @@ import {
   deleteAppliedMutationsOperation,
   deleteCategoriesOperation,
   deleteDocumentsWhereOperation,
+  deleteEmailIndexOperation,
   deleteNotificationsOperation,
   deletePublicProfileOperation,
   deleteTransactionsOperation,
@@ -120,6 +122,66 @@ describe("deletePublicProfileOperation", () => {
     await expect(deletePublicProfileOperation("user-1")).rejects.toThrow(
       "denied",
     );
+  });
+});
+
+describe("deleteEmailIndexOperation", () => {
+  function existingIndex(uid: string) {
+    return { exists: () => true, data: () => ({ uid }) };
+  }
+
+  it("deletes the deterministic document with the normalized email", async () => {
+    mockGetDoc.mockResolvedValue(existingIndex("user-1"));
+
+    await deleteEmailIndexOperation("user-1", "  Ada@Example.COM ");
+
+    expect(mockDoc).toHaveBeenCalledWith({}, "emailIndex", "ada@example.com");
+    expect(mockGetDoc).toHaveBeenCalledTimes(1);
+    expect(mockDeleteDoc).toHaveBeenCalledWith(
+      expect.objectContaining({ path: "emailIndex/ada@example.com" }),
+    );
+  });
+
+  it("reads and writes nothing when the email is empty", async () => {
+    await deleteEmailIndexOperation("user-1", "   ");
+
+    expect(mockGetDoc).not.toHaveBeenCalled();
+    expect(mockDeleteDoc).not.toHaveBeenCalled();
+  });
+
+  it("skips a missing document", async () => {
+    await deleteEmailIndexOperation("user-1", "ada@example.com");
+
+    expect(mockGetDoc).toHaveBeenCalledTimes(1);
+    expect(mockDeleteDoc).not.toHaveBeenCalled();
+  });
+
+  it("skips an index owned by another uid", async () => {
+    mockGetDoc.mockResolvedValue(existingIndex("user-2"));
+
+    await deleteEmailIndexOperation("user-1", "ada@example.com");
+
+    expect(mockDeleteDoc).not.toHaveBeenCalled();
+  });
+
+  it("ignores a not-found race while deleting", async () => {
+    mockGetDoc.mockResolvedValue(existingIndex("user-1"));
+    mockDeleteDoc.mockRejectedValue(
+      Object.assign(new Error("not-found"), { code: "not-found" }),
+    );
+
+    await expect(
+      deleteEmailIndexOperation("user-1", "ada@example.com"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("propagates any other failure", async () => {
+    mockGetDoc.mockResolvedValue(existingIndex("user-1"));
+    mockDeleteDoc.mockRejectedValue(new Error("denied"));
+
+    await expect(
+      deleteEmailIndexOperation("user-1", "ada@example.com"),
+    ).rejects.toThrow("denied");
   });
 });
 

@@ -127,6 +127,7 @@ describe("GroupsService.getGroupDetail join queue", () => {
     expect(Object.keys(detail).sort()).toEqual([
       "group",
       "invitations",
+      "memberNames",
       "members",
     ]);
   });

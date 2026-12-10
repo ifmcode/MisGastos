@@ -176,6 +176,11 @@ export class CachedFriendsRepository implements IFriendsRepository {
     }
   }
 
+  /** TICKET-092: name snapshots only exist server-side; failures stay silent. */
+  syncFriendshipNames(uid: string, displayName: string | null): Promise<void> {
+    return this.remote.syncFriendshipNames(uid, displayName);
+  }
+
   async acceptFriendRequest(
     viewerUid: string,
     requestId: string,

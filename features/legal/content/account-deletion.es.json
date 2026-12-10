@@ -3,7 +3,7 @@
   "blocks": [
     {
       "kind": "paragraph",
-      "text": "Android V1 · Versión 1.0"
+      "text": "Android V1 · Versión 1.1"
     },
     {
       "kind": "paragraph",
@@ -11,7 +11,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Versión: 1.0 · Última actualización: 08/12/2026 · Idioma: español (versión vinculante)"
+      "text": "Versión: 1.1 · Última actualización: 10/12/2026 · Idioma: español (versión vinculante)"
     },
     {
       "kind": "paragraph",
@@ -33,7 +33,7 @@
         "No necesitas liquidar tus deudas para eliminar la cuenta. Las obligaciones económicas con otros participantes no desaparecen por borrar tu cuenta.",
         "Si eres propietario de un grupo con más miembros, eliges un sucesor antes de borrar; la propiedad se transfiere y después sales del grupo.",
         "Debes volver a autenticarte con contraseña o Google y tener conexión; el flujo no funciona sin conexión ni con cambios pendientes.",
-        "Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes y fechas del libro compartido se conservan para los demás participantes y tu identidad se sustituye por «Usuario eliminado».",
+        "Se borran tu cuenta, tus datos personales, tus datos locales y tu token push. Los importes, fechas y tu último nombre visible del libro compartido se conservan para los demás participantes, con la etiqueta «Cuenta eliminada»; tu correo y tu perfil público se eliminan.",
         "El participante afectado puede cerrar el saldo pendiente con Cerrar saldo, que registra la condonación sin mover dinero.",
         "Si no puedes usar la app, puedes solicitar la eliminación por correo a ifmcode@gmail.com."
       ]
@@ -70,7 +70,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Las obligaciones económicas que puedas tener con otros participantes no desaparecen por eliminar tu cuenta. Los importes y fechas se conservan en el libro compartido y tu identidad se sustituye por «Usuario eliminado»; el participante afectado puede cerrar ese saldo con Cerrar saldo, que registra la condonación sin mover dinero."
+      "text": "Las obligaciones económicas que puedas tener con otros participantes no desaparecen por eliminar tu cuenta. Los importes, fechas y tu último nombre visible se conservan en el libro compartido con la etiqueta «Cuenta eliminada»; tu correo y tu perfil público se eliminan; el participante afectado puede cerrar ese saldo con Cerrar saldo, que registra la condonación sin mover dinero."
     },
     {
       "kind": "paragraph",
@@ -87,7 +87,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Un grupo del que eres el único miembro se elimina como parte del borrado de la cuenta. En los grupos de los que no eres propietario, tus registros compartidos se conservan y tu identidad se sustituye por «Usuario eliminado»."
+      "text": "Un grupo del que eres el único miembro se elimina como parte del borrado de la cuenta. En los grupos de los que no eres propietario, tus registros compartidos se conservan con tu último nombre visible y la etiqueta «Cuenta eliminada»; tu correo y tu perfil público se eliminan."
     },
     {
       "kind": "heading",
@@ -130,7 +130,7 @@
         "Revocar el token push del dispositivo para dejar de recibir avisos.",
         "Cancelar o eliminar las solicitudes de amistad, invitaciones de grupo y solicitudes para unirse que estén pendientes.",
         "Transferir la propiedad al sucesor elegido, salir de los grupos o eliminar los grupos en los que eres el único miembro.",
-        "Conservar las entradas del libro compartido que también pertenecen a otras personas y sustituir tu identidad por «Usuario eliminado»; las notas libres pueden seguir conteniendo datos personales y se conservan como dato personal retenido.",
+        "Conservar las entradas del libro compartido que también pertenecen a otras personas, junto con tu último nombre visible y la etiqueta «Cuenta eliminada»; tu correo y tu perfil público se borran. Las notas libres pueden seguir conteniendo datos personales y se conservan como dato personal retenido.",
         "Borrar tus colecciones personales: carteras, movimientos, transferencias, categorías, perfil, perfil público, notificaciones y tokens de dispositivo.",
         "Borrar el usuario de Firebase Authentication.",
         "Borrar la base de datos local SQLite, la cola, los conflictos y las preferencias de AsyncStorage, y volver a la pantalla de inicio de sesión."
@@ -153,14 +153,14 @@
       "kind": "list",
       "items": [
         "Se conservan los importes, fechas y demás datos del libro compartido que necesitan los otros participantes para mantener sus saldos y su historial.",
-        "Se eliminan tu perfil, tu perfil público, tu nombre visible y tu identidad descubrible. Aparecerás como «Usuario eliminado».",
-        "Se revisan las instantáneas de nombre en la actividad de grupo y las referencias de amistad para que no expongan tu identidad.",
+        "Se eliminan tu perfil, tu perfil público, tu correo y tu identidad descubrible. No aparecerás en las búsquedas.",
+        "Se conserva únicamente tu último nombre visible para las personas que ya te tenían agregado o compartían un grupo contigo, junto a la etiqueta «Cuenta eliminada», para que puedan identificar el historial compartido; no se conserva tu correo ni tu perfil público.",
         "Las descripciones y notas de texto libre que hayas introducido pueden contener tu nombre u otros datos personales. Se conservan como dato personal retenido, no se presentan como anónimas y no se reescriben automáticamente para no alterar el registro económico que ven los demás."
       ]
     },
     {
       "kind": "paragraph",
-      "text": "El identificador que queda en el libro compartido es una referencia seudónima: no resuelve a tu perfil ni a tu cuenta. La conservación se limita a mantener el historial y los saldos de los demás participantes y a formular, ejercer o defender reclamaciones; revisamos su necesidad y la limitamos a esa finalidad. El participante afectado puede cerrar el saldo pendiente con Cerrar saldo, sin mover dinero."
+      "text": "El identificador que queda en el libro compartido es una referencia seudónima: no resuelve a tu perfil ni a tu cuenta. La conservación se limita a mantener el historial y los saldos de los demás participantes y a formular, ejercer o defender reclamaciones; revisamos su necesidad y la limitamos a esa finalidad. El nombre conservado no se usa para búsquedas ni para nuevas interacciones. El participante afectado puede cerrar el saldo pendiente con Cerrar saldo, sin mover dinero."
     },
     {
       "kind": "heading",

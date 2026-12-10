@@ -36,13 +36,21 @@ export interface FriendRequest {
   updatedAt: string;
 }
 
-/** Accepted relationship; the single source of truth after an accept. */
+/**
+ * Accepted relationship; the single source of truth after an accept.
+ * TICKET-092: each member keeps the last visible display name they published,
+ * only for the other member of the pair and never the email. Legacy documents
+ * map a missing key to `null` and a missing `updatedAt` to `createdAt`.
+ */
 export interface Friendship {
   id: string;
   memberIds: string[];
   requesterId: string;
   recipientId: string;
+  requesterName: string | null;
+  recipientName: string | null;
   createdAt: string;
+  updatedAt: string;
 }
 
 export interface Friend {
@@ -51,6 +59,13 @@ export interface Friend {
   email: string;
   /** Per-currency nets, EUR first. Empty means the pair is settled. */
   balances: FriendBalance[];
+  /** True when the public profile is gone (deleted account). */
+  deleted: boolean;
+  /**
+   * TICKET-092: last name captured on the friendship for a deleted account.
+   * The live profile always wins; this only feeds the deleted label.
+   */
+  preservedName: string | null;
   /** Creation date of the friendship. */
   since: string;
 }
@@ -66,6 +81,8 @@ export type FriendRequestDirection = "incoming" | "outgoing";
 export interface FriendRequestItem {
   requestId: string;
   profile: FriendProfile;
+  /** True when the public profile is gone (deleted account). */
+  deleted: boolean;
   status: FriendRequestStatus;
   createdAt: string;
   updatedAt: string;

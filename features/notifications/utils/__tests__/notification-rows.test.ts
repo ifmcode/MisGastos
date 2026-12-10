@@ -71,6 +71,44 @@ describe("buildNotificationRow", () => {
     ]);
   });
 
+  it("uses the retained name of a deleted friend", () => {
+    const row = buildNotificationRow(buildNotification(), {
+      ...context,
+      friends: [
+        {
+          uid: "user-a",
+          displayName: null,
+          email: "",
+          balances: [],
+          deleted: true,
+          preservedName: "Ana",
+          since: "2026-01-01",
+        },
+      ],
+    });
+
+    expect(row.title).toContain("Ana");
+  });
+
+  it("keeps the deleted label when no name was retained", () => {
+    const row = buildNotificationRow(buildNotification(), {
+      ...context,
+      friends: [
+        {
+          uid: "user-a",
+          displayName: null,
+          email: "",
+          balances: [],
+          deleted: true,
+          preservedName: null,
+          since: "2026-01-01",
+        },
+      ],
+    });
+
+    expect(row.title).toContain("friends:friends.deletedUser");
+  });
+
   it("keeps the unread marker on a viewed row", () => {
     const row = buildNotificationRow(
       buildNotification({ seenAt: "2026-11-17T10:05:00.000Z" }),

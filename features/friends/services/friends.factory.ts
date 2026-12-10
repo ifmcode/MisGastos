@@ -1,5 +1,7 @@
 import { isOfflineFirstEnabled } from "@/shared/lib/local-db/offline-first.flag";
 
+import { FirebaseGroupsRepository } from "@/features/groups/repositories/firebase-groups.repository";
+
 import { CachedFriendsRepository } from "../repositories/cached-friends.repository";
 import { FirebaseFriendsRepository } from "../repositories/firebase-friends.repository";
 import { getFriendLedgerRepository } from "../repositories/friend-ledger.factory";
@@ -16,6 +18,8 @@ export function getFriendsService(): FriendsService {
     friendsServiceInstance = new FriendsService(
       repository,
       getFriendLedgerRepository(),
+      // TICKET-092: the profile sync also refreshes the group name snapshots.
+      new FirebaseGroupsRepository(),
     );
   }
 

@@ -49,6 +49,7 @@ export function buildSharedExpenseDetailFields(
           context.friends,
           expense.createdBy,
           t("friendFallback"),
+          context.deletedLabel,
         );
 
   return [
@@ -79,6 +80,7 @@ export function buildSharedExpenseDetailFields(
         context.friends,
         context.viewerUid,
         t,
+        context.deletedLabel,
       ),
     },
     {

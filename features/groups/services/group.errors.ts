@@ -28,6 +28,7 @@ export type GroupOperationCode =
   | "INVITATION_NOT_PENDING"
   | "ALREADY_MEMBER"
   | "NOT_FRIEND"
+  | "FRIEND_DELETED"
   | "NO_INVITEES"
   | "MEMBER_NOT_FOUND"
   | "CANNOT_REMOVE_OWNER"

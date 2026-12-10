@@ -26,6 +26,8 @@ export interface GroupExpenseSplitSectionProps {
   currency: CurrencyCode;
   amountText: string;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   /** Selected participants only: they are the rows of every non-equal mode. */
   participantIds: readonly string[];
@@ -43,6 +45,7 @@ export function GroupExpenseSplitSection({
   currency,
   amountText,
   members,
+  preservedNames,
   viewerUid,
   participantIds,
   values,
@@ -61,6 +64,8 @@ export function GroupExpenseSplitSection({
       viewerUid,
       viewerLabel: t("viewerName"),
       fallback: t("memberFallback"),
+      deletedMember: t("deletedMember"),
+      preservedNames,
     }),
   }));
   const suffix =

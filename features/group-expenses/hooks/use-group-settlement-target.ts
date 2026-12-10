@@ -112,6 +112,8 @@ export function useGroupSettlementTarget({
     viewerUid,
     viewerLabel: t("viewerName"),
     fallback: t("memberFallback"),
+    deletedMember: t("deletedMember"),
+    preservedNames: detail?.memberNames,
   };
   const members = detail?.members ?? [];
 

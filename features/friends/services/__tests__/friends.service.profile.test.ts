@@ -2,16 +2,35 @@ import { describe, expect, it } from "@jest/globals";
 
 import { FriendValidationError } from "../friend.errors";
 import { FriendsService } from "../friends.service";
+import type { IProfileNameSyncPort } from "../profile-name-sync.port";
 import {
   FakeFriendLedgerRepository,
   FakeFriendsRepository,
 } from "./friends-service.fakes";
 
+class FakeProfileNameSync implements IProfileNameSyncPort {
+  readonly calls: Array<{ uid: string; displayName: string | null }> = [];
+  failure: Error | null = null;
+
+  async syncMemberNames(
+    uid: string,
+    displayName: string | null,
+  ): Promise<void> {
+    this.calls.push({ uid, displayName });
+    if (this.failure) throw this.failure;
+  }
+}
+
 function createService() {
   const repository = new FakeFriendsRepository();
   const ledger = new FakeFriendLedgerRepository();
+  const profileNames = new FakeProfileNameSync();
 
-  return { repository, service: new FriendsService(repository, ledger) };
+  return {
+    repository,
+    profileNames,
+    service: new FriendsService(repository, ledger, profileNames),
+  };
 }
 
 describe("FriendsService.ensurePublicProfile", () => {
@@ -77,6 +96,37 @@ describe("FriendsService.ensurePublicProfile", () => {
         email: "ada@example.com",
       }),
     ).rejects.toBe(failure);
+  });
+
+  it("refreshes the friendship and group name snapshots", async () => {
+    const { profileNames, repository, service } = createService();
+
+    await service.ensurePublicProfile({
+      uid: "user-1",
+      displayName: "Ada",
+      email: "ada@example.com",
+    });
+
+    expect(repository.syncedNames).toEqual([
+      { uid: "user-1", displayName: "Ada" },
+    ]);
+    expect(profileNames.calls).toEqual([
+      { uid: "user-1", displayName: "Ada" },
+    ]);
+  });
+
+  it("still publishes the profile when a name sync fails", async () => {
+    const { profileNames, repository, service } = createService();
+    repository.syncFailure = new Error("friendship denied");
+    profileNames.failure = new Error("group denied");
+
+    await expect(
+      service.ensurePublicProfile({
+        uid: "user-1",
+        displayName: "Ada",
+        email: "ada@example.com",
+      }),
+    ).resolves.toMatchObject({ uid: "user-1", displayName: "Ada" });
   });
 });
 

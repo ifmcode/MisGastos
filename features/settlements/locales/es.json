@@ -115,6 +115,11 @@
     "stateTitle": "Saldo cerrado con {{name}} ({{amount}})",
     "stateMeta": "No se movió dinero"
   },
+  "orphanPayment": {
+    "action": "Registrar pago",
+    "actionAccessibility": "Registrar un pago de {{amount}} con {{name}}",
+    "actionHint": "Abre el formulario para registrar un pago total o parcial de esta deuda."
+  },
   "message": {
     "youPaid": "Pagaste {{amount}} a {{name}}",
     "youReceived": "{{name}} te pagó {{amount}}",

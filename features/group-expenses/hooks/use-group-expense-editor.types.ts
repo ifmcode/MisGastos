@@ -43,6 +43,8 @@ export interface GroupExpenseEditorController {
   groupPickerVisible: boolean;
   groups: readonly Group[];
   members: GroupDetail["members"];
+  /** TICKET-092: retained names of the visible group, keyed by uid. */
+  memberNames: Readonly<Record<string, string>>;
   memberIds: string[];
   membersLoading: boolean;
   membersError: string | null;

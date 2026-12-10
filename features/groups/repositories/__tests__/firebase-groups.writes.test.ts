@@ -54,6 +54,7 @@ describe("createGroupWithInvitationsOperation", () => {
       defaultCurrency: "EUR",
       joinCode: result.group.joinCode,
       simplifyDebts: true,
+      memberNames: {},
       createdAt: CREATED_AT,
       updatedAt: CREATED_AT,
     });

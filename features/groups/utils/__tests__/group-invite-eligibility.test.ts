@@ -8,13 +8,16 @@ import {
   getGroupInviteePool,
 } from "../group-invite-eligibility";
 
-function buildFriend(uid: string): Friend {
+function buildFriend(uid: string, overrides: Partial<Friend> = {}): Friend {
   return {
     uid,
     displayName: uid,
     email: `${uid}@example.com`,
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-01-01T00:00:00.000Z",
+    ...overrides,
   };
 }
 
@@ -63,6 +66,21 @@ describe("getGroupInviteePool", () => {
     });
 
     expect(pool).toEqual([]);
+  });
+
+  it("excludes friends whose account was deleted", () => {
+    const friends = [
+      buildFriend("deleted", { displayName: null, email: "", deleted: true }),
+      buildFriend("free"),
+    ];
+
+    const pool = getGroupInviteePool(friends, {
+      viewerUid: "me",
+      memberIds: ["me"],
+      invitations: [],
+    });
+
+    expect(pool.map((friend) => friend.uid)).toEqual(["free"]);
   });
 });
 

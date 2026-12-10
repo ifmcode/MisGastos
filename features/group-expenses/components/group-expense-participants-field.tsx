@@ -11,6 +11,8 @@ import { GroupExpenseParticipantRow } from "./group-expense-participant-row";
 
 export interface GroupExpenseParticipantsFieldProps {
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   participantIds: readonly string[];
   disabled: boolean;
@@ -24,6 +26,7 @@ export interface GroupExpenseParticipantsFieldProps {
  */
 export function GroupExpenseParticipantsField({
   members,
+  preservedNames,
   viewerUid,
   participantIds,
   disabled,
@@ -49,6 +52,8 @@ export function GroupExpenseParticipantsField({
             viewerUid,
             viewerLabel: t("viewerName"),
             fallback: t("memberFallback"),
+            deletedMember: t("deletedMember"),
+            preservedNames,
           });
           const selected = participantIds.includes(member.uid);
           const email = member.email?.trim() ?? "";

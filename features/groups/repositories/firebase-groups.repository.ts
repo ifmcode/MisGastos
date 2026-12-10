@@ -39,6 +39,7 @@ import {
 } from "./group-invitation.operations";
 import { removeGroupMemberOperation } from "./group-member-remove.operation";
 import { leaveGroupOperation } from "./group-member-leave.operation";
+import { syncGroupMemberNamesOperation } from "./group-name-sync.operation";
 import { transferGroupOwnershipOperation } from "./group-owner-transfer.operation";
 import { updateGroupOperation } from "./group-update.operations";
 import type { IGroupsRepository } from "./groups.repository";
@@ -65,6 +66,10 @@ export class FirebaseGroupsRepository implements IGroupsRepository {
 
   updateGroup(viewerUid: string, groupId: string, update: GroupMetadataUpdate): Promise<Group> {
     return updateGroupOperation(viewerUid, groupId, update);
+  }
+
+  syncMemberNames(uid: string, displayName: string | null): Promise<void> {
+    return syncGroupMemberNamesOperation(uid, displayName);
   }
 
   removeMember(input: RemoveGroupMemberInput): Promise<Group> {
@@ -94,7 +99,6 @@ export class FirebaseGroupsRepository implements IGroupsRepository {
   getPendingInvitations(inviteeId: string): Promise<GroupInvitation[]> {
     return getPendingInvitationsOperation(inviteeId);
   }
-
   inviteMembers(input: InviteMembersInput): Promise<GroupInvitation[]> {
     return inviteMembersOperation(input);
   }
@@ -107,15 +111,8 @@ export class FirebaseGroupsRepository implements IGroupsRepository {
     return updateGroupInvitationStatusOperation(invitationId, "rejected", updatedAt);
   }
 
-  cancelInvitation(
-    invitationId: string,
-    updatedAt: string,
-  ): Promise<GroupInvitation> {
-    return updateGroupInvitationStatusOperation(
-      invitationId,
-      "cancelled",
-      updatedAt,
-    );
+  cancelInvitation(invitationId: string, updatedAt: string): Promise<GroupInvitation> {
+    return updateGroupInvitationStatusOperation(invitationId, "cancelled", updatedAt);
   }
 
   getGroupCode(code: string): Promise<GroupCode | null> {
@@ -130,15 +127,11 @@ export class FirebaseGroupsRepository implements IGroupsRepository {
     return getGroupJoinRequestsOperation(groupId);
   }
 
-  createGroupJoinRequest(
-    input: CreateGroupJoinRequestInput,
-  ): Promise<GroupJoinRequest> {
+  createGroupJoinRequest(input: CreateGroupJoinRequestInput): Promise<GroupJoinRequest> {
     return createGroupJoinRequestOperation(input);
   }
 
-  respondToGroupJoinRequest(
-    input: RespondToGroupJoinRequestInput,
-  ): Promise<{ group: Group; request: GroupJoinRequest }> {
+  respondToGroupJoinRequest(input: RespondToGroupJoinRequestInput): Promise<{ group: Group; request: GroupJoinRequest }> {
     return respondToGroupJoinRequestOperation(input);
   }
 

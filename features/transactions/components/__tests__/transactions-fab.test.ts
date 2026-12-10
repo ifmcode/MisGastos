@@ -37,6 +37,7 @@ const FAB_KEYS = [
   "friendExpense",
   "friendExpenseHint",
   "friendExpenseNoFriendsHint",
+  "friendExpenseUnavailableHint",
   "groupExpense",
   "groupExpenseHint",
   "groupExpenseNoGroupsHint",

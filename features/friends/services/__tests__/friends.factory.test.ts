@@ -4,6 +4,10 @@ jest.mock("../../repositories/firebase-friends.repository", () => ({
   FirebaseFriendsRepository: jest.fn(() => ({ kind: "friends-repository" })),
 }));
 
+jest.mock("@/features/groups/repositories/firebase-groups.repository", () => ({
+  FirebaseGroupsRepository: jest.fn(() => ({ kind: "groups-repository" })),
+}));
+
 const mockLedger = { kind: "friend-ledger" };
 
 jest.mock("../../repositories/friend-ledger.factory", () => ({

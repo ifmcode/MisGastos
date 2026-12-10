@@ -31,7 +31,7 @@ export function SharedExpenseFormParticipants({
   onSplitModeChange,
   onSplitValueChange,
 }: SharedExpenseFormParticipantsProps) {
-  const { t, tr } = useScopedTranslation("sharedExpenses");
+  const { t, tr } = useScopedTranslation(["sharedExpenses", "friends"]);
 
   function errorText(code: SharedExpenseValidationCode | undefined) {
     return code ? tr(`errors.${code}`) : null;
@@ -41,6 +41,7 @@ export function SharedExpenseFormParticipants({
     friends,
     values.friendUid,
     t("friendFallback"),
+    t("friends:friends.deletedUser"),
   );
 
   return (

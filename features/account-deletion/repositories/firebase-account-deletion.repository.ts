@@ -1,7 +1,6 @@
 import type { Group } from "@/features/groups/types/group.types";
 
 import {
-  anonymizeGroupActivityOperation,
   deleteFriendRequestsOperation,
   deleteGroupJoinRequestsOperation,
   deleteReceivedGroupInvitationsOperation,
@@ -9,6 +8,7 @@ import {
 import {
   deleteAppliedMutationsOperation,
   deleteCategoriesOperation,
+  deleteEmailIndexOperation,
   deleteNotificationsOperation,
   deletePublicProfileOperation,
   deleteTransactionsOperation,
@@ -34,10 +34,6 @@ export class FirebaseAccountDeletionRepository
 
   deleteGroupJoinRequests(uid: string): Promise<void> {
     return deleteGroupJoinRequestsOperation(uid);
-  }
-
-  anonymizeGroupActivity(groupId: string, uid: string): Promise<void> {
-    return anonymizeGroupActivityOperation(groupId, uid);
   }
 
   unlinkRetainedSettlements(uid: string): Promise<void> {
@@ -74,6 +70,10 @@ export class FirebaseAccountDeletionRepository
 
   deletePublicProfile(uid: string): Promise<void> {
     return deletePublicProfileOperation(uid);
+  }
+
+  deleteEmailIndex(uid: string, email: string): Promise<void> {
+    return deleteEmailIndexOperation(uid, email);
   }
 
   deleteAppliedMutations(uid: string): Promise<void> {

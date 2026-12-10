@@ -39,10 +39,11 @@
     "removeAccessibility": "Eliminar a {{name}} de tus amigos",
     "removeHint": "Pide confirmación antes de eliminar a esta persona de tu lista.",
     "removingHint": "Eliminando a esta persona de tus amigos…",
-    "deletedUser": "Usuario eliminado"
+    "deletedUser": "Cuenta eliminada"
   },
   "detail": {
-    "since": "Amigos desde {{date}}"
+    "since": "Amigos desde {{date}}",
+    "deletedNotice": "Esta cuenta se ha eliminado. Puedes consultar el historial, registrar pagos y cerrar el saldo, pero no crear gastos nuevos con ella."
   },
   "balance": {
     "owesYou": "Te debe {{amount}}",
@@ -51,7 +52,7 @@
   },
   "orphanDebt": {
     "title": "Saldo con una cuenta eliminada",
-    "message": "Esta cuenta ya no existe. Puedes cerrar el saldo pendiente para dejar la deuda a cero; no se moverá dinero."
+    "message": "Esta cuenta ya no existe. Puedes registrar un pago o cerrar el saldo pendiente; cerrar el saldo no mueve dinero."
   },
   "removeDialog": {
     "title": "Eliminar amigo",

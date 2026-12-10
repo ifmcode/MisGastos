@@ -73,6 +73,11 @@ export class CachedGroupsRepository
     }
   }
 
+  /** TICKET-092: best-effort name sync; the remote owns the write. */
+  syncMemberNames(uid: string, displayName: string | null): Promise<void> {
+    return this.remote.syncMemberNames(uid, displayName);
+  }
+
   getGroupActivity(
     groupId: string,
     query?: GroupActivityQuery,

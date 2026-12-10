@@ -1,7 +1,7 @@
 # Roadmap - MisGastos
 
 > Development guide: V1 scope, phase order, ticket order and the current ticket.
-> **Last reviewed:** 06/12/2026
+> **Last reviewed:** 10/12/2026
 
 ## Scope of this file
 - This file answers **what to build next and in which order**, plus the rules for doing it.
@@ -16,11 +16,11 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 ## Current Focus
 - **Milestone:** M4 - Offline and V1 closeout
 - **Phase:** 8 - V1 closeout
-- **Current ticket:** TICKET-088 - Private email search without bulk profile listing
+- **Current ticket:** TICKET-074 - Integral visual redesign and UX alignment
 - **Status:** ⏳ Pending
-- **Last completed:** TICKET-083 - Legal publication, owner data and counsel review (09/12/2026)
-- **Queued:** TICKET-074, TICKET-040, TICKET-090
-- **Next:** TICKET-088
+- **Last completed:** TICKET-092 - Deleted accounts: preserve the last known display name in shared history (10/12/2026)
+- **Queued:** TICKET-040, TICKET-090
+- **Next:** TICKET-074
 - **Tickets:** `docs/project/tickets/` (completed files use the `[DONE] ` prefix)
 
 ## V1.0 Scope
@@ -31,7 +31,7 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 | **M3 - Social and platform** | Architecture spike, friends, shared expenses, balances, groups and group history | 4-6 | ✅ Done |
 | **M4 - Offline and V1 closeout** | Offline-first implementation and V1 closeout: pull-to-refresh removal, wallet ordering, push notifications, data migration, legal publication, integral visual redesign and Storybook | 7-8 | 🚧 In progress |
 
-**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-086 (login password visibility) → TICKET-083 (legal publication and counsel review; done) → TICKET-087 (GDPR deletion without settled balances; done) → TICKET-088 (private email search) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook) → TICKET-090 (Play Console declarations and V1 submission); V1 ships when TICKET-090 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
+**V1.0 ships when M1-M4 are complete.** The Phase 8 order is TICKET-081 (done) → TICKET-013 (export contract: XLSX workbook, plus a PDF if the spike passes) → TICKET-053 (XLSX import of the app export and the My Finance file) → TICKET-086 (login password visibility) → TICKET-083 (legal publication and counsel review; done) → TICKET-087 (GDPR deletion without settled balances; done) → TICKET-088 (private email search; done) → TICKET-091 (deleted-account guards; done) → TICKET-092 (preserved display name; done) → TICKET-074 (integral visual redesign and UX alignment) → TICKET-040 (Storybook) → TICKET-090 (Play Console declarations and V1 submission); V1 ships when TICKET-090 closes. Phase 7 (offline-first) precedes Phase 8, and TICKET-075, TICKET-080 and TICKET-052 are already closed. Phase 9 and the post-V1 backlog start only after V1 ships. Phase 1 (foundation) is a completed cross-cutting quality track; its coverage gate stays enforced. Anything outside these phases is post-V1.
 
 ## Phase Overview
 | Phase | Theme | Status |
@@ -201,7 +201,9 @@ A personal finance manager (wallets, movements, transfers and dashboard) merged 
 - [x] TICKET-086 login password visibility toggle (small UX fix, before TICKET-083) ✅ 06/12/2026
 - [x] TICKET-083 legal publication, owner data and counsel review ✅ 09/12/2026
 - [x] TICKET-087 account deletion without settled balances, successor choice and orphan-debt closure ✅ 09/12/2026
-- [ ] TICKET-088 private email search without bulk profile listing
+- [x] TICKET-088 private email search without bulk profile listing ✅ 09/12/2026
+- [x] TICKET-091 deleted accounts: safe labels, blocked new shared records and orphan payments (before TICKET-074) ✅ 09/12/2026
+- [x] TICKET-092 deleted accounts: preserve the last known display name in shared history, with the legal texts (after TICKET-091, before TICKET-074) ✅ 10/12/2026
 - [ ] TICKET-074 integral visual redesign and UX alignment
 - [ ] TICKET-040 Storybook component catalog
 - [ ] TICKET-090 Play Console declarations and V1 submission (V1 ships when this closes)

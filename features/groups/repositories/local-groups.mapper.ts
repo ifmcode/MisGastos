@@ -27,6 +27,7 @@ export function toGroupLocalRow(
     defaultCurrency: group.defaultCurrency,
     joinCode: group.joinCode,
     simplifyDebts: group.simplifyDebts ? 1 : 0,
+    memberNames: encodeLocalJson(group.memberNames),
     createdAt: group.createdAt,
     updatedAt: group.updatedAt,
     syncStatus,
@@ -46,6 +47,7 @@ export function fromGroupLocalRow(row: LocalRow): Group | null {
     defaultCurrency: row.defaultCurrency,
     joinCode: row.joinCode,
     simplifyDebts: row.simplifyDebts === 1,
+    memberNames: decodeLocalJson(row.memberNames),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   });

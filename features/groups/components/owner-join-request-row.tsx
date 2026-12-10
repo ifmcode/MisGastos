@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { GroupJoinActionButton } from "@/features/groups/components/group-join-action-button";
 import type { GroupJoinDecision } from "@/features/groups/hooks/use-owner-join-requests";
 import type { OwnerJoinRequestItem } from "@/features/groups/types/group-join.types";
@@ -31,11 +31,11 @@ export function OwnerJoinRequestRow({
   onRespond,
 }: OwnerJoinRequestRowProps) {
   const theme = useFormTheme();
-  const { t } = useScopedTranslation("social");
+  const { t } = useScopedTranslation(["social", "friends"]);
   const { formatDate } = useAppLocale();
   const { request, requester } = entry.item;
   const name = requester
-    ? getFriendDisplayName(requester)
+    ? getFriendDisplayLabel(requester, t("friends:friends.deletedUser"))
     : t("ownerJoinRequests.unknownRequester");
   const busy = pendingId !== null;
   const accepting = pendingId === request.id && pendingDecision === "accepted";

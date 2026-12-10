@@ -39,10 +39,11 @@
     "removeAccessibility": "Remove {{name}} from your friends",
     "removeHint": "Asks for confirmation before removing this person from your list.",
     "removingHint": "Removing this person from your friends…",
-    "deletedUser": "Deleted user"
+    "deletedUser": "Deleted account"
   },
   "detail": {
-    "since": "Friends since {{date}}"
+    "since": "Friends since {{date}}",
+    "deletedNotice": "This account has been deleted. You can review the history, record payments and close the balance, but you cannot create new expenses with it."
   },
   "balance": {
     "owesYou": "Owes you {{amount}}",
@@ -51,7 +52,7 @@
   },
   "orphanDebt": {
     "title": "Balance with a deleted account",
-    "message": "This account no longer exists. You can close the pending balance to bring the debt to zero; no money will move."
+    "message": "This account no longer exists. You can record a payment or close the pending balance; closing the balance moves no money."
   },
   "removeDialog": {
     "title": "Remove friend",

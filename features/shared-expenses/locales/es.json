@@ -162,6 +162,7 @@
     "EXPENSE_NOT_FOUND": "Este gasto ya no existe.",
     "NOT_PARTICIPANT": "No participas en este gasto.",
     "NOT_FRIEND": "Solo puedes compartir gastos con amigos aceptados.",
+    "FRIEND_DELETED": "La otra persona ha eliminado su cuenta; no puedes crear un gasto nuevo con ella.",
     "ALREADY_DELETED": "Este gasto ya se ha eliminado.",
     "INSUFFICIENT_BALANCE": "La cartera no tiene saldo suficiente para este gasto.",
     "WALLET_NOT_FOUND": "La cartera seleccionada ya no existe.",

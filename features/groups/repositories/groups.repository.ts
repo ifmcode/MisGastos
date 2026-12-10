@@ -45,6 +45,12 @@ export interface IGroupsRepository {
     update: GroupMetadataUpdate,
   ): Promise<Group>;
 
+  /**
+   * TICKET-092: best-effort refresh of the caller's own `memberNames` key in
+   * every group they belong to. Only changed groups are written.
+   */
+  syncMemberNames(uid: string, displayName: string | null): Promise<void>;
+
   /** Owner removal of one member in a transaction, with its history event. */
   removeMember(input: RemoveGroupMemberInput): Promise<Group>;
 

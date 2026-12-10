@@ -1,7 +1,16 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 
 const getFriendships = jest.fn(async () => [
-  { id: "a__b", memberIds: ["a", "b"], requesterId: "a", recipientId: "b", createdAt: "now" },
+  {
+    id: "a__b",
+    memberIds: ["a", "b"],
+    requesterId: "a",
+    recipientId: "b",
+    requesterName: "A",
+    recipientName: "B",
+    createdAt: "now",
+    updatedAt: "now",
+  },
 ]);
 const getFriendRequests = jest.fn(async () => []);
 const getPublicProfiles = jest.fn<(...args: unknown[]) => Promise<unknown[]>>(async () => [
@@ -18,6 +27,7 @@ const getGroups = jest.fn(async () => [
     defaultCurrency: "EUR",
     joinCode: "ABCD2345",
     simplifyDebts: true,
+    memberNames: { a: "A", former: "Zoe" },
     createdAt: "now",
     updatedAt: "now",
   },
@@ -96,9 +106,17 @@ describe("pullSocialData", () => {
   it("mirrors the social lookups, movements and the members' profiles", async () => {
     await pullSocialData("a");
 
-    expect(cacheFriendships).toHaveBeenCalledWith("a", expect.any(Array), expect.any(String));
+    expect(cacheFriendships).toHaveBeenCalledWith(
+      "a",
+      [expect.objectContaining({ requesterName: "A", recipientName: "B" })],
+      expect.any(String),
+    );
     expect(cacheFriendRequests).toHaveBeenCalled();
-    expect(cacheGroups).toHaveBeenCalled();
+    expect(cacheGroups).toHaveBeenCalledWith(
+      "a",
+      [expect.objectContaining({ memberNames: { a: "A", former: "Zoe" } })],
+      expect.any(String),
+    );
     expect(cacheSharedExpenses).toHaveBeenCalledWith("a", [], expect.any(String));
     expect(cacheSettlements).toHaveBeenCalledWith("a", [], expect.any(String));
     expect(getPublicProfiles).toHaveBeenCalledWith(["a", "b"]);

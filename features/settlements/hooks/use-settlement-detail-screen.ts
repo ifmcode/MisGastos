@@ -5,11 +5,12 @@ import type { Category } from "@/features/categories/types/category.types";
 import { useFriendsOverview } from "@/features/friends/hooks/use-friends-overview";
 import type { Friend } from "@/features/friends/types/friend.types";
 import { findFriendByUid } from "@/features/friends/utils/friend-detail";
-import { getFriendDisplayName } from "@/features/friends/utils/friend-display";
+import { getFriendDisplayLabel } from "@/features/friends/utils/friend-display";
 import { useProfile } from "@/features/profile/hooks/use-profile";
 import { useWallets } from "@/features/wallets/hooks/use-wallets";
 import type { Wallet } from "@/features/wallets/types/wallet.types";
 import { useAuth } from "@/hooks/use-auth";
+import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
 
 import type { Settlement } from "../types/settlement.types";
 import {
@@ -68,6 +69,7 @@ export function useSettlementDetailScreen({
   settlementId: string;
 }): SettlementDetailScreenController {
   const { user } = useAuth();
+  const { tr } = useScopedTranslation("friends");
   const viewerUid = user?.uid ?? "";
   const { profile } = useProfile();
   const overview = useFriendsOverview({ viewerUid: user?.uid });
@@ -131,8 +133,12 @@ export function useSettlementDetailScreen({
     detail,
     friend,
     friendName: friend
-      ? getFriendDisplayName(friend)
-      : (detail?.friendUid ?? ""),
+      ? getFriendDisplayLabel(
+          friend,
+          tr("friends.deletedUser"),
+          friend.preservedName,
+        )
+      : "",
     viewerUid,
     viewerName:
       profile?.displayName?.trim() || profile?.email || user?.email || "",

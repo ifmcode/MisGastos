@@ -21,6 +21,8 @@ export interface GroupSettlementDebtStepProps {
   /** Direct orphan edges of the viewer, always shown apart from the list. */
   orphanDebts: readonly GroupDebt[];
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   /** Group setting behind the direct/simplified caption of the normal list. */
   simplifyDebts: boolean;
@@ -45,6 +47,7 @@ export function GroupSettlementDebtStep({
   debts,
   orphanDebts,
   members,
+  preservedNames,
   viewerUid,
   simplifyDebts,
   writeOffBusy,
@@ -90,6 +93,7 @@ export function GroupSettlementDebtStep({
                   key={`${debt.currency}-${debt.fromUserId}-${debt.toUserId}`}
                   debt={debt}
                   members={members}
+                  preservedNames={preservedNames}
                   viewerUid={viewerUid}
                   writeOffBusy={writeOffBusy}
                   onSettle={onSelect}
@@ -103,6 +107,7 @@ export function GroupSettlementDebtStep({
         <GroupOrphanDebtList
           debts={orphanDebts}
           members={members}
+          preservedNames={preservedNames}
           viewerUid={viewerUid}
           writeOffBusy={writeOffBusy}
           onSettle={onSelect}

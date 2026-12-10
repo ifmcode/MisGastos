@@ -1,6 +1,7 @@
-import { runTransaction } from "firebase/firestore";
+import { doc, runTransaction } from "firebase/firestore";
 
 import { db } from "@/lib/firebase";
+import { PUBLIC_PROFILES_COLLECTION } from "@/features/friends/repositories/friends-profile.operations";
 
 import { GroupOperationError } from "../services/group.errors";
 import type { Group } from "../types/group.types";
@@ -12,6 +13,10 @@ import {
   mapGroupDocument,
   mapGroupInvitationDocument,
 } from "./groups.mapper";
+import {
+  readProfileDisplayName,
+  setMemberName,
+} from "./group-member-name";
 import { addGroupActivity } from "./group-activity.writes";
 import { groupInvitationRef, groupRef } from "./groups.operations";
 
@@ -20,6 +25,10 @@ import { groupInvitationRef, groupRef } from "./groups.operations";
  * and the caller is appended to the owner-first member list in one
  * `runTransaction`. The rules re-check the invitation with `getAfter`, so a
  * group update without its accepted invitation is impossible.
+ *
+ * TICKET-092 also retains the caller's own display name in `memberNames`, read
+ * from the public profile inside the same transaction. A missing profile writes
+ * no key, so the map never carries a uid or an email.
  */
 export async function acceptGroupInvitationOperation(
   viewerUid: string,
@@ -65,13 +74,30 @@ export async function acceptGroupInvitationOperation(
       throw new GroupOperationError("GROUP_FULL");
     }
 
+    const profileSnapshot = await transaction.get(
+      doc(db, PUBLIC_PROFILES_COLLECTION, viewerUid),
+    );
+    const memberNames = setMemberName(
+      current.memberNames,
+      viewerUid,
+      profileSnapshot.exists()
+        ? readProfileDisplayName(
+            profileSnapshot.data() as Record<string, unknown>,
+          )
+        : null,
+    );
     const memberIds = appendGroupMember(current.memberIds, viewerUid);
+    const names = memberNames ?? current.memberNames;
 
     transaction.update(groupInvitationRef(invitation.id), {
       status: "accepted",
       updatedAt,
     });
-    transaction.update(groupRef(current.id), { memberIds, updatedAt });
+    transaction.update(groupRef(current.id), {
+      memberIds,
+      ...(memberNames ? { memberNames } : {}),
+      updatedAt,
+    });
     addGroupActivity(transaction, {
       type: "member-joined",
       groupId: current.id,
@@ -80,7 +106,7 @@ export async function acceptGroupInvitationOperation(
       createdAt: updatedAt,
     });
 
-    group = { ...current, memberIds, updatedAt };
+    group = { ...current, memberIds, memberNames: names, updatedAt };
   });
 
   if (!group) throw new GroupOperationError("GROUP_NOT_FOUND");

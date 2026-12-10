@@ -27,11 +27,16 @@ const REQUEST_DOCUMENT = {
 const GROUP = { ...GROUP_DOCUMENT, memberIds: ["user-a", "user-b"] };
 const UPDATED_AT = "2026-11-21T10:00:00.000Z";
 
-function respondWith(request: unknown, group: unknown) {
+function respondWith(
+  request: unknown,
+  group: unknown,
+  profile: unknown = missingSnapshot(),
+) {
   mockTransactionGet.mockReset();
   mockTransactionGet
     .mockResolvedValueOnce(request)
-    .mockResolvedValueOnce(group);
+    .mockResolvedValueOnce(group)
+    .mockResolvedValueOnce(profile);
 }
 
 function input(decision: "accepted" | "rejected" = "accepted") {
@@ -73,6 +78,22 @@ describe("respondToGroupJoinRequestOperation", () => {
         createdAt: UPDATED_AT,
       }),
     );
+  });
+
+  it("retains the requester name read from the public profile", async () => {
+    respondWith(
+      documentSnapshot(REQUEST_ID, REQUEST_DOCUMENT),
+      documentSnapshot(GROUP_ID, GROUP),
+      documentSnapshot("user-c", { displayName: "Carla" }),
+    );
+
+    const result = await respondToGroupJoinRequestOperation(input());
+
+    expect(result.group.memberNames).toEqual({ "user-c": "Carla" });
+    expect(mockTransactionUpdate.mock.calls[1][1]).toMatchObject({
+      memberIds: ["user-a", "user-b", "user-c"],
+      memberNames: { "user-c": "Carla" },
+    });
   });
 
   it("rejects the request without touching the group", async () => {

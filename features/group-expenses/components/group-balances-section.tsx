@@ -17,6 +17,8 @@ import { GroupMemberBalanceList } from "./group-member-balance-list";
 export interface GroupBalancesSectionProps {
   balances: GroupBalances | null;
   members: readonly GroupMember[];
+  /** TICKET-092: retained names for former and deleted members. */
+  preservedNames?: Readonly<Record<string, string>>;
   viewerUid: string;
   loading: boolean;
   error: string | null;
@@ -33,6 +35,7 @@ export interface GroupBalancesSectionProps {
 export function GroupBalancesSection({
   balances,
   members,
+  preservedNames,
   viewerUid,
   loading,
   error,
@@ -78,6 +81,7 @@ export function GroupBalancesSection({
           <GroupMemberBalanceList
             currencies={balances.currencies}
             members={members}
+            preservedNames={preservedNames}
             viewerUid={viewerUid}
           />
 

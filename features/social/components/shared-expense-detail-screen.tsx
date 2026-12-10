@@ -38,7 +38,12 @@ function readParam(value: string | string[] | undefined): string {
 export function SharedExpenseDetailScreen() {
   const insets = useSafeAreaInsets();
   const locale = useAppLocale();
-  const { tr } = useScopedTranslation(["sharedExpenses", "social", "common"]);
+  const { tr } = useScopedTranslation([
+    "sharedExpenses",
+    "social",
+    "common",
+    "friends",
+  ]);
   const params = useLocalSearchParams<{
     expenseId?: string | string[];
     friendUid?: string | string[];
@@ -59,6 +64,7 @@ export function SharedExpenseDetailScreen() {
     linkedMovement: screen.linkedMovement,
     locale,
     tr,
+    deletedLabel: tr("friends:friends.deletedUser"),
   });
 
   const deleteConfirmation = expense

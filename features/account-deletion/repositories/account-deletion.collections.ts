@@ -19,4 +19,5 @@ export const CATEGORIES_COLLECTION = "categories";
 export const NOTIFICATIONS_COLLECTION = "notifications";
 export const USERS_COLLECTION = "users";
 export const PUBLIC_PROFILES_COLLECTION = "publicProfiles";
+export const EMAIL_INDEX_COLLECTION = "emailIndex";
 export const APPLIED_MUTATIONS_COLLECTION = "appliedMutations";

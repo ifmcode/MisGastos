@@ -4,12 +4,16 @@ import type { Friend } from "@/features/friends/types/friend.types";
 
 import { getSharedExpenseParticipantName } from "../shared-expense-friends";
 
+const DELETED = "Cuenta eliminada";
+
 function buildFriend(overrides: Partial<Friend> = {}): Friend {
   return {
     uid: "user-b",
     displayName: "Bea",
     email: "bea@example.com",
     balances: [],
+    deleted: false,
+    preservedName: null,
     since: "2026-11-01T00:00:00.000Z",
     ...overrides,
   };
@@ -18,7 +22,12 @@ function buildFriend(overrides: Partial<Friend> = {}): Friend {
 describe("getSharedExpenseParticipantName", () => {
   it("prefers the display name of an accepted friend", () => {
     expect(
-      getSharedExpenseParticipantName([buildFriend()], "user-b", "Amigo"),
+      getSharedExpenseParticipantName(
+        [buildFriend()],
+        "user-b",
+        "Amigo",
+        DELETED,
+      ),
     ).toBe("Bea");
   });
 
@@ -28,33 +37,53 @@ describe("getSharedExpenseParticipantName", () => {
         [buildFriend({ displayName: null })],
         "user-b",
         "Amigo",
+        DELETED,
       ),
     ).toBe("bea@example.com");
   });
 
   it("uses the generic label for removed or unknown friends", () => {
-    expect(getSharedExpenseParticipantName([], "user-b", "Amigo")).toBe(
-      "Amigo",
-    );
     expect(
-      getSharedExpenseParticipantName([buildFriend()], "user-z", "Amigo"),
+      getSharedExpenseParticipantName([], "user-b", "Amigo", DELETED),
+    ).toBe("Amigo");
+    expect(
+      getSharedExpenseParticipantName(
+        [buildFriend()],
+        "user-z",
+        "Amigo",
+        DELETED,
+      ),
     ).toBe("Amigo");
   });
 
   it("uses the deleted label for a retained friend without a public profile", () => {
-    const deleted = buildFriend({ displayName: null, email: "" });
+    const deleted = buildFriend({ displayName: null, email: "", deleted: true });
 
     expect(
       getSharedExpenseParticipantName(
         [deleted],
         "user-b",
         "Amigo",
-        "Usuario eliminado",
+        DELETED,
       ),
-    ).toBe("Usuario eliminado");
-    // Without an explicit label it keeps the previous uid fallback.
+    ).toBe(DELETED);
+  });
+
+  it("prefers the retained name of a deleted friend", () => {
+    const deleted = buildFriend({
+      displayName: null,
+      email: "",
+      deleted: true,
+      preservedName: "Bea",
+    });
+
     expect(
-      getSharedExpenseParticipantName([deleted], "user-b", "Amigo"),
-    ).toBe("user-b");
+      getSharedExpenseParticipantName(
+        [deleted],
+        "user-b",
+        "Amigo",
+        DELETED,
+      ),
+    ).toBe("Bea");
   });
 });

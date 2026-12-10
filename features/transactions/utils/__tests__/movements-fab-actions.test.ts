@@ -17,6 +17,7 @@ const FRIENDS_STATES: MovementsFriendsState[] = [
   "none",
   "loading",
   "error",
+  "unavailable",
 ];
 
 const GROUPS_STATES: MovementsGroupsState[] = [
@@ -77,6 +78,7 @@ describe("getMovementsFabActions", () => {
     ["none", "fab.friendExpenseNoFriendsHint"],
     ["loading", "fab.friendExpenseHint"],
     ["error", "fab.friendExpenseHint"],
+    ["unavailable", "fab.friendExpenseUnavailableHint"],
   ] as const)("keeps the friend action disabled in the %s state", (friendsState, hint) => {
     const friendAction = getMovementsFabActions(t, {
       friendsState,

@@ -8,6 +8,7 @@ import {
   buildFriendsOverview,
   collectOverviewProfileIds,
 } from "../friend-overview";
+import { getFriendDisplayLabel } from "../../utils/friend-display";
 
 const createdAt = "2026-11-14T10:00:00.000Z";
 
@@ -20,7 +21,10 @@ function friendship(
     memberIds,
     requesterId: memberIds[0] ?? "",
     recipientId: memberIds[1] ?? "",
+    requesterName: null,
+    recipientName: null,
     createdAt,
+    updatedAt: createdAt,
   };
 }
 
@@ -98,6 +102,45 @@ describe("buildFriendsOverview", () => {
     );
 
     expect(overview).toEqual({ friends: [], incoming: [], outgoing: [] });
+  });
+
+  it("keeps the retained friendship name of a deleted account", () => {
+    const overview = buildFriendsOverview(
+      build({
+        friendships: [
+          {
+            ...friendship("pair-1", ["user-a", "user-b"]),
+            recipientName: "Ana",
+          },
+        ],
+      }),
+    );
+
+    expect(overview.friends[0]).toMatchObject({
+      uid: "user-b",
+      displayName: null,
+      email: "",
+      deleted: true,
+      preservedName: "Ana",
+    });
+    expect(
+      getFriendDisplayLabel(
+        overview.friends[0],
+        "Cuenta eliminada",
+        overview.friends[0].preservedName,
+      ),
+    ).toBe("Ana");
+  });
+
+  it("never falls back to the uid when no name was captured", () => {
+    const overview = buildFriendsOverview(
+      build({ friendships: [friendship("pair-1", ["user-a", "user-b"])] }),
+    );
+
+    expect(overview.friends[0].preservedName).toBeNull();
+    expect(
+      getFriendDisplayLabel(overview.friends[0], "Cuenta eliminada"),
+    ).toBe("Cuenta eliminada");
   });
 });
 

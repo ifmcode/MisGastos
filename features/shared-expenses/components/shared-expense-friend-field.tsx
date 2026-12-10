@@ -6,7 +6,6 @@ import { ThemedText } from "@/components/themed-text";
 import type { Friend } from "@/features/friends/types/friend.types";
 import { useFormTheme } from "@/shared/hooks/use-form-theme";
 import { useScopedTranslation } from "@/shared/hooks/use-scoped-translation";
-
 import { sharedExpensesStyles as styles } from "../styles/shared-expenses.styles";
 import { getSharedExpenseParticipantName } from "../utils/shared-expense-friends";
 import { SharedExpenseFriendPickerDialog } from "./shared-expense-friend-picker-dialog";
@@ -32,16 +31,21 @@ export function SharedExpenseFriendField({
   onSelect,
 }: SharedExpenseFriendFieldProps) {
   const theme = useFormTheme();
-  const { t } = useScopedTranslation("sharedExpenses");
+  const { t } = useScopedTranslation(["sharedExpenses", "friends"]);
   const [pickerVisible, setPickerVisible] = useState(false);
 
+  const deletedLabel = t("friends:friends.deletedUser");
   const name = selectedUid
     ? getSharedExpenseParticipantName(
         friends,
         selectedUid,
         t("friendFallback"),
+        deletedLabel,
       )
     : "";
+  // A deleted counterparty cannot receive a new expense: it only stays in the
+  // locked field above so the historical record keeps its "deleted" label.
+  const createOptions = friends.filter((friend) => !friend.deleted);
   const lockedHint =
     lockedReason === "preselected"
       ? t("form.friendPreselectedHint", { name })
@@ -100,7 +104,7 @@ export function SharedExpenseFriendField({
 
       <SharedExpenseFriendPickerDialog
         visible={pickerVisible}
-        friends={friends}
+        friends={createOptions}
         selectedUid={selectedUid}
         onSelect={selectFriend}
         onClose={() => setPickerVisible(false)}

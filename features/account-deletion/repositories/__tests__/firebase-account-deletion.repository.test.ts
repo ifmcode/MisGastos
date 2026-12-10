@@ -1,7 +1,6 @@
 import { describe, expect, it, jest } from "@jest/globals";
 
 jest.mock("../account-deletion.groups.operations", () => ({
-  anonymizeGroupActivityOperation: jest.fn(async () => undefined),
   deleteFriendRequestsOperation: jest.fn(async () => undefined),
   deleteGroupJoinRequestsOperation: jest.fn(async () => undefined),
   deleteReceivedGroupInvitationsOperation: jest.fn(async () => undefined),
@@ -10,6 +9,7 @@ jest.mock("../account-deletion.groups.operations", () => ({
 jest.mock("../account-deletion.personal.operations", () => ({
   deleteAppliedMutationsOperation: jest.fn(async () => undefined),
   deleteCategoriesOperation: jest.fn(async () => undefined),
+  deleteEmailIndexOperation: jest.fn(async () => undefined),
   deleteNotificationsOperation: jest.fn(async () => undefined),
   deletePublicProfileOperation: jest.fn(async () => undefined),
   deleteTransactionsOperation: jest.fn(async () => undefined),
@@ -27,7 +27,6 @@ jest.mock("../account-deletion.settlements.operations", () => ({
 }));
 
 import {
-  anonymizeGroupActivityOperation,
   deleteFriendRequestsOperation,
   deleteGroupJoinRequestsOperation,
   deleteReceivedGroupInvitationsOperation,
@@ -35,6 +34,7 @@ import {
 import {
   deleteAppliedMutationsOperation,
   deleteCategoriesOperation,
+  deleteEmailIndexOperation,
   deleteNotificationsOperation,
   deletePublicProfileOperation,
   deleteTransactionsOperation,
@@ -57,6 +57,7 @@ const GROUP: Group = {
   defaultCurrency: "EUR",
   joinCode: null,
   simplifyDebts: true,
+  memberNames: {},
   createdAt: "2026-11-30T10:00:00.000Z",
   updatedAt: "2026-11-30T10:00:00.000Z",
 };
@@ -72,6 +73,7 @@ describe("FirebaseAccountDeletionRepository", () => {
     await repository.deleteNotifications("uid");
     await repository.deleteUserDocuments("uid");
     await repository.deletePublicProfile("uid");
+    await repository.deleteEmailIndex("uid", "ada@example.com");
     await repository.deleteAppliedMutations("uid");
 
     expect(deleteTransactionsOperation).toHaveBeenCalledWith("uid");
@@ -81,6 +83,10 @@ describe("FirebaseAccountDeletionRepository", () => {
     expect(deleteNotificationsOperation).toHaveBeenCalledWith("uid");
     expect(deleteUserDocumentsOperation).toHaveBeenCalledWith("uid");
     expect(deletePublicProfileOperation).toHaveBeenCalledWith("uid");
+    expect(deleteEmailIndexOperation).toHaveBeenCalledWith(
+      "uid",
+      "ada@example.com",
+    );
     expect(deleteAppliedMutationsOperation).toHaveBeenCalledWith("uid");
   });
 
@@ -94,15 +100,10 @@ describe("FirebaseAccountDeletionRepository", () => {
     expect(deleteGroupJoinRequestsOperation).toHaveBeenCalledWith("uid");
   });
 
-  it("delegates activity anonymization, settlement unlinking and group purge", async () => {
-    await repository.anonymizeGroupActivity(GROUP.id, "uid");
+  it("delegates settlement unlinking and group purge without touching activity names", async () => {
     await repository.unlinkRetainedSettlements("uid");
     await repository.purgeSoleMemberGroup(GROUP, "uid");
 
-    expect(anonymizeGroupActivityOperation).toHaveBeenCalledWith(
-      GROUP.id,
-      "uid",
-    );
     expect(unlinkRetainedSettlementsOperation).toHaveBeenCalledWith("uid");
     expect(purgeSoleMemberGroupOperation).toHaveBeenCalledWith(GROUP, "uid");
   });
